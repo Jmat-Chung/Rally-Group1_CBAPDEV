@@ -7,7 +7,19 @@
 }
 
 body {
-	color: var(--text);
+    color: var(--text);
+    height: 100%;
+    margin: 0px;
+    display: flex;
+    flex-direction: column;
+}
+
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    background-color: var(--secondary-color);
 }
 
 .montserrat-main {
@@ -32,7 +44,7 @@ body {
 	background-color: var(--primary-color);
 }
 
-#navbar{
+.navbar{
 	position: sticky;
 	top: 0;
 	width: 100%;
