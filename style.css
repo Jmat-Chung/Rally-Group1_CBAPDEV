@@ -185,7 +185,17 @@ body {
 	margin: 5px;
 }
 
-footer{
+.lessonbox {
+	display: flex;
+	flex-direction: row;
+	background-color: var(--soft-olive);
+	border-radius: 10px;
+	margin: 10px;
+	height: 800px;
+	width: 1200px;
+}
+
+footer {
 	display: flex;
 	width: 100%;
 	background-color: var(--soft-olive);
