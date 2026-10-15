@@ -6,6 +6,26 @@
 	--text: #faf9f7;
 }
 
+.icon {
+	width: 100px;
+	height: 100px;
+	display: inline-block;
+	background-image: url('spritesheet.png');
+	background-repeat: no-repeat;
+}
+
+.icon-msg { background-position: 0px 0px; }
+.icon-vr { background-position: -100px 0px; }
+.icon-groups { background-position: -200px 0px; }
+
+.icon-ball { background-position: 0px -100px; }
+.icon-paddle { background-position: -100px -100px; }
+.icon-lesson { background-position: -200px -100px; }
+
+.icon-home { background-position: 0px -200px; }
+.icon-search { background-position: -100px -200px; }
+.icon-profile { background-position: -200px -200px; }
+
 body {
     color: var(--text);
     height: 100%;
