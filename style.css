@@ -201,6 +201,25 @@ body {
 	width: 1200px;
 }
 
+.statsbox {
+	display: flex;
+	flex-direction: row;
+	background-color: var(--soft-olive);
+	border-radius: 10px;
+	margin: 10px;
+	height: 400px;
+	width: 1200px;
+}
+
+.stats {
+    background-color: var(--primary-color);
+    border-radius: 10px;
+    margin: 20px;
+    height: 150px;
+    width: 150px;
+    text-align: center;
+}
+
 #profile-box {
 	width: 600px;
 	background-color: var(--primary-color);
