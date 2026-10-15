@@ -9,7 +9,7 @@
 <body>
     <nav class="navbar">
         <a href="" class="logo"></a>
-        <h1 id="rally">ALLY</h1>
+        <h2 id="rally">ALLY</h2>
 
         <div class="nav-links">
             <a href="index.html" class="icon icon-home" title="Home"></a>
@@ -21,23 +21,42 @@
     </nav>
 
     <div class="main">
-        <section id="profile-view">
-            <h2>User Profile</h2>
-            <img src="default-avatar.jpg" alt="Profile Picture" width="150" height="150"><br>
+        <div id="profile-box">
+            <div id="profile-header">
+                <img src="pfp.jpg" alt="Profile Picture" width="150" height="150">
+                <div id="profile-title">
+                    <h2>Random</h2>
+                    <p>Rating: goated as heal</p>
+                </div>
+            </div>
 
-            <h3>Jmat</h3>
-            <p>Location: My haws</p>
-            <p>Bio: bery guds bery naysh</p>
-            <p>Rating: goated as heal</p>
+            <div id="profile-bio">
+                <p>Bio: bery guds bery naysh</p>
+            </div>
 
-            <h3>Match Statistics</h3>
-            <ul>
-                <li>Matches Played: </li>
-                <li>Wins: </li>
-                <li>Losses: </li>
-            </ul>
-        </section>
+            <div id="profile-tabs">
+                <button type="button" class="tab-btn">Posts</button>
+                <button type="button" class="tab-btn active">Statistics</button>
+            </div>
 
+            <div id="tab-contents">
+                <div id="posts-content">
+                    <div class="post">
+                        <h3>Match Highlights</h3>
+                        <p>GG EZ!</p>
+                    </div>
+                </div>
+
+                <div id="stats-content">
+                    <h3>Match Statistics</h3>
+                    <ul>
+                        <li>Matches Played: 12</li>
+                        <li>Wins: 8</li>
+                        <li>Losses: 4</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </div>
 
 </body>
