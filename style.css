@@ -294,3 +294,338 @@ footer {
 	padding: 20px 0;
 	text-align: center;
 }
+
+/* Community Tab */
+
+/* Community Left Sidebar */
+
+.community-layout {
+	display: flex;
+	height: calc(100vh - 50px);
+	width: 100vw;
+	overflow: hidden;
+}
+
+.community-left-sidebar {
+	flex: 1.2;
+	min-width: 240px;
+	background-color: var(--primary-color);
+	border-right: 1px solid var(--soft-olive);
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+}
+
+.community-left-sidebar-header {
+	padding: 20px 16px 12px 16px;
+	font-size: 0.85rem;
+	font-family: "Montserrat", sans-serif;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: var(--soft-olive);
+	flex-shrink: 0;
+}
+
+.community-list {
+	list-style: none;
+	overflow-y: auto;
+	padding: 0 8px;
+	margin: 0;
+	flex-grow: 1;
+}
+
+	.community-list::-webkit-scrollbar {
+		width: 6px;
+	}
+
+	.community-list::-webkit-scrollbar-thumb {
+		background-color: var(--secondary-color);
+		border-radius: 3px;
+	}
+
+		.community-list::-webkit-scrollbar-thumb:hover {
+			background-color: var(--soft-olive);
+		}
+
+.community-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+	margin-bottom: 4px;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+	.community-item:hover {
+		background-color: var(--pastel-green);
+	}
+
+	.community-item.active-community {
+		background-color: var(--soft-olive);
+		color: var(--primary-color);
+	}
+
+		.community-item.active-community .community-name {
+			color: var(--primary-color);
+			font-weight: bold;
+		}
+
+.community-photo-wrapper {
+	width: 40px;
+	height: 40px;
+	flex-shrink: 0;
+	border-radius: 50%;
+	overflow: hidden;
+	background-color: var(--secondary-color);
+}
+
+.community-photo {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.community-name {
+	font-family: "Lato", sans-serif;
+	font-size: 0.95rem;
+	color: var(--text);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	flex-grow: 1;
+}
+
+/* Community Middle Area */
+
+.community-feed-container {
+	flex: 3;
+	min-width: 400px;
+	background-color: var(--primary-color);
+	overflow-y: auto;
+	padding: 20px;
+}
+
+	.community-feed-container::-webkit-scrollbar {
+		width: 6px;
+	}
+
+	.community-feed-container::-webkit-scrollbar-thumb {
+		background-color: var(--secondary-color);
+		border-radius: 3px;
+	}
+
+		.community-feed-container::-webkit-scrollbar-thumb:hover {
+			background-color: var(--soft-olive);
+		}
+
+.create-post-card {
+	background-color: var(--primary-color);
+	border: 1px solid var(--soft-olive);
+	border-radius: 10px;
+	padding: 15px;
+	margin-bottom: 20px;
+}
+
+.create-post-input {
+	width: 100%;
+	box-sizing: border-box;
+	background-color: var(--primary-color);
+	border: 1px solid var(--secondary-color);
+	border-radius: 6px;
+	padding: 12px;
+	color: var(--text);
+	font-size: 0.95rem;
+	outline: none;
+	margin-bottom: 10px;
+	font-family: "Lato", sans-serif;
+}
+
+.create-post-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+}
+
+.feed-action-btn, .post-submit-btn {
+	background: transparent;
+	border: none;
+	color: var(--secondary-color);
+	padding: 6px 12px;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 0.9rem;
+	font-family: "Lato", sans-serif;
+}
+
+	.feed-action-btn:hover {
+		background-color: var(--secondary-color);
+		color: var(--primary-color);
+	}
+
+.post-submit-btn {
+	background-color: var(--pastel-green);
+	color: var(--primary-color);
+	font-weight: bold;
+}
+
+	.post-submit-btn:hover {
+		background-color: var(--soft-olive);
+	}
+
+.feed-post {
+	background-color: var(--primary-color);
+	border: 1px solid var(--secondary-color);
+	border-radius: 10px;
+	padding: 20px;
+	margin-bottom: 15px;
+}
+
+.post-header {
+	font-size: 0.85rem;
+	color: var(--secondary-color);
+	margin-bottom: 8px;
+}
+
+.post-author {
+	color: var(--text);
+	font-weight: bold;
+	font-family: "Lato", sans-serif;
+}
+
+.post-time {
+	color: var(--text);
+	font-family: "Lato", sans-serif;
+}
+
+.post-title {
+	font-family: "Montserrat", sans-serif;
+	font-size: 1.15rem;
+	color: var(--text);
+	margin-bottom: 10px;
+}
+
+.post-body {
+	font-family: "Lato", sans-serif;
+	font-size: 0.95rem;
+	color: var(--secondary-color);
+	margin-bottom: 15px;
+	line-height: 1.4;
+}
+
+.post-media-container {
+	border-radius: 8px;
+	overflow: hidden;
+	background-color: var(--primary-color);
+	margin-bottom: 15px;
+}
+
+.post-image {
+	width: 100%;
+	height: auto;
+	display: block;
+	object-fit: contain;
+}
+
+.post-footer {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+}
+
+.vote-btn, .comment-count {
+	background-color: var(--primary-color);
+	border: 1px solid var(--secondary-color);
+	color: var(--text);
+	padding: 6px 12px;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 0.9rem;
+	font-family: "Lato", sans-serif;
+	color: var(--secondary-color);
+}
+
+	.vote-btn:hover, .comment-count:hover {
+		background-color: var(--pastel-green);
+		color: var(--primary-color);
+	}
+
+/* Community Right Sidebar */
+
+.community-right-sidebar {
+	flex: 1.4;
+	min-width: 280px;
+	background-color: var(--primary-color);
+	border-left: 1px solid var(--soft-olive);
+	padding: 20px;
+	overflow-y: auto;
+}
+
+.community-info-box {
+	background-color: var(--primary-color);
+	border: 1px solid var(--soft-olive);
+	border-radius: 12px;
+	overflow: hidden;
+	padding-bottom: 20px;
+	text-align: center;
+}
+
+.community-banner-placeholder {
+	height: 80px;
+	background: linear-gradient(135deg, var(--pastel-green), var(--soft-olive));
+}
+
+.community-info-photo-wrapper {
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;
+	border: 4px solid var(--primary-color);
+	overflow: hidden;
+	margin: -36px auto 12px auto;
+	background-color: var(--secondary-color);
+}
+
+.community-info-logo {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.community-info-name {
+	font-family: "Montserrat", sans-serif;
+	font-size: 1.2rem;
+	color: var(--text);
+	margin-bottom: 6px;
+}
+
+.community-info-owner {
+	font-size: 0.85rem;
+	color: var(--secondary-color);
+	margin-bottom: 15px;
+	font-family: "Lato", sans-serif;
+}
+
+.community-owner-label {
+	color: var(--secondary-color);
+	font-family: "Lato", sans-serif;
+}
+
+.community-owner-name {
+	color: var(--soft-olive);
+	font-weight: bold;
+	font-family: "Lato", sans-serif;
+}
+
+.community-info-description {
+	font-family: "Lato", sans-serif;
+	font-size: 0.9rem;
+	color: var(--secondary-color);
+	padding: 0 15px;
+	margin-bottom: 20px;
+	line-height: 1.4;
+	text-align: left;
+}
+
+/* Community Tab End */
