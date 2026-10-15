@@ -1,6 +1,6 @@
 :root {
 	--primary-color: #1a1a1a;
-	--secondary-color: #7a7a7a;
+	--secondary-color: lightgray;
 	--soft-olive: #c1e8a2;
 	--pastel-green: #a2c487;
 	--text: #faf9f7;
@@ -32,12 +32,13 @@
 .icon-search { background-position: -100px -200px; }
 .icon-profile { background-position: -200px -200px; }
 
-body {
+html, body {
     color: var(--text);
     height: 100%;
     margin: 0px;
     display: flex;
     flex-direction: column;
+    background-color: var(--primary-color);
 }
 
 .main {
@@ -80,8 +81,53 @@ body {
 	align-items: center;
 }
 
+.nav-links {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+
 #login{
 	margin-left: auto;
+}
+
+#login-box {
+    width: 350px;
+    padding: 25px;
+    border: 1px solid var(--soft-olive);
+	background-color: var(--primary-color);
+	text-align: left;
+	color: var(--text);
+}
+#login-box h2 {
+	font-family: "Montserrat", sans-serif;
+	margin-top: 0px;
+	text-align: center;
+}
+
+#login-box label {
+	font-weight: bold;
+}
+
+#login-box input {
+	width: 90%;
+	padding: 8px;
+	margin-top: 5px;
+	margin-bottom: 15px;
+	border: 1px solid var(--secondary-color);
+}
+
+#login-box button {
+	padding: 10px 20px;
+	font-weight: bold;
+	background-color: var(--pastel-green);
+	border: 1px solid var(--primary-color);
+}
+
+#login-box a {
+	color: var(--primary-color);
+	font-weight: bold;
 }
 
 #about{
