@@ -7,30 +7,36 @@
 }
 
 .icon {
-	width: 100px;
-	height: 100px;
+	width: 30px;
+	height: 30px;
 	display: inline-block;
 	background-image: url('spritesheet.png');
 	background-repeat: no-repeat;
+	background-size: 90px 90px;
+	margin: 0 8px;
 }
 
 .logo {
-    height: 100px;
-    width: 100px;
-    background-image: url('logo.png');
+	height: 36px;
+	width: 36px;
+	background-image: url('logo.png');
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center;
+	display: inline-block;
 }
 
-.icon-msg { background-position: 0px 0px; }
-.icon-vr { background-position: -100px 0px; }
-.icon-groups { background-position: -200px 0px; }
+.icon-msg {background-position: 0px 0px;}
+.icon-vr {background-position: -30px 0px;}
+.icon-groups {background-position: -60px 0px;}
 
-.icon-ball { background-position: 0px -100px; }
-.icon-paddle { background-position: -100px -100px; }
-.icon-lesson { background-position: -200px -100px; }
+.icon-ball {background-position: 0px -30px;}
+.icon-paddle {background-position: -30px -30px;}
+.icon-lesson {background-position: -60px -30px;}
 
-.icon-home { background-position: 0px -200px; }
-.icon-search { background-position: -100px -200px; }
-.icon-profile { background-position: -200px -200px; }
+.icon-home {background-position: 0px -60px;}
+.icon-search {background-position: -30px -60px;}
+.icon-profile {background-position: -60px -60px;}
 
 html, body {
     color: var(--text);
