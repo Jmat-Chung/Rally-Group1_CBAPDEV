@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rally - Login</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles_login_register.css" />
+</head>
+<body>
+    <div class="page-container">
+        <!-- split left and right side -->
+        <!-- left side - just random info idk make it inviting -->
+
+        <div class="login-register-left">
+            <div class="login-register-bg"></div>
+
+            <div class="login-register-left-header">
+                <div class="login-register-app">
+                    <img src="logo.png" alt="Rally Logo" class="login-register-logo">
+
+                    <div class="login-register-app-text">
+                        <span class="login-register-app-title">Rally</span>
+                        <span class="login-register-app-tagline">PLAY • DRILL • CONNECT</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-register-left-body">
+                <h1 class="login-register-headline">
+                    Elevate your pickleball journey with RALLY.
+                </h1>
+                <p class="login-register-subtext">
+                    Learn at your own pace with interactive drill trackers, match analytics, VR POV lessons, and an enthusiastic community of players matching up daily.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- right side - login form -->
+
+        <div class="form-panel">
+            <div class="form-header-nav">
+                <a href="/rally" class="back-link">
+                    <span>&lt;- Back to Home / Social Feed</span>
+                </a>
+            </div>
+
+            <div class="form-wrapper">
+                <h2 class="form-title">Welcome back</h2>
+                <p class="form-subtitle">
+                    Sign in to access your practice logs, personalized lessons, and community feed.
+                </p>
+
+                <form onsubmit="event.preventDefault();" class="login-register-form">
+                    <div class="form-group">
+                        <label for="email" class="input-label">Email Address</label>
+                        <div class="input-wrapper">
+                            <input type="email"
+                                   id="email"
+                                   class="text-input"
+                                   placeholder="Enter your email"
+                                   required />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="password" class="input-label">Password</label>
+                            <a href="#" class="forgot-link">Forgot password?</a>
+                        </div>
+                        <div class="input-wrapper">
+                            <input type="password"
+                                   id="password"
+                                   class="text-input"
+                                   placeholder="Enter your password"
+                                   required />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span>Log In to Rally</span>
+                    </button>
+                </form>
+
+                <div class="signup-prompt">
+                    <span>Don't have an account yet?</span>
+                    <a href="/register" class="signup-link">Join Rally Free</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
