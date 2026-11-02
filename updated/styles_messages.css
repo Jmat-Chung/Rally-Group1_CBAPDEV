@@ -346,6 +346,21 @@ body.app-body {
     background-color: var(--color-primary-hover);
 }
 
+.edit-btn {
+    background: transparent;
+    border: none;
+    color: #888;
+    font-size: 11px;
+    cursor: pointer;
+    margin-top: 5px;
+    padding: 2px 0;
+}
+
+.edit-btn:hover {
+    color: #333;
+     text-decoration: underline;
+}
+
 /* right side */
 .right-panel {
     width: 300px;

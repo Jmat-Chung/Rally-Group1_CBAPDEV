@@ -24,9 +24,14 @@ $(document).ready(function() {
         const messageText = $("<p>").text(message);
         const messageTime = $("<span>").addClass("msg-timestamp")
         
+        //le edit button
+        const editButton = $("<button>").addClass("edit-btn").text("Edit").attr("type", "button");
+        
         //put em together
         messageBubble.append(messageText);
         messageBubble.append(messageTime);
+        messageBubble.append(editButton);
+        
         messageRow.append(messageBubble);
 
         const chatContainer = $(".chat-messages-scroll");
@@ -36,9 +41,30 @@ $(document).ready(function() {
         $(".messages-item.active .messages-preview").text(message);
         $(".messages-item.active .messages-time").text(timestamp);
 
-     
         $("#messageInput").val("");
 
     });
 
+    //edit msg
+    $(".chat-messages-scroll").on("click", ".edit-btn", function() {
+        
+        const messageBubble = $(this).closest(".message-bubble"); //get the msg bubble to edit
+        const messageText = messageBubble.find("p").text(); //get msg
+        const editedMessage = prompt("Edit:", messageText); //prompt for new msg
+        
+        //no empty or cancelled edits
+        if (editedMessage === null || editedMessage.trim() === "") { 
+            return;
+        }
+        
+        messageBubble.find("p").text(editedMessage.trim()); //update msg
+        
+        const latestMessage = $(".chat-messages-scroll .message-row.sent:last p").text(); //get latest msg
+        
+        if(messageBubble.closest(".message-row").is($(".chat-messages-scroll .message-row.sent:last"))) { //if it's the latest msg
+            $(".messages-item.active .messages-preview").text(latestMessage); //update preview
+        }
+
+        messageBubble.find(".msg-timestamp").text(messageBubble.find(".msg-timestamp").text() + " (edited)"); //update timestamp
+    });
 });
