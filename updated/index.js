@@ -27,10 +27,14 @@ $(document).ready(function() {
         //le edit button
         const editButton = $("<button>").addClass("edit-btn").text("Edit").attr("type", "button");
         
+        //le delete button
+        const deleteButton = $("<button>").addClass("delete-btn").text("Delete").attr("type", "button");
+        
         //put em together
         messageBubble.append(messageText);
         messageBubble.append(messageTime);
         messageBubble.append(editButton);
+        messageBubble.append(deleteButton);
         
         messageRow.append(messageBubble);
 
@@ -66,5 +70,15 @@ $(document).ready(function() {
         }
 
         messageBubble.find(".msg-timestamp").text(messageBubble.find(".msg-timestamp").text() + " (edited)"); //update timestamp
+    });
+
+    //delete msg  
+    $(".chat-messages-scroll").on("click", ".delete-btn", function() {
+        $(this).closest(".message-row").remove(); //remove msg bubble
+
+        const lastRow = $(".chat-messages-scroll .message-row:last"); //look for last msg
+        const latestMessage = lastRow.find("p").text();
+
+        $(".messages-item.active .messages-preview").text(latestMessage);
     });
 });
