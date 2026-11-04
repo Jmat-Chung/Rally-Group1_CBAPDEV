@@ -1,71 +1,68 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rally - Profile</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <link rel="stylesheet" href="css/universal.css">
     <link rel="stylesheet" href="css/profile.css">
 </head>
 <body>
+    <!-- universal navbar start -->
 
-    <aside class="sidebar">
-
-        <div class="logo">
-            <img src="img/logo.png" alt="Rally Logo" class="nav-logo">
-            <div>
-                <h2>Rally</h2>
-                <p>Learn • Track • Connect</p>
+    <header class="navbar">
+        <a href="index.html">
+            <div class="logo">
+                <img src="img/logo.png" alt="Rally Logo" class="nav-logo" />
+                <div>
+                    <h2>Rally</h2>
+                    <p>Learn • Track • Connect</p>
+                </div>
             </div>
-        </div>
-        <a href="create_post.html">
-            <button>Create Post</button> <!-- needs fixing -->
         </a>
-        
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="lessoncatalogue.html">Lessons</a>
-            <a href="lessoncatalogue.html">Progress</a>
-            <a href="community.html">Community</a>
-            <a href="messages.html">Messages</a>
-            <a href="search.html">Search</a>
-        </nav>
-
-        <div class="sidebar-profile">
-            <img src="img/pfps/jmat.jpg" alt="Profile">
-            <div>
-                <p>Josh Chung</p>
-                <p>Profile Information</p>
-            </div>
-            <button>More</button>
+        <div class="header-buttons">
+            <a href="messages.html">
+                <button>Messages</button>
+            </a>
+            <a href="create_post.html">
+                <button>Create +</button>
+            </a>
+            <a href="profile.html">
+                <img src="img/pfps/jmat.jpg" alt="Profile" />
+            </a>
         </div>
+    </header>
 
-    </aside>
+    <!-- universal navbar end-->
 
-    <div class="page-container">
+    <div class="page-layout">
+        <!-- universal sidebar start -->
 
-        <header>
-            <div class="search-bar">
-                <input type="text" placeholder="Search">
-            </div>
+        <aside class="sidebar">
+            <nav>
+                <a href="search.html">Search</a>
+                <a href="messages.html">Messages</a>
+                <a href="community.html">Community</a>
+                <a href="lessons.html">Lessons</a>
+            </nav>
+            <a href="profile.html" class="sidebar-profile">
+                <img src="img/pfps/jmat.jpg" alt="Profile">
+                <div>
+                    <p>Josh Chung</p>
+                    <p>Profile Information</p>
+                </div>
+            </a>
+        </aside>
 
-            <div class="header-buttons">
-                <button>Log Practice</button>
-                <button>Schedule Match</button>
-                <button>Notifications</button>
-            </div>
-        </header>
+        <!-- universal sidebar end -->
+        <!-- actual page -->
 
-        <div class="main-content">
-
-            <div class="profile-container">
-
+        <main class="page-container">
+            <div class="main-content">
                 <section class="profile-header">
 
                     <div class="cover-photo">
@@ -116,7 +113,7 @@
                             <h3>About Me</h3>
 
                             <p class="about-text">
-                                I pikolbolerist and pikolbol I play and play I pikolbol bc it is layp oms 
+                                I pikolbolerist and pikolbol I play and play I pikolbol bc it is layp oms
                             </p>
 
                             <div class="about-details">
@@ -248,14 +245,8 @@
                         </section>
 
                     </div>
-
-                </div>
-
-            </div>
-
-        </div>
+        </main>
 
     </div>
-
 </body>
 </html>
