@@ -7,36 +7,41 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index_style.css">
+    <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
     <aside class="sidebar">
 
         <div class="logo">
-            <img src="logo.png" alt="Rally Logo" class="nav-logo" />
+            <img src="img/logo.png" alt="Rally Logo" class="nav-logo" />
             <div>
                 <h2>Rally</h2>
                 <p>Learn • Track • Connect</p>
             </div>
         </div>
 
-        <button>Create Post</button>
+        <a href="create_post.html">
+            <button>Create Post</button> <!-- this part needs fixing -->
+        </a>
 
         <nav>
             <a href="index.html">Home</a>
-            <a href="">Lessons</a>
-            <a href="#">Progress</a>
+            <a href="lessoncatalogue.html">Lessons</a>
+            <a href="lessoncatalogue.html">Progress</a>
             <a href="community.html">Community</a>
             <a href="messages.html">Messages</a>
+            <a href="search.html">Search</a>
         </nav>
 
         <div class="sidebar-profile">
-            <img src="messages_pfps/jmat.jpg" alt="Profile">
+            <img src="img/pfps/jmat.jpg" alt="Profile">
             <div>
                 <p>Josh Chung</p>
                 <p>Profile Information</p>
             </div>
-            <button>More</button>
+            <a href="profile.html">
+                <button>More</button> <!-- made this clickable tho might need improvement -->
+            </a>
         </div>
 
     </aside>
@@ -76,7 +81,7 @@
                     <section class="post-create">
 
                         <div class="post-input">
-                            <img src="messages_pfps/jmat.jpg" alt="Profile">
+                            <img src="img/pfps/jmat.jpg" alt="Profile">
                             <textarea placeholder="Write a post..."></textarea>
                         </div>
 
