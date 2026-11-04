@@ -38,7 +38,7 @@ img {
 /* universal navbar start */
 
 .navbar {
-    position: fixed;
+    position: sticky;
     top: 0;
     left: 0;
     right: 0;
@@ -120,6 +120,7 @@ img {
     display: flex;
     flex: 1;
     min-height: calc(100vh - 72px);
+    margin-top: 72px;
 }
 
 /* universal sidebar start */
