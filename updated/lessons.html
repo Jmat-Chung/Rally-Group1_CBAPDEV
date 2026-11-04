@@ -3,98 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lesson Catalogue - Rally</title>
-    <link rel="stylesheet" type="text/css" href="css/lessoncatalogue.css">
+    <title>Rally - Lessons</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/universal.css">
+    <link rel="stylesheet" href="css/lessons.css">
 </head>
 <body>
+    <!-- universal navbar start -->
 
-    <div class="catalogue-layout">
-
-        <!-- Main Navigation Sidebar -->
-        <aside class="catalogue-sidebar">
-            <div class="sidebar-brand">
-                <a href="index.html" class="logo"></a>
-                <div class="brand-text">
-                    <h1 id="rally">RALLY</h1>
-                    <span class="brand-tagline">LEARN • TRACK • CONNECT</span>
+    <header class="navbar">
+        <a href="index.html">
+            <div class="logo">
+                <img src="img/logo.png" alt="Rally Logo" class="nav-logo" />
+                <div>
+                    <h2>Rally</h2>
+                    <p>Learn • Track • Connect</p>
                 </div>
             </div>
+        </a>
 
-            
+        <div class="header-buttons">
+            <a href="messages.html">
+                <button>Messages</button>
+            </a>
+            <a href="create_post.html">
+                <button>Create +</button>
+            </a>
+            <a href="profile.html">
+                <img src="img/pfps/jmat.jpg" alt="Profile" />
+            </a>
+        </div>
+    </header>
 
-            <nav class="sidebar-nav-menu">
-                <a href="index.html" class="sidebar-nav-item">
-                    <span class="icon icon-home"></span>
-                    <span>Home</span>
-                </a>
-                <a href="lessoncatalogue.html" class="sidebar-nav-item active">
-                    <span class="icon icon-lesson"></span>
-                    <span>Lessons</span>
-                </a>
-                <a href="statistics.html" class="sidebar-nav-item">
-                    <span class="icon icon-vr"></span>
-                    <span>Statistics</span>
-                </a>
-                <a href="community.html" class="sidebar-nav-item">
-                    <span class="icon icon-groups"></span>
-                    <span>Community</span>
-                </a>
-                <a href="messages.html" class="sidebar-nav-item">
-                    <span class="icon icon-msg"></span>
-                    <span>Messages</span>
-                </a>
-                <a href="search.html" class="sidebar-nav-item">
-                    <span class="icon icon-search"></span>
-                    <span>Search</span>
-                </a>
+    <!-- universal navbar end-->
+
+    <div class="app-layout">
+        <!-- universal sidebar start -->
+
+        <aside class="sidebar">
+            <nav>
+                <a href="search.html">Search</a>
+                <a href="messages.html">Messages</a>
+                <a href="community.html">Community</a>
+                <a href="lessons.html">Lessons</a>
             </nav>
+            <a href="profile.html" class="sidebar-profile">
+                <img src="img/pfps/jmat.jpg" alt="Profile">
+                <div>
+                    <p>Josh Chung</p>
+                    <p>Profile Information</p>
+                </div>
+            </a>
         </aside>
 
-        <!-- Main Workspace Area -->
-        <div class="catalogue-main-container">
+        <!-- universal sidebar end -->
+        <!-- actual page -->
 
-            <!-- Global Top Header Bar -->
-            <header class="catalogue-top-header">
-               
-
-                <div class="header-action-group">
-                    
-                    <div class="header-profile-avatar">
-                        <img src="img/pfps/victor.jpg" alt="User Profile">
-                    </div>
-                </div>
-            </header>
-
-            <!-- Scrollable Catalogue Content Area -->
-            <main class="catalogue-content-body">
-
-                <!-- Hero Banner & Mastery Widget -->
+        <main class="page-container">
+            <div class="main-content">
                 <section class="hero-overview-row">
                     <div class="hero-curriculum-card">
                         <div class="badge-group">
                             <span class="badge badge-outline">INTERACTIVE TRAINING & CURRICULUM</span>
-                          
+
                         </div>
                         <h1 class="hero-title">Master the Game</h1>
                         <p class="hero-description">
                             Learn at your own pace, one skill at a time. From kitchen-line touch dinks to tournament-ready third shot drops and proactive doubles movement.
                         </p>
-                        
+
                     </div>
 
                     <div class="hero-mastery-card">
                         <div class="mastery-card-header">
                             <h3>Overall Mastery</h3>
-                           
+
                         </div>
                         <div class="mastery-score-row">
                             <div class="score-display">
                                 <span class="score-large">1</span>
                                 <span class="score-total">/5 completed</span>
                             </div>
-                            
+
                         </div>
-                       
+
                     </div>
                 </section>
 
@@ -115,10 +109,10 @@
                             <div class="curriculum-media-wrapper">
                                 <img src="img/lesson_pics/Intro.png" alt="Introduction to Pickleball" class="curriculum-card-img">
                                 <span class="status-badge completed-badge">✓ COMPLETED</span>
-                              
+
                             </div>
                             <div class="curriculum-card-content">
-                                
+
                                 <h3 class="curriculum-title">Introduction to Pickleball</h3>
                                 <p class="curriculum-desc">Learn the basics of pickleball, including non-volley zone rules, equipment, and fundamental scoring techniques.</p>
                                 <div class="curriculum-progress-block">
@@ -138,16 +132,16 @@
                             <div class="curriculum-media-wrapper">
                                 <img src="img/lesson_pics/Serving.png" alt="Serving Techniques" class="curriculum-card-img">
                                 <span class="status-badge progress-badge">IN PROGRESS</span>
-                               
+
                             </div>
                             <div class="curriculum-card-content">
-                              
+
                                 <h3 class="curriculum-title">Serving Techniques</h3>
                                 <p class="curriculum-desc">Learn the proper techniques for serving in pickleball, including underhand mechanics and deep serves.</p>
                                 <div class="curriculum-progress-block">
                                     <div class="progress-info-row">
                                         <span class="progress-text-highlight">40% Completed</span>
-                    
+
                                     </div>
                                     <div class="curriculum-progress-track">
                                         <div class="curriculum-progress-fill" style="width: 40%;"></div>
@@ -162,16 +156,16 @@
                             <div class="curriculum-media-wrapper">
                                 <img src="img/lesson_pics/Return.png" alt="Returning the Ball" class="curriculum-card-img">
                                 <span class="status-badge progress-badge">NOT FINISHED</span>
-                            
+
                             </div>
                             <div class="curriculum-card-content">
-                              
+
                                 <h3 class="curriculum-title">Returning the Ball</h3>
                                 <p class="curriculum-desc">Learn the proper techniques for returning the ball, court positioning after serve, and deep baseline placement.</p>
                                 <div class="curriculum-progress-block">
                                     <div class="progress-info-row">
                                         <span>Not Started</span>
-                                        
+
                                     </div>
                                     <div class="curriculum-progress-track">
                                         <div class="curriculum-progress-fill" style="width: 0%;"></div>
@@ -186,16 +180,16 @@
                             <div class="curriculum-media-wrapper">
                                 <img src="img/lesson_pics/ForehandsDinks.png" alt="Forehand Shots" class="curriculum-card-img">
                                 <span class="status-badge progress-badge">NOT FINISHED</span>
-                          
+
                             </div>
                             <div class="curriculum-card-content">
-                              
+
                                 <h3 class="curriculum-title">Forehand Shots</h3>
                                 <p class="curriculum-desc">Learn the proper techniques for executing forehand shots, top-spin drives, and kitchen-line control.</p>
                                 <div class="curriculum-progress-block">
                                     <div class="progress-info-row">
                                         <span>Not Started</span>
-                                        
+
                                     </div>
                                     <div class="curriculum-progress-track">
                                         <div class="curriculum-progress-fill" style="width: 0%;"></div>
@@ -210,16 +204,16 @@
                             <div class="curriculum-media-wrapper">
                                 <img src="img/lesson_pics/BackhandReset.png" alt="Backhand Shots" class="curriculum-card-img">
                                 <span class="status-badge progress-badge">NOT FINISHED</span>
-                         
+
                             </div>
                             <div class="curriculum-card-content">
-                             
+
                                 <h3 class="curriculum-title">Backhand Shots</h3>
                                 <p class="curriculum-desc">Learn the proper techniques for executing backhand shots, two-handed resets, and soft kitchen drops.</p>
                                 <div class="curriculum-progress-block">
                                     <div class="progress-info-row">
                                         <span>Not Started</span>
-                                        
+
                                     </div>
                                     <div class="curriculum-progress-track">
                                         <div class="curriculum-progress-fill" style="width: 0%;"></div>
@@ -231,11 +225,9 @@
 
                     </div>
                 </section>
-
-            </main>
-        </div>
+            </div>
+        </main>
 
     </div>
-
 </body>
 </html>
