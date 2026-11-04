@@ -1,233 +1,276 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Rally - Communities</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rally - Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/community.css" />
+    <link rel="stylesheet" href="css/universal.css">
+    <link rel="stylesheet" href="css/community.css">
 </head>
-<body class="app-body">
+<body>
+    <!-- universal navbar start -->
 
-    <!-- navbar -->
-    <header class="global-navbar">
-        <a href="index.html" class="nav-brand">
-            <img src="img/logo.png" alt="Rally Logo" class="nav-logo" />
-            <span class="nav-title">Rally</span>
+    <header class="navbar">
+        <a href="index.html">
+            <div class="logo">
+                <img src="img/logo.png" alt="Rally Logo" class="nav-logo" />
+                <div>
+                    <h2>Rally</h2>
+                    <p>Learn • Track • Connect</p>
+                </div>
+            </div>
         </a>
 
-        <nav class="nav-links">
-            <a href="lessoncatalogue.html" class="nav-link">Lessons</a>
-            <a href="community.html" class="nav-link active">Communities</a>
-            <a href="messages.html" class="nav-link">Messages</a>
-            <a href="profile.html" class="nav-link">Profile</a>
-            <a href="settings.html" class="nav-link">Settings</a>
-        </nav>
+        <div class="header-buttons">
+            <a href="messages.html">
+                <button>Messages</button>
+            </a>
+            <a href="create_post.html">
+                <button>Create +</button>
+            </a>
+            <a href="profile.html">
+                <img src="img/pfps/jmat.jpg" alt="Profile" />
+            </a>
+        </div>
     </header>
 
-    <!-- main box -->
-    <div class="app-container">
+    <!-- universal navbar end-->
 
-        <!-- left side: communities -->
-        <aside class="left-panel">
+    <div class="app-layout">
+        <!-- universal sidebar start -->
 
-            <div class="messages-community-switch">
-                <a href="messages.html" class="switch-btn">Messages</a>
-                <a href="community.html" class="switch-btn active">Community</a>
-            </div>
-
-            <div class="search-communities">
-                <input type="text" placeholder="Find communities..." />
-            </div>
-
-            <div class="community-list">
-
-                <a href="#" class="community-item active">
-                    <div class="community-photo">DLSU</div>
-                    <div class="community-info">
-                        <div class="community-header-row">
-                            <span class="community-name">DLSU Laguna Pickleball</span>
-                        </div>
-                        <p class="community-member-info">34 members • 2 online</p>
-                    </div>
-                </a>
-
-                <a href="#" class="community-item">
-                    <div class="community-photo">GOAT</div>
-                    <div class="community-info">
-                        <div class="community-header-row">
-                            <span class="community-name">Pickleball Goats</span>
-                        </div>
-                        <p class="community-member-info">5,210 members • 12 online</p>
-                    </div>
-                </a>
-
-                <a href="#" class="community-item">
-                    <div class="community-photo">AO</div>
-                    <div class="community-info">
-                        <div class="community-header-row">
-                            <span class="community-name">Alpha Omega Pickleball Court</span>
-                        </div>
-                        <p class="community-member-info">5,210 members • 12 online</p>
-                    </div>
-                </a>
-
-                <a href="#" class="community-item">
-                    <div class="community-photo">PH</div>
-                    <div class="cocommunitynv-info">
-                        <div class="community-header-row">
-                            <span class="community-name">Pickleball PH</span>
-                        </div>
-                        <p class="community-member-info">130,030 members • 12,309 online</p>
-                    </div>
-                </a>
-
-            </div>
+        <aside class="sidebar">
+            <nav>
+                <a href="search.html">Search</a>
+                <a href="messages.html">Messages</a>
+                <a href="community.html">Community</a>
+                <a href="lessons.html">Lessons</a>
+            </nav>
+            <a href="profile.html" class="sidebar-profile">
+                <img src="img/pfps/jmat.jpg" alt="Profile">
+                <div>
+                    <p>Josh Chung</p>
+                    <p>Profile Information</p>
+                </div>
+            </a>
         </aside>
 
-        <!-- da middle - community feed -->
-        <main class="main-feed">
-            <header class="community-feed">
-                <div>
-                    <h2>DLSU Laguna Pickleball</h2>
-                    <span class="community-description">Everything Pickleball for DLSU Laguna Students</span>
-                </div>
-            </header>
-            <div class="posts-scroll-feed">
+        <!-- universal sidebar end -->
+        <!-- actual page -->
 
-                <article class="post">
-                    <div class="post-info">
-                        <span class="post-author">@jmat_chung</span>
-                        <span class="post-time">15 minutes ago</span>
+        <main class="page-container">
+            <div class="app-container">
+
+                <!-- left side: communities -->
+                <aside class="left-panel">
+
+                    <!-- messages/community toggle + search tong naka comment out -->
+                    <!--
+                    <div class="messages-community-switch">
+                        <a href="messages.html" class="switch-btn">Messages</a>
+                        <a href="community.html" class="switch-btn active">Community</a>
                     </div>
-                    <h3 class="post-title">Lets play pickleball dito samin</h3>
-                    <p class="post-description">reserved court ng 4-8pm bery naysh</p>
-                    <div class="post-actions">
-                        <span>1 Comment</span>
-                        <span>2 Likes</span>
-                        <span>Share</span>
+
+                    <div class="search-communities">
+                        <input type="text" placeholder="Find communities..." />
                     </div>
-                    <div class="post-top-comment">
-                        <div class="top-comment-header">
-                            <span class="top-comment-author">@zechiengpagkain</span>
-                            <span class="top-comment-time">• 3 min ago</span>
+                        -->
+
+                    <div class="community-list">
+
+                        <a href="#" class="community-item active">
+                            <div class="community-photo">DLSU</div>
+                            <div class="community-info">
+                                <div class="community-header-row">
+                                    <span class="community-name">DLSU Laguna Pickleball</span>
+                                </div>
+                                <p class="community-member-info">34 members • 2 online</p>
+                            </div>
+                        </a>
+
+                        <a href="#" class="community-item">
+                            <div class="community-photo">GOAT</div>
+                            <div class="community-info">
+                                <div class="community-header-row">
+                                    <span class="community-name">Pickleball Goats</span>
+                                </div>
+                                <p class="community-member-info">5,210 members • 12 online</p>
+                            </div>
+                        </a>
+
+                        <a href="#" class="community-item">
+                            <div class="community-photo">AO</div>
+                            <div class="community-info">
+                                <div class="community-header-row">
+                                    <span class="community-name">Alpha Omega Pickleball Court</span>
+                                </div>
+                                <p class="community-member-info">5,210 members • 12 online</p>
+                            </div>
+                        </a>
+
+                        <a href="#" class="community-item">
+                            <div class="community-photo">PH</div>
+                            <div class="cocommunitynv-info">
+                                <div class="community-header-row">
+                                    <span class="community-name">Pickleball PH</span>
+                                </div>
+                                <p class="community-member-info">130,030 members • 12,309 online</p>
+                            </div>
+                        </a>
+
+                    </div>
+                </aside>
+
+                <!-- da middle - community feed -->
+                <main class="main-feed">
+                    <header class="community-feed">
+                        <div>
+                            <h2>DLSU Laguna Pickleball</h2>
+                            <span class="community-description">Everything Pickleball for DLSU Laguna Students</span>
                         </div>
-                        <p class="top-comment-body">g preee</p>
-                    </div>
-                </article>
+                    </header>
+                    <div class="posts-scroll-feed">
 
-                <article class="post">
-                    <div class="post-info">
-                        <span class="post-author">@alfnsrcld</span>
-                        <span class="post-time">1 hour ago</span>
+                        <article class="post">
+                            <div class="post-info">
+                                <span class="post-author">@jmat_chung</span>
+                                <span class="post-time">15 minutes ago</span>
+                            </div>
+                            <h3 class="post-title">Lets play pickleball dito samin</h3>
+                            <p class="post-description">reserved court ng 4-8pm bery naysh</p>
+                            <div class="post-actions">
+                                <span>1 Comment</span>
+                                <span>2 Likes</span>
+                                <span>Share</span>
+                            </div>
+                            <div class="post-top-comment">
+                                <div class="top-comment-header">
+                                    <span class="top-comment-author">@zechiengpagkain</span>
+                                    <span class="top-comment-time">• 3 min ago</span>
+                                </div>
+                                <p class="top-comment-body">g preee</p>
+                            </div>
+                        </article>
+
+                        <article class="post">
+                            <div class="post-info">
+                                <span class="post-author">@alfnsrcld</span>
+                                <span class="post-time">1 hour ago</span>
+                            </div>
+                            <h3 class="post-title">I BROKE MY MONITOR PLAYING VR PICKLEBALL</h3>
+                            <p class="post-description">i wasnt even hitting that hard T-T i barely tapped the edge and it cracked im so cooked</p>
+                            <div class="post-actions">
+                                <span>24 Comments</span>
+                                <span>142 Likes</span>
+                                <span>Share</span>
+                            </div>
+                            <div class="post-top-comment">
+                                <div class="top-comment-header">
+                                    <span class="top-comment-author">@vvictorvasco</span>
+                                    <span class="top-comment-time">• 34 min ago</span>
+                                </div>
+                                <p class="top-comment-body">HAHAHAHHAHAHAHHAHAHAHAHAHAHAHHAHAH</p>
+                            </div>
+                        </article>
+
+                        <article class="post">
+                            <div class="post-info">
+                                <span class="post-author">@vvictorvasco</span>
+                                <span class="post-time">2 hours ago</span>
+                            </div>
+                            <h3 class="post-title">Looking for teammates/playmates</h3>
+                            <p class="post-description">2.5-3.5 DUPR only lets play tomorrow at the covered court (if they allow us haha)</p>
+                            <div class="post-actions">
+                                <span>0 Comments</span>
+                                <span>5 Likes</span>
+                                <span>Share</span>
+                            </div>
+                        </article>
+
+                        <article class="post">
+                            <div class="post-info">
+                                <span class="post-author">@shin_ing.shimmering</span>
+                                <span class="post-time">3 hours ago</span>
+                            </div>
+                            <h3 class="post-title">Alpha Omega court in Carmona</h3>
+                            <p class="post-description">great court plus camera usage for only 550 per hour</p>
+                            <!-- figure out the video -->
+                            <div class="post-actions">
+                                <span>0 Comments</span>
+                                <span>540 Likes</span>
+                                <span>Share</span>
+                            </div>
+                        </article>
+
+                        <article class="post">
+                            <div class="post-info">
+                                <span class="post-author">@ki1r0cl0v3r</span>
+                                <span class="post-time">7 hours ago</span>
+                            </div>
+                            <h3 class="post-title">Pickleball Paddle for Sale</h3>
+                            <p class="post-description">1k</p>
+                            <div class="post-media-container">
+                                <img src="img/sample-post-img.png" alt="Pickleball Court" />
+                            </div>
+                            <div class="post-actions">
+                                <span>3 Comments</span>
+                                <span>128 Likes</span>
+                                <span>Share</span>
+                            </div>
+                            <div class="post-top-comment">
+                                <div class="top-comment-header">
+                                    <span class="top-comment-author">@a_person</span>
+                                    <span class="top-comment-time">• 2h ago</span>
+                                </div>
+                                <p class="top-comment-body">OMG ITS PINK ILL BUY IT</p>
+                            </div>
+                        </article>
+
                     </div>
-                    <h3 class="post-title">I BROKE MY MONITOR PLAYING VR PICKLEBALL</h3>
-                    <p class="post-description">i wasnt even hitting that hard T-T i barely tapped the edge and it cracked im so cooked</p>
-                    <div class="post-actions">
-                        <span>24 Comments</span>
-                        <span>142 Likes</span>
-                        <span>Share</span>
+                </main>
+
+                <!-- community info -->
+                <aside class="right-panel">
+                    <div class="create-post">
+                        <a href="create_community_post.html" class="create-post-btn">+ Create Post</a>
                     </div>
-                    <div class="post-top-comment">
-                        <div class="top-comment-header">
-                            <span class="top-comment-author">@vvictorvasco</span>
-                            <span class="top-comment-time">• 34 min ago</span>
+
+                    <div class="community-profile">
+                        <h2>DLSU Laguna Pickleball</h2>
+                        <span class="community-category">Community Hub</span>
+                        <p class="community-description">The official community page of the DLSU Lagune Pickleball community. </p>
+                    </div>
+
+                    <div class="community-details">
+                        <div class="community-detail-members">
+                            <strong>34</strong>
+                            <span>Members</span>
                         </div>
-                        <p class="top-comment-body">HAHAHAHHAHAHAHHAHAHAHAHAHAHAHHAHAH</p>
-                    </div>
-                </article>
 
-                <article class="post">
-                    <div class="post-info">
-                        <span class="post-author">@vvictorvasco</span>
-                        <span class="post-time">2 hours ago</span>
-                    </div>
-                    <h3 class="post-title">Looking for teammates/playmates</h3>
-                    <p class="post-description">2.5-3.5 DUPR only lets play tomorrow at the covered court (if they allow us haha)</p>
-                    <div class="post-actions">
-                        <span>0 Comments</span>
-                        <span>5 Likes</span>
-                        <span>Share</span>
-                    </div>
-                </article>
-
-                <article class="post">
-                    <div class="post-info">
-                        <span class="post-author">@shin_ing.shimmering</span>
-                        <span class="post-time">3 hours ago</span>
-                    </div>
-                    <h3 class="post-title">Alpha Omega court in Carmona</h3>
-                    <p class="post-description">great court plus camera usage for only 550 per hour</p>
-                    <!-- figure out the video -->
-                    <div class="post-actions">
-                        <span>0 Comments</span>
-                        <span>540 Likes</span>
-                        <span>Share</span>
-                    </div>
-                </article>
-
-                <article class="post">
-                    <div class="post-info">
-                        <span class="post-author">@ki1r0cl0v3r</span>
-                        <span class="post-time">7 hours ago</span>
-                    </div>
-                    <h3 class="post-title">Pickleball Paddle for Sale</h3>
-                    <p class="post-description">1k</p>
-                    <div class="post-media-container">
-                        <img src="img/sample-post-img.png" alt="Pickleball Court" />
-                    </div>
-                    <div class="post-actions">
-                        <span>3 Comments</span>
-                        <span>128 Likes</span>
-                        <span>Share</span>
-                    </div>
-                    <div class="post-top-comment">
-                        <div class="top-comment-header">
-                            <span class="top-comment-author">@a_person</span>
-                            <span class="top-comment-time">• 2h ago</span>
+                        <div class="community-detail-admin">
+                            <strong>@vvictorvasco</strong>
+                            <span>Community Admin</span>
                         </div>
-                        <p class="top-comment-body">OMG ITS PINK ILL BUY IT</p>
                     </div>
-                </article>
+
+                    <div class="community-guidelines">
+                        <h3>Community Guidelines</h3>
+                        <ol class="community-guidelines-list">
+                            <li>1. Be chill</li>
+                            <li>2. Be cool</li>
+                            <li>3. Dont be trash</li>
+                            <!-- if anyone could figure out why my ordered list is not automatically giving number that would be great-->
+                            <!-- these numbers are manually done T_T -->
+                        </ol>
+                    </div>
+                </aside>
 
             </div>
         </main>
 
-        <!-- community info -->
-        <aside class="right-panel">
-            <div class="create-post">
-                <a href="create_community_post.html" class="create-post-btn">+ Create Post</a>
-            </div>
-
-            <div class="community-profile">
-                <h2>DLSU Laguna Pickleball</h2>
-                <span class="community-category">Community Hub</span>
-                <p class="community-description">The official community page of the DLSU Lagune Pickleball community. </p>
-            </div>
-
-            <div class="community-details">
-                <div class="community-detail-members">
-                    <strong>34</strong>
-                    <span>Members</span>
-                </div>
-
-                <div class="community-detail-admin">
-                    <strong>@vvictorvasco</strong>
-                    <span>Community Admin</span>
-                </div>
-            </div>
-
-            <div class="community-guidelines">
-                <h3>Community Guidelines</h3>
-                <ol class="community-guidelines-list">
-                    <li>1. Be chill</li>
-                    <li>2. Be cool</li>
-                    <li>3. Dont be trash</li>
-                    <!-- if anyone could figure out why my ordered list is not automatically giving number that would be great-->
-                    <!-- these numbers are manually done T_T -->
-                </ol>
-            </div>
-        </aside>
-
     </div>
-
 </body>
 </html>
