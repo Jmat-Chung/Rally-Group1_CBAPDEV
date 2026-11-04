@@ -1,9 +1,18 @@
+.page-container {
+    flex: 1;
+    min-width: 0;
+    margin-left: 260px;
+    height: calc(100vh - 72px);
+    overflow: hidden;
+}
+
 .app-container {
     flex: 1;
     height: calc(100vh - 72px);
     overflow: hidden;
     display: flex;
     width: 100%;
+    margin-top: 72px;
 }
 
 /* left side stuff */

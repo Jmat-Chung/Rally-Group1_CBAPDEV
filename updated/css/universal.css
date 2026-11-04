@@ -38,7 +38,7 @@ img {
 /* universal navbar start */
 
 .navbar {
-    position: sticky;
+    position: fixed;
     top: 0;
     left: 0;
     right: 0;
@@ -51,6 +51,7 @@ img {
     justify-content: space-between;
     gap: 20px;
     border-bottom: 1px solid var(--color-border);
+    z-index: 100;
 }
 
 .logo {
@@ -211,5 +212,5 @@ img {
 }
 
 .main-content {
-    padding: 102px 30px 30px;
+    padding: 24px 30px 30px;
 }

@@ -3,430 +3,432 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rally - Search</title>
+    <title>Rally - Home</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/universal.css">
     <link rel="stylesheet" href="css/search.css">
 </head>
 <body>
-<aside class="sidebar">
+    <!-- universal navbar start -->
 
-    <div class="logo">
-        <img src="img/logo.png" alt="Rally Logo" class="nav-logo" />
-        <div>
-            <h2>Rally</h2>
-            <p>Learn • Track • Connect</p>
-        </div>
-    </div>
-
-    <a href="create_post.html">
-        <button>Create Post</button> <!-- this part needs fixing -->
-    </a>
-
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="lessoncatalogue.html">Lessons</a>
-        <a href="statistics.html">Statistics</a>
-        <a href="community.html">Community</a>
-        <a href="messages.html">Messages</a>
-        <a href="search.html">Search</a>
-    </nav>
-
-    <div class="sidebar-profile">
-        <img src="img/pfps/jmat.jpg" alt="Profile">
-        <div>
-            <p>Josh Chung</p>
-            <p>Profile Information</p>
-        </div>
-        <a href="profile.html">Profile</a>
-    </div>
-
-</aside>
-
-<div class="page-container">
-
-    <header>
-        <div class="search-bar">
-            <input type="text" placeholder="Search players, courts, groups, coaches..." value="Pickleball">
-        </div>
+    <header class="navbar">
+        <a href="index.html">
+            <div class="logo">
+                <img src="img/logo.png" alt="Rally Logo" class="nav-logo" />
+                <div>
+                    <h2>Rally</h2>
+                    <p>Learn • Track • Connect</p>
+                </div>
+            </div>
+        </a>
 
         <div class="header-buttons">
-            <button>Log Practice</button>
-            <button>Schedule Match</button>
-            <button>Notifications</button>
+            <a href="messages.html">
+                <button>Messages</button>
+            </a>
+            <a href="create_post.html">
+                <button>Create +</button>
+            </a>
+            <a href="profile.html">
+                <img src="img/pfps/jmat.jpg" alt="Profile" />
+            </a>
         </div>
     </header>
 
-    <div class="main-content">
+    <!-- universal navbar end-->
 
-        <div class="search-container">
+    <div class="app-layout">
+        <!-- universal sidebar start -->
 
-            <div class="search-header-banner">
-                <h1>Search & Discover</h1>
-                <p>Find players, community groups, nearby courts, and certified coaches in the Rally network.</p>
-            </div>
-
-            <nav class="search-filters">
-                <button class="active">All Results (20)</button>
-                <button>Players (5)</button>
-                <button>Groups (5)</button>
-                <button>Courts (5)</button>
-                <button>Coaches (5)</button>
+        <aside class="sidebar">
+            <nav>
+                <a href="search.html">Search</a>
+                <a href="messages.html">Messages</a>
+                <a href="community.html">Community</a>
+                <a href="lessons.html">Lessons</a>
             </nav>
+            <a href="profile.html" class="sidebar-profile">
+                <img src="img/pfps/jmat.jpg" alt="Profile">
+                <div>
+                    <p>Josh Chung</p>
+                    <p>Profile Information</p>
+                </div>
+            </a>
+        </aside>
 
-            <div class="content-layout">
+        <!-- universal sidebar end -->
+        <!-- actual page -->
 
-                <div class="search-results-main">
+        <main class="page-container">
+            <div class="main-content">
+                <div class="search-container">
 
-                    <section class="search-section">
-                        <div class="section-title">
-                            <h3>Players & Community</h3>
-                            <a href="#">View All Players</a>
+                    <div class="search-header-banner">
+                        <h1>Search & Discover</h1>
+                        <p>Find players, community groups, nearby courts, and certified coaches in the Rally network.</p>
+                    </div>
+
+                    <nav class="search-filters">
+                        <button class="active">All Results (20)</button>
+                        <button>Players (5)</button>
+                        <button>Groups (5)</button>
+                        <button>Courts (5)</button>
+                        <button>Coaches (5)</button>
+                    </nav>
+
+                    <div class="content-layout">
+
+                        <div class="search-results-main">
+
+                            <section class="search-section">
+                                <div class="section-title">
+                                    <h3>Players & Community</h3>
+                                    <a href="#">View All Players</a>
+                                </div>
+
+                                <div class="results-list">
+
+                                    <article class="result-card">
+                                        <img src="img/pfps/jmat.jpg" alt="Player Avatar" class="result-avatar">
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>Josh Chung</h4>
+                                                <span class="badge player-badge">Intermediate • 3.5 Rating</span>
+                                            </div>
+                                            <p class="result-subtext">Pikolbolerist | Laguna • Active 2h ago</p>
+                                            <p class="result-bio">Idk what pikolbol is</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">Connect</button>
+                                            <button class="btn-secondary">Message</button>
+                                        </div>
+                                    </article>
+
+                                    <article class="result-card">
+                                        <img src="img/pfps/shin.jpg" alt="Player Avatar" class="result-avatar">
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>Shintaroh Nomoto</h4>
+                                                <span class="badge player-badge">Advanced • 4.0 Rating</span>
+                                            </div>
+                                            <p class="result-subtext">Laguna • Active 15m ago</p>
+                                            <p class="result-bio">Emperor of the game</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">Connect</button>
+                                            <button class="btn-secondary">Message</button>
+                                        </div>
+                                    </article>
+
+                                    <article class="result-card">
+                                        <img src="img/pfps/jhobert.jpg" alt="Player Avatar" class="result-avatar">
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>Alfonso Ricalde</h4>
+                                                <span class="badge player-badge">Beginner • 2.5 Rating</span>
+                                            </div>
+                                            <p class="result-subtext">Laguna • Active 1d ago</p>
+                                            <p class="result-bio">VR pikolbol broke my monitor</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">Connect</button>
+                                            <button class="btn-secondary">Message</button>
+                                        </div>
+                                    </article>
+
+                                    <article class="result-card">
+                                        <img src="img/pfps/victor.jpg" alt="Player Avatar" class="result-avatar">
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>Victor Vasco</h4>
+                                                <span class="badge player-badge">Intermediate • 3.5 Rating</span>
+                                            </div>
+                                            <p class="result-subtext">Laguna • Active 3h ago</p>
+                                            <p class="result-bio">Mustache is life</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">Connect</button>
+                                            <button class="btn-secondary">Message</button>
+                                        </div>
+                                    </article>
+
+                                    <article class="result-card">
+                                        <img src="img/pfps/zach.jpg" alt="Player Avatar" class="result-avatar">
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>Zach Cruz</h4>
+                                                <span class="badge player-badge">Intermediate • 2.0 Rating</span>
+                                            </div>
+                                            <p class="result-subtext">Pasig City • Active 5h ago</p>
+                                            <p class="result-bio">idek</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">Connect</button>
+                                            <button class="btn-secondary">Message</button>
+                                        </div>
+                                    </article>
+
+                                </div>
+                            </section>
+
+                            <section class="search-section">
+                                <div class="section-title">
+                                    <h3>Groups & Communities</h3>
+                                    <a href="#">View All Groups</a>
+                                </div>
+
+                                <div class="results-list">
+
+                                    <article class="result-card">
+                                        <div class="result-icon group-icon">👥</div>
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>House of Jaime</h4>
+                                                <span class="badge group-badge">142 Members</span>
+                                            </div>
+                                            <p class="result-subtext">University Group • Taft Avenue, Manila</p>
+                                            <p class="result-bio">Bio</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">Join Group</button>
+                                        </div>
+                                    </article>
+
+                                    <article class="result-card">
+                                        <div class="result-icon group-icon">👥</div>
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>House of Miguel</h4>
+                                                <span class="badge group-badge">142 Members</span>
+                                            </div>
+                                            <p class="result-subtext">University Group • Taft Avenue, Manila</p>
+                                            <p class="result-bio">Bio</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">Join Group</button>
+                                        </div>
+                                    </article>
+
+                                    <article class="result-card">
+                                        <div class="result-icon group-icon">👥</div>
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>House of Mutien Marie</h4>
+                                                <span class="badge group-badge">142 Members</span>
+                                            </div>
+                                            <p class="result-subtext">University Group • Taft Avenue, Manila</p>
+                                            <p class="result-bio">Bio</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">Join Group</button>
+                                        </div>
+                                    </article>
+
+                                    <article class="result-card">
+                                        <div class="result-icon group-icon">👥</div>
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>House of Benilde</h4>
+                                                <span class="badge group-badge">142 Members</span>
+                                            </div>
+                                            <p class="result-subtext">University Group • Taft Avenue, Manila</p>
+                                            <p class="result-bio">Bio</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">Join Group</button>
+                                        </div>
+                                    </article>
+
+                                    <article class="result-card">
+                                        <div class="result-icon group-icon">👥</div>
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>House of Solomon</h4>
+                                                <span class="badge group-badge">142 Members</span>
+                                            </div>
+                                            <p class="result-subtext">University Group • Taft Avenue, Manila</p>
+                                            <p class="result-bio">Bio</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">Join Group</button>
+                                        </div>
+                                    </article>
+
+                                </div>
+                            </section>
+
+                            <section class="search-section">
+                                <div class="section-title">
+                                    <h3>Nearby Pickleball Courts</h3>
+                                    <a href="#">View All Courts</a>
+                                </div>
+
+                                <div class="results-list">
+
+                                    <article class="result-card">
+                                        <div class="result-icon court-icon">📍</div>
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>DLSU Pickleball Courts</h4>
+                                                <span class="badge court-badge">Indoor • 4 Courts</span>
+                                            </div>
+                                            <p class="result-subtext">Laguna • 2.4 km away</p>
+                                            <p class="result-bio">Cant use it even if u wanted to</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">View Courts</button>
+                                        </div>
+                                    </article>
+
+                                    <article class="result-card">
+                                        <div class="result-icon court-icon">📍</div>
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>DLSU Pickleball Courts</h4>
+                                                <span class="badge court-badge">Indoor • 4 Courts</span>
+                                            </div>
+                                            <p class="result-subtext">Laguna • 2.4 km away</p>
+                                            <p class="result-bio">Cant use it even if u wanted to</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">View Courts</button>
+                                        </div>
+                                    </article>
+
+                                    <article class="result-card">
+                                        <div class="result-icon court-icon">📍</div>
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>DLSU Pickleball Courts</h4>
+                                                <span class="badge court-badge">Indoor • 4 Courts</span>
+                                            </div>
+                                            <p class="result-subtext">Laguna • 2.4 km away</p>
+                                            <p class="result-bio">Cant use it even if u wanted to</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">View Courts</button>
+                                        </div>
+                                    </article>
+
+                                    <article class="result-card">
+                                        <div class="result-icon court-icon">📍</div>
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>DLSU Pickleball Courts</h4>
+                                                <span class="badge court-badge">Indoor • 4 Courts</span>
+                                            </div>
+                                            <p class="result-subtext">Laguna • 2.4 km away</p>
+                                            <p class="result-bio">Cant use it even if u wanted to</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">View Courts</button>
+                                        </div>
+                                    </article>
+
+                                    <article class="result-card">
+                                        <div class="result-icon court-icon">📍</div>
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>DLSU Pickleball Courts</h4>
+                                                <span class="badge court-badge">Indoor • 4 Courts</span>
+                                            </div>
+                                            <p class="result-subtext">Laguna • 2.4 km away</p>
+                                            <p class="result-bio">Cant use it even if u wanted to</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">View Courts</button>
+                                        </div>
+                                    </article>
+
+                                </div>
+                            </section>
+
+                            <section class="search-section">
+                                <div class="section-title">
+                                    <h3>Coaches & Instructors</h3>
+                                    <a href="#">View All Coaches</a>
+                                </div>
+
+                                <div class="results-list">
+
+                                    <article class="result-card">
+                                        <img src="img/pfps/victor.jpg" alt="Coach Avatar" class="result-avatar">
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>Coach Victor Vasco</h4>
+                                                <span class="badge coach-badge">Certified GOAT • DUPR 5.0</span>
+                                            </div>
+                                            <p class="result-subtext">Specialty: Everything</p>
+                                            <p class="result-bio">Too good</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary">Hire Coach</button>
+                                            <button class="btn-secondary">Profile</button>
+                                        </div>
+                                    </article>
+
+                                </div>
+                            </section>
+
                         </div>
 
-                        <div class="results-list">
+                        <aside class="right-sidebar">
 
-                            <article class="result-card">
-                                <img src="img/pfps/jmat.jpg" alt="Player Avatar" class="result-avatar">
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>Josh Chung</h4>
-                                        <span class="badge player-badge">Intermediate • 3.5 Rating</span>
-                                    </div>
-                                    <p class="result-subtext">Pikolbolerist | Laguna • Active 2h ago</p>
-                                    <p class="result-bio">Idk what pikolbol is</p>
+                            <section class="widget">
+                                <h3>Search Filters</h3>
+                                <div class="filter-group">
+                                    <label>Location / Area</label>
+                                    <select class="filter-select">
+                                        <option>All Locations</option>
+                                        <option>Manila / Taft</option>
+                                        <option>Makati City</option>
+                                        <option>BGC / Taguig</option>
+                                        <option>Quezon City</option>
+                                    </select>
                                 </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">Connect</button>
-                                    <button class="btn-secondary">Message</button>
-                                </div>
-                            </article>
 
-                            <article class="result-card">
-                                <img src="img/pfps/shin.jpg" alt="Player Avatar" class="result-avatar">
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>Shintaroh Nomoto</h4>
-                                        <span class="badge player-badge">Advanced • 4.0 Rating</span>
-                                    </div>
-                                    <p class="result-subtext">Laguna • Active 15m ago</p>
-                                    <p class="result-bio">Emperor of the game</p>
+                                <div class="filter-group">
+                                    <label>Skill Level</label>
+                                    <select class="filter-select">
+                                        <option>Any Level</option>
+                                        <option>Beginner (1.0 - 2.5)</option>
+                                        <option>Intermediate (3.0 - 3.5)</option>
+                                        <option>Advanced (4.0+)</option>
+                                    </select>
                                 </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">Connect</button>
-                                    <button class="btn-secondary">Message</button>
-                                </div>
-                            </article>
 
-                            <article class="result-card">
-                                <img src="img/pfps/jhobert.jpg" alt="Player Avatar" class="result-avatar">
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>Alfonso Ricalde</h4>
-                                        <span class="badge player-badge">Beginner • 2.5 Rating</span>
-                                    </div>
-                                    <p class="result-subtext">Laguna • Active 1d ago</p>
-                                    <p class="result-bio">VR pikolbol broke my monitor</p>
+                                <div class="filter-group">
+                                    <label>Court Type</label>
+                                    <select class="filter-select">
+                                        <option>All Types</option>
+                                        <option>Indoor Climate Controlled</option>
+                                        <option>Outdoor Dedicated</option>
+                                        <option>Covered Courts</option>
+                                    </select>
                                 </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">Connect</button>
-                                    <button class="btn-secondary">Message</button>
-                                </div>
-                            </article>
+                            </section>
 
-                            <article class="result-card">
-                                <img src="img/pfps/victor.jpg" alt="Player Avatar" class="result-avatar">
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>Victor Vasco</h4>
-                                        <span class="badge player-badge">Intermediate • 3.5 Rating</span>
-                                    </div>
-                                    <p class="result-subtext">Laguna • Active 3h ago</p>
-                                    <p class="result-bio">Mustache is life</p>
+                            <section class="widget">
+                                <h3>Popular Searches</h3>
+                                <div class="popular-tags">
+                                    <span class="tag">#BGC_pareh</span>
+                                    <span class="tag">#DUPR_3.5</span>
+                                    <span class="tag">#KitchenDrills</span>
+                                    <span class="tag">#DLSU_Pickleball</span>
+                                    <span class="tag">#PrivateCoach</span>
                                 </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">Connect</button>
-                                    <button class="btn-secondary">Message</button>
-                                </div>
-                            </article>
+                            </section>
 
-                            <article class="result-card">
-                                <img src="img/pfps/zach.jpg" alt="Player Avatar" class="result-avatar">
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>Zach Cruz</h4>
-                                        <span class="badge player-badge">Intermediate • 2.0 Rating</span>
-                                    </div>
-                                    <p class="result-subtext">Pasig City • Active 5h ago</p>
-                                    <p class="result-bio">idek</p>
-                                </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">Connect</button>
-                                    <button class="btn-secondary">Message</button>
-                                </div>
-                            </article>
+                        </aside>
 
-                        </div>
-                    </section>
-
-                    <section class="search-section">
-                        <div class="section-title">
-                            <h3>Groups & Communities</h3>
-                            <a href="#">View All Groups</a>
-                        </div>
-
-                        <div class="results-list">
-
-                            <article class="result-card">
-                                <div class="result-icon group-icon">👥</div>
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>House of Jaime</h4>
-                                        <span class="badge group-badge">142 Members</span>
-                                    </div>
-                                    <p class="result-subtext">University Group • Taft Avenue, Manila</p>
-                                    <p class="result-bio">Bio</p>
-                                </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">Join Group</button>
-                                </div>
-                            </article>
-
-                            <article class="result-card">
-                                <div class="result-icon group-icon">👥</div>
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>House of Miguel</h4>
-                                        <span class="badge group-badge">142 Members</span>
-                                    </div>
-                                    <p class="result-subtext">University Group • Taft Avenue, Manila</p>
-                                    <p class="result-bio">Bio</p>
-                                </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">Join Group</button>
-                                </div>
-                            </article>
-                            
-                            <article class="result-card">
-                                <div class="result-icon group-icon">👥</div>
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>House of Mutien Marie</h4>
-                                        <span class="badge group-badge">142 Members</span>
-                                    </div>
-                                    <p class="result-subtext">University Group • Taft Avenue, Manila</p>
-                                    <p class="result-bio">Bio</p>
-                                </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">Join Group</button>
-                                </div>
-                            </article>
-
-                            <article class="result-card">
-                                <div class="result-icon group-icon">👥</div>
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>House of Benilde</h4>
-                                        <span class="badge group-badge">142 Members</span>
-                                    </div>
-                                    <p class="result-subtext">University Group • Taft Avenue, Manila</p>
-                                    <p class="result-bio">Bio</p>
-                                </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">Join Group</button>
-                                </div>
-                            </article>
-
-                            <article class="result-card">
-                                <div class="result-icon group-icon">👥</div>
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>House of Solomon</h4>
-                                        <span class="badge group-badge">142 Members</span>
-                                    </div>
-                                    <p class="result-subtext">University Group • Taft Avenue, Manila</p>
-                                    <p class="result-bio">Bio</p>
-                                </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">Join Group</button>
-                                </div>
-                            </article>
-
-                        </div>
-                    </section>
-
-                    <section class="search-section">
-                        <div class="section-title">
-                            <h3>Nearby Pickleball Courts</h3>
-                            <a href="#">View All Courts</a>
-                        </div>
-
-                        <div class="results-list">
-
-                            <article class="result-card">
-                                <div class="result-icon court-icon">📍</div>
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>DLSU Pickleball Courts</h4>
-                                        <span class="badge court-badge">Indoor • 4 Courts</span>
-                                    </div>
-                                    <p class="result-subtext">Laguna • 2.4 km away</p>
-                                    <p class="result-bio">Cant use it even if u wanted to</p>
-                                </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">View Courts</button>
-                                </div>
-                            </article>
-
-                            <article class="result-card">
-                                <div class="result-icon court-icon">📍</div>
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>DLSU Pickleball Courts</h4>
-                                        <span class="badge court-badge">Indoor • 4 Courts</span>
-                                    </div>
-                                    <p class="result-subtext">Laguna • 2.4 km away</p>
-                                    <p class="result-bio">Cant use it even if u wanted to</p>
-                                </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">View Courts</button>
-                                </div>
-                            </article>
-
-                            <article class="result-card">
-                                <div class="result-icon court-icon">📍</div>
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>DLSU Pickleball Courts</h4>
-                                        <span class="badge court-badge">Indoor • 4 Courts</span>
-                                    </div>
-                                    <p class="result-subtext">Laguna • 2.4 km away</p>
-                                    <p class="result-bio">Cant use it even if u wanted to</p>
-                                </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">View Courts</button>
-                                </div>
-                            </article>
-
-                            <article class="result-card">
-                                <div class="result-icon court-icon">📍</div>
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>DLSU Pickleball Courts</h4>
-                                        <span class="badge court-badge">Indoor • 4 Courts</span>
-                                    </div>
-                                    <p class="result-subtext">Laguna • 2.4 km away</p>
-                                    <p class="result-bio">Cant use it even if u wanted to</p>
-                                </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">View Courts</button>
-                                </div>
-                            </article>
-
-                            <article class="result-card">
-                                <div class="result-icon court-icon">📍</div>
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>DLSU Pickleball Courts</h4>
-                                        <span class="badge court-badge">Indoor • 4 Courts</span>
-                                    </div>
-                                    <p class="result-subtext">Laguna • 2.4 km away</p>
-                                    <p class="result-bio">Cant use it even if u wanted to</p>
-                                </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">View Courts</button>
-                                </div>
-                            </article>
-
-                        </div>
-                    </section>
-
-                    <section class="search-section">
-                        <div class="section-title">
-                            <h3>Coaches & Instructors</h3>
-                            <a href="#">View All Coaches</a>
-                        </div>
-
-                        <div class="results-list">
-
-                            <article class="result-card">
-                                <img src="img/pfps/victor.jpg" alt="Coach Avatar" class="result-avatar">
-                                <div class="result-details">
-                                    <div class="result-header">
-                                        <h4>Coach Victor Vasco</h4>
-                                        <span class="badge coach-badge">Certified GOAT • DUPR 5.0</span>
-                                    </div>
-                                    <p class="result-subtext">Specialty: Everything</p>
-                                    <p class="result-bio">Too good</p>
-                                </div>
-                                <div class="result-actions">
-                                    <button class="btn-primary">Hire Coach</button>
-                                    <button class="btn-secondary">Profile</button>
-                                </div>
-                            </article>
-
-                        </div>
-                    </section>
+                    </div>
 
                 </div>
-
-                <aside class="right-sidebar">
-
-                    <section class="widget">
-                        <h3>Search Filters</h3>
-                        <div class="filter-group">
-                            <label>Location / Area</label>
-                            <select class="filter-select">
-                                <option>All Locations</option>
-                                <option>Manila / Taft</option>
-                                <option>Makati City</option>
-                                <option>BGC / Taguig</option>
-                                <option>Quezon City</option>
-                            </select>
-                        </div>
-
-                        <div class="filter-group">
-                            <label>Skill Level</label>
-                            <select class="filter-select">
-                                <option>Any Level</option>
-                                <option>Beginner (1.0 - 2.5)</option>
-                                <option>Intermediate (3.0 - 3.5)</option>
-                                <option>Advanced (4.0+)</option>
-                            </select>
-                        </div>
-
-                        <div class="filter-group">
-                            <label>Court Type</label>
-                            <select class="filter-select">
-                                <option>All Types</option>
-                                <option>Indoor Climate Controlled</option>
-                                <option>Outdoor Dedicated</option>
-                                <option>Covered Courts</option>
-                            </select>
-                        </div>
-                    </section>
-
-                    <section class="widget">
-                        <h3>Popular Searches</h3>
-                        <div class="popular-tags">
-                            <span class="tag">#BGC_pareh</span>
-                            <span class="tag">#DUPR_3.5</span>
-                            <span class="tag">#KitchenDrills</span>
-                            <span class="tag">#DLSU_Pickleball</span>
-                            <span class="tag">#PrivateCoach</span>
-                        </div>
-                    </section>
-
-                </aside>
-
             </div>
-
-        </div>
+        </main>
 
     </div>
-
-</div>
-
 </body>
 </html>
