@@ -120,4 +120,27 @@ $(document).ready(function() {
             window.location.href = "index.html" //redirect to home page
         }
     });
+
+    $(".settings-popup").on("click", "#edit-profile", function(event) {
+        event.preventDefault(); //stop refresh
+        //alert("EDIT");
+
+        window.location.href = "profile.html"; //redirect to profile pages
+    });
+
+    $(".settings-popup").on("click", "#logout", function(event) {
+        event.preventDefault(); //stop refresh
+        //alert("LOGOUT");
+
+        window.location.href = "login.html"; //redirect to register page
+    });
+
+    $(".settings-popup").on("click", "#delete-account", function(event) {
+        event.preventDefault(); //stop refresh
+        //alert("DELETE");
+
+        const password = "PASSWORD"; //placeholder since wala pa database
+
+        window.location.href = "register.html"; //redirect to register page
+    });
 });
