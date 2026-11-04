@@ -1,14 +1,19 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@400;600;700&display=swap');
 
-:root {
-    --primary-color: #1a1a1a;
-    --secondary-color: lightgray;
-    --soft-olive: #c1e8a2;
-    --pastel-green: #a2c487;
-    --text: #faf9f7;
-}
 
+:root {
+    --primary-color: #f8fafc; 
+    --surface-color: #ffffff; 
+    --header-bg: #0d3b2e; 
+    --brand-green: #0d3b2e; 
+    --brand-green-hover: #08281f; 
+    --soft-olive: #e8f5e9; 
+    --pastel-green: #15803d; 
+    --text: #0f172a; 
+    --secondary-color: #64748b; 
+    --border-color: #e2e8f0; 
+    --input-bg: #f1f5f9; 
+}
 
 * {
     box-sizing: border-box;
@@ -28,6 +33,7 @@ h1, h2, h3, h4, h5, h6 {
     font-family: "Montserrat", sans-serif;
     color: var(--text);
 }
+
 
 .icon {
     width: 30px;
@@ -86,8 +92,8 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Reusable Action Buttons */
 .post-submit-btn {
-    background-color: var(--pastel-green);
-    color: var(--primary-color);
+    background-color: var(--brand-green);
+    color: #ffffff;
     font-weight: bold;
     border: none;
     padding: 8px 16px;
@@ -98,23 +104,22 @@ h1, h2, h3, h4, h5, h6 {
 }
 
     .post-submit-btn:hover {
-        background-color: var(--soft-olive);
+        background-color: var(--brand-green-hover);
     }
 
 .feed-action-btn {
     background: transparent;
-    border: 1px solid var(--secondary-color);
+    border: 1px solid var(--border-color);
     color: var(--text);
     padding: 8px 16px;
     border-radius: 6px;
     cursor: pointer;
     font-family: "Lato", sans-serif;
-    transition: background-color 0.2s, color 0.2s;
+    transition: background-color 0.2s;
 }
 
     .feed-action-btn:hover {
-        background-color: var(--soft-olive);
-        color: var(--primary-color);
+        background-color: var(--input-bg);
     }
 
 
@@ -128,231 +133,12 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--text);
 }
 
-/* Sidebar */
 .catalogue-sidebar,
 .stats-sidebar {
     width: 250px;
     flex-shrink: 0;
-    background-color: var(--primary-color);
-    border-right: 1px solid var(--soft-olive);
-    display: flex;
-    flex-direction: column;
-    padding: 20px 16px;
-}
-
-.sidebar-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
-}
-
-.brand-text h1 {
-    font-size: 1.4rem;
-    margin: 0;
-    letter-spacing: 1px;
-}
-
-.brand-tagline {
-    font-size: 0.65rem;
-    font-family: "Montserrat", sans-serif;
-    color: var(--soft-olive);
-    letter-spacing: 0.5px;
-    display: block;
-}
-
-.sidebar-create-btn {
-    width: 100%;
-    padding: 12px;
-    background-color: #0e6538;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    font-family: "Montserrat", sans-serif;
-    font-weight: bold;
-    font-size: 0.95rem;
-    cursor: pointer;
-    margin-bottom: 24px;
-    transition: background-color 0.2s;
-}
-
-    .sidebar-create-btn:hover {
-        background-color: var(--pastel-green);
-        color: var(--primary-color);
-    }
-
-.sidebar-nav-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.sidebar-nav-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 10px 14px;
-    border-radius: 8px;
-    color: var(--text);
-    text-decoration: none;
-    font-family: "Lato", sans-serif;
-    font-size: 0.95rem;
-    transition: background-color 0.2s, color 0.2s;
-}
-
-    .sidebar-nav-item:hover {
-        background-color: rgba(193, 232, 162, 0.15);
-    }
-
-    .sidebar-nav-item.active {
-        background-color: var(--soft-olive);
-        color: var(--primary-color);
-        font-weight: bold;
-    }
-
-        .sidebar-nav-item.active .icon {
-            filter: brightness(0);
-        }
-
-/* Main Workspace */
-.catalogue-main-container,
-.stats-main-container {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    overflow: hidden;
-}
-
-.catalogue-top-header,
-.stats-top-header {
-    height: 60px;
-    background-color: var(--primary-color);
-    border-bottom: 1px solid rgba(193, 232, 162, 0.3);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 24px;
-    flex-shrink: 0;
-}
-
-.header-search-bar {
-    display: flex;
-    align-items: center;
-    background-color: #252525;
-    border: 1px solid var(--secondary-color);
-    border-radius: 20px;
-    padding: 8px 16px;
-    width: 420px;
-}
-
-.search-icon {
-    font-size: 0.85rem;
-    margin-right: 8px;
-    opacity: 0.7;
-}
-
-.header-search-input {
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--text);
-    width: 100%;
-    font-family: "Lato", sans-serif;
-    font-size: 0.9rem;
-}
-
-.header-action-group {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.header-btn {
-    background-color: #252525;
-    border: 1px solid var(--secondary-color);
-    color: var(--text);
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-family: "Lato", sans-serif;
-    font-size: 0.85rem;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-    .header-btn.primary-action {
-        background-color: #0e6538;
-        border-color: #0e6538;
-        color: #ffffff;
-    }
-
-        .header-btn.primary-action:hover {
-            background-color: var(--pastel-green);
-            color: var(--primary-color);
-        }
-
-.notification-wrapper {
-    position: relative;
-}
-
-.notification-btn {
-    background: transparent;
-    border: none;
-    font-size: 1.2rem;
-    cursor: pointer;
-    padding: 4px;
-}
-
-.notification-badge {
-    position: absolute;
-    top: -2px;
-    right: -2px;
-    background-color: #d9534f;
-    color: white;
-    font-size: 0.65rem;
-    font-weight: bold;
-    border-radius: 50%;
-    width: 16px;
-    height: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.header-profile-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 2px solid var(--pastel-green);
-}
-
-    .header-profile-avatar img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-/* Lesson Catalogue */
-
-.catalogue-layout {
-    display: flex;
-    width: 100vw;
-    height: 100vh;
-    background-color: var(--primary-color);
-    overflow: hidden;
-    color: var(--text);
-}
-
-/* Left Sidebar Navigation */
-.catalogue-sidebar {
-    width: 250px;
-    flex-shrink: 0;
-    background-color: var(--primary-color);
-    border-right: 1px solid var(--soft-olive);
+    background-color: var(--surface-color);
+    border-right: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
     padding: 20px 16px;
@@ -370,12 +156,13 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 1.4rem;
     margin: 0;
     letter-spacing: 1px;
+    color: var(--brand-green);
 }
 
 .brand-tagline {
     font-size: 0.65rem;
     font-family: "Montserrat", sans-serif;
-    color: var(--soft-olive);
+    color: var(--secondary-color);
     letter-spacing: 0.5px;
     display: block;
 }
@@ -383,10 +170,10 @@ h1, h2, h3, h4, h5, h6 {
 .sidebar-create-btn {
     width: 100%;
     padding: 12px;
-    background-color: #0e6538;
+    background-color: var(--brand-green);
     color: #ffffff;
     border: none;
-    border-radius: 8px;
+    border-radius: 20px;
     font-family: "Montserrat", sans-serif;
     font-weight: bold;
     font-size: 0.95rem;
@@ -396,8 +183,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
     .sidebar-create-btn:hover {
-        background-color: var(--pastel-green);
-        color: var(--primary-color);
+        background-color: var(--brand-green-hover);
     }
 
 .sidebar-nav-menu {
@@ -412,7 +198,7 @@ h1, h2, h3, h4, h5, h6 {
     gap: 14px;
     padding: 10px 14px;
     border-radius: 8px;
-    color: var(--text);
+    color: var(--secondary-color);
     text-decoration: none;
     font-family: "Lato", sans-serif;
     font-size: 0.95rem;
@@ -420,21 +206,23 @@ h1, h2, h3, h4, h5, h6 {
 }
 
     .sidebar-nav-item:hover {
-        background-color: rgba(193, 232, 162, 0.15);
+        background-color: var(--input-bg);
+        color: var(--text);
     }
 
     .sidebar-nav-item.active {
         background-color: var(--soft-olive);
-        color: var(--primary-color);
+        color: var(--brand-green);
         font-weight: bold;
     }
 
         .sidebar-nav-item.active .icon {
-            filter: brightness(0);
+            filter: invert(18%) sepia(45%) saturate(1200%) hue-rotate(125deg);
         }
 
-/* Main Content Workspace */
-.catalogue-main-container {
+
+.catalogue-main-container,
+.stats-main-container {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -442,10 +230,11 @@ h1, h2, h3, h4, h5, h6 {
     overflow: hidden;
 }
 
-.catalogue-top-header {
+.catalogue-top-header,
+.stats-top-header {
     height: 60px;
-    background-color: var(--primary-color);
-    border-bottom: 1px solid rgba(193, 232, 162, 0.3);
+    background-color: var(--header-bg);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -453,34 +242,47 @@ h1, h2, h3, h4, h5, h6 {
     flex-shrink: 0;
 }
 
-
+.header-search-bar {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 8px 16px;
+    width: 420px;
+}
 
 .search-icon {
     font-size: 0.85rem;
     margin-right: 8px;
-    opacity: 0.7;
+    color: #ffffff;
+    opacity: 0.8;
 }
 
 .header-search-input {
     background: transparent;
     border: none;
     outline: none;
-    color: var(--text);
+    color: #ffffff;
     width: 100%;
     font-family: "Lato", sans-serif;
     font-size: 0.9rem;
 }
 
+    .header-search-input::placeholder {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
 .header-action-group {
     display: flex;
-    align-items: end;
+    align-items: center;
     gap: 12px;
 }
 
 .header-btn {
-    background-color: #252525;
-    border: 1px solid var(--secondary-color);
-    color: var(--text);
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
     padding: 8px 14px;
     border-radius: 8px;
     font-family: "Lato", sans-serif;
@@ -490,17 +292,21 @@ h1, h2, h3, h4, h5, h6 {
     display: flex;
     align-items: center;
     gap: 6px;
+    transition: background-color 0.2s;
 }
 
+    .header-btn:hover {
+        background-color: rgba(255, 255, 255, 0.25);
+    }
+
     .header-btn.primary-action {
-        background-color: #0e6538;
-        border-color: #0e6538;
-        color: #ffffff;
+        background-color: #ffffff;
+        border-color: #ffffff;
+        color: var(--brand-green);
     }
 
         .header-btn.primary-action:hover {
-            background-color: var(--pastel-green);
-            color: var(--primary-color);
+            background-color: var(--soft-olive);
         }
 
 .notification-wrapper {
@@ -513,13 +319,14 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 1.2rem;
     cursor: pointer;
     padding: 4px;
+    color: #ffffff;
 }
 
 .notification-badge {
     position: absolute;
     top: -2px;
     right: -2px;
-    background-color: #d9534f;
+    background-color: #e11d48;
     color: white;
     font-size: 0.65rem;
     font-weight: bold;
@@ -536,7 +343,7 @@ h1, h2, h3, h4, h5, h6 {
     height: 36px;
     border-radius: 50%;
     overflow: hidden;
-    border: 2px solid var(--pastel-green);
+    border: 2px solid #ffffff;
 }
 
     .header-profile-avatar img {
@@ -545,7 +352,7 @@ h1, h2, h3, h4, h5, h6 {
         object-fit: cover;
     }
 
-/* Catalogue Feed Body */
+
 .catalogue-content-body {
     flex: 1;
     overflow-y: auto;
@@ -555,16 +362,17 @@ h1, h2, h3, h4, h5, h6 {
     gap: 24px;
 }
 
-    .catalogue-content-body::-webkit-scrollbar {
+    .catalogue-content-body::-webkit-scrollbar,
+    .stats-content-body::-webkit-scrollbar {
         width: 6px;
     }
 
-    .catalogue-content-body::-webkit-scrollbar-thumb {
-        background-color: var(--secondary-color);
+    .catalogue-content-body::-webkit-scrollbar-thumb,
+    .stats-content-body::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1;
         border-radius: 3px;
     }
 
-/* Hero Row & Mastery Widget */
 .hero-overview-row {
     display: flex;
     gap: 20px;
@@ -572,8 +380,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero-curriculum-card {
     flex: 2;
-    background-color: var(--primary-color);
-    border: 1px solid var(--soft-olive);
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 24px;
     box-sizing: border-box;
@@ -595,18 +403,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .badge-outline {
-    border: 1px solid var(--soft-olive);
-    color: var(--soft-olive);
+    border: 1px solid var(--brand-green);
+    color: var(--brand-green);
 }
 
 .badge-accent {
-    background-color: var(--pastel-green);
-    color: var(--primary-color);
-}
-
-.badge-level {
-    background-color: #333;
-    color: var(--secondary-color);
+    background-color: var(--soft-olive);
+    color: var(--brand-green);
 }
 
 .hero-title {
@@ -623,8 +426,6 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 0.95rem;
     margin-bottom: 20px;
 }
-
-
 
 .bullet-item {
     font-family: "Lato", sans-serif;
@@ -645,8 +446,8 @@ h1, h2, h3, h4, h5, h6 {
 .hero-mastery-card {
     flex: 1;
     min-width: 280px;
-    background-color: var(--primary-color);
-    border: 1px solid var(--soft-olive);
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 20px;
     display: flex;
@@ -654,20 +455,11 @@ h1, h2, h3, h4, h5, h6 {
     box-sizing: border-box;
 }
 
-.mastery-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
+.mastery-card-header h3 {
+    font-family: "Montserrat", sans-serif;
+    font-size: 1rem;
+    margin: 0;
 }
-
-    .mastery-card-header h3 {
-        font-family: "Montserrat", sans-serif;
-        font-size: 1rem;
-        margin: 0;
-    }
-
-
 
 .mastery-score-row {
     display: flex;
@@ -680,7 +472,7 @@ h1, h2, h3, h4, h5, h6 {
     font-family: "Montserrat", sans-serif;
     font-size: 2.4rem;
     font-weight: bold;
-    color: var(--text);
+    color: var(--brand-green);
 }
 
 .score-total {
@@ -688,11 +480,9 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--secondary-color);
 }
 
-
-
 .mastery-progress-track {
     height: 8px;
-    background-color: #333;
+    background-color: var(--input-bg);
     border-radius: 4px;
     overflow: hidden;
     margin-bottom: 20px;
@@ -700,21 +490,16 @@ h1, h2, h3, h4, h5, h6 {
 
 .mastery-progress-fill {
     height: 100%;
-    background-color: var(--pastel-green);
+    background-color: var(--brand-green);
 }
 
 .mastery-stats-footer {
     display: flex;
     justify-content: space-between;
-    background-color: #252525;
+    background-color: var(--input-bg);
     padding: 12px;
     border-radius: 8px;
     margin-top: auto;
-}
-
-.stat-col {
-    display: flex;
-    flex-direction: column;
 }
 
 .stat-label {
@@ -727,7 +512,7 @@ h1, h2, h3, h4, h5, h6 {
 .stat-value {
     font-size: 0.85rem;
     font-weight: bold;
-    font-family: "Lato", sans-serif;
+    color: var(--text);
 }
 
 .stat-sub {
@@ -735,166 +520,7 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--secondary-color);
 }
 
-
-
-
-.media-overlay-tags {
-    position: absolute;
-    display: flex;
-    gap: 8px;
-}
-
-.top-tags {
-    top: 14px;
-    left: 14px;
-}
-
-.bottom-tags {
-    bottom: 14px;
-    left: 14px;
-}
-
-.media-tag {
-    background-color: rgba(0, 0, 0, 0.7);
-    border: 1px solid var(--secondary-color);
-    color: var(--text);
-    font-size: 0.7rem;
-    font-family: "Montserrat", sans-serif;
-    padding: 4px 8px;
-    border-radius: 4px;
-}
-
-    .media-tag.highlight {
-        background-color: rgba(162, 196, 135, 0.85);
-        color: var(--primary-color);
-        border: none;
-        font-weight: bold;
-    }
-
-.featured-details-box {
-    flex: 1;
-    padding: 24px 24px 24px 0;
-    display: flex;
-    flex-direction: column;
-}
-
-.featured-title {
-    font-family: "Montserrat", sans-serif;
-    font-size: 1.5rem;
-    margin: 8px 0;
-    color: var(--text);
-    line-height: 1.3;
-}
-
-.featured-description {
-    font-family: "Lato", sans-serif;
-    color: var(--secondary-color);
-    font-size: 0.9rem;
-    line-height: 1.4;
-    margin-bottom: 16px;
-}
-
-.instructor-pill {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background-color: #252525;
-    padding: 8px 12px;
-    border-radius: 8px;
-    margin-bottom: 16px;
-    width: fit-content;
-}
-
-.instructor-avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background-color: #0e6538;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: "Montserrat", sans-serif;
-    font-size: 0.8rem;
-    font-weight: bold;
-}
-
-.instructor-details {
-    display: flex;
-    flex-direction: column;
-}
-
-.instructor-name {
-    font-family: "Lato", sans-serif;
-    font-size: 0.85rem;
-    font-weight: bold;
-}
-
-.instructor-meta {
-    font-size: 0.72rem;
-    color: var(--secondary-color);
-}
-
-.lesson-progress-box {
-    margin-bottom: 20px;
-}
-
-.progress-status-header {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.75rem;
-    font-family: "Montserrat", sans-serif;
-    color: var(--secondary-color);
-    margin-bottom: 6px;
-}
-
-.progress-num {
-    color: var(--pastel-green);
-    font-weight: bold;
-}
-
-.lesson-progress-track {
-    height: 6px;
-    background-color: #333;
-    border-radius: 3px;
-    overflow: hidden;
-}
-
-.lesson-progress-fill {
-    height: 100%;
-    background-color: #0e6538;
-}
-
-.featured-actions {
-    display: flex;
-    gap: 12px;
-    margin-top: auto;
-}
-
-.continue-btn {
-    padding: 10px 20px;
-}
-
-.syllabus-btn {
-    padding: 10px 20px;
-}
-
-/* Responsive adjustments */
-@media (max-width: 1024px) {
-    .hero-overview-row {
-        flex-direction: column;
-    }
-
-    .featured-lesson-card {
-        flex-direction: column;
-    }
-
-    .featured-details-box {
-        padding: 24px;
-    }
-}
-
-
+/* Active Curriculum Grid */
 .curriculum-section {
     display: flex;
     flex-direction: column;
@@ -924,18 +550,15 @@ h1, h2, h3, h4, h5, h6 {
 .syllabus-link {
     font-family: "Lato", sans-serif;
     font-size: 0.85rem;
-    color: var(--pastel-green);
+    color: var(--brand-green);
     text-decoration: none;
     font-weight: bold;
-    transition: color 0.2s;
 }
 
     .syllabus-link:hover {
-        color: var(--soft-olive);
         text-decoration: underline;
     }
 
-/* Card Grid Layout */
 .curriculum-card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -943,8 +566,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .curriculum-card {
-    background-color: var(--primary-color);
-    border: 1px solid var(--soft-olive);
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     overflow: hidden;
     display: flex;
@@ -954,10 +577,9 @@ h1, h2, h3, h4, h5, h6 {
 
     .curriculum-card:hover {
         transform: translateY(-3px);
-        border-color: var(--pastel-green);
+        border-color: var(--brand-green);
     }
 
-/* Media Image & Status Overlay */
 .curriculum-media-wrapper {
     position: relative;
     width: 100%;
@@ -969,7 +591,6 @@ h1, h2, h3, h4, h5, h6 {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    opacity: 0.85;
 }
 
 .status-badge {
@@ -981,23 +602,18 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: bold;
     padding: 4px 8px;
     border-radius: 4px;
-    letter-spacing: 0.5px;
 }
 
 .completed-badge {
-    background-color: #0e6538;
+    background-color: var(--brand-green);
     color: #ffffff;
 }
 
 .progress-badge {
-    background-color: var(--pastel-green);
-    color: var(--primary-color);
+    background-color: var(--soft-olive);
+    color: var(--brand-green);
 }
 
-
-
-
-/* Content Body */
 .curriculum-card-content {
     padding: 16px;
     display: flex;
@@ -1005,17 +621,11 @@ h1, h2, h3, h4, h5, h6 {
     flex: 1;
 }
 
-
-
 .curriculum-title {
     font-family: "Montserrat", sans-serif;
     font-size: 1.1rem;
     color: var(--text);
     margin: 0 0 8px 0;
-    line-height: 1.3;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .curriculum-desc {
@@ -1024,45 +634,20 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--secondary-color);
     line-height: 1.4;
     margin: 0 0 16px 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-/* Progress Meter */
-.curriculum-progress-block {
-    margin-top: auto;
-    margin-bottom: 14px;
-}
-
-.progress-info-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.72rem;
-    font-family: "Lato", sans-serif;
-    color: var(--secondary-color);
-    margin-bottom: 6px;
-}
-
-.progress-text-highlight {
-    color: var(--pastel-green);
-    font-weight: bold;
 }
 
 .curriculum-progress-track {
     height: 6px;
-    background-color: #252525;
+    background-color: var(--input-bg);
     border-radius: 3px;
     overflow: hidden;
 }
 
 .curriculum-progress-fill {
     height: 100%;
-    background-color: #0e6538;
+    background-color: var(--brand-green);
 }
 
-/* Card State Buttons */
 .card-btn {
     width: 100%;
     padding: 10px;
@@ -1072,37 +657,37 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: bold;
     cursor: pointer;
     border: none;
-    transition: background-color 0.2s, color 0.2s;
+    transition: background-color 0.2s;
 }
 
 .active-card-btn {
-    background-color: #0e6538;
+    background-color: var(--brand-green);
     color: #ffffff;
 }
 
     .active-card-btn:hover {
-        background-color: var(--pastel-green);
-        color: var(--primary-color);
+        background-color: var(--brand-green-hover);
     }
 
 .secondary-card-btn {
-    background-color: #252525;
+    background-color: var(--input-bg);
     color: var(--text);
-    border: 1px solid var(--secondary-color);
+    border: 1px solid var(--border-color);
 }
 
     .secondary-card-btn:hover {
-        background-color: var(--soft-olive);
-        color: var(--primary-color);
+        background-color: var(--border-color);
     }
 
 .outline-card-btn {
     background-color: transparent;
-    border: 1px solid var(--secondary-color);
+    border: 1px solid var(--border-color);
     color: var(--text);
 }
 
     .outline-card-btn:hover {
-        background-color: rgba(193, 232, 162, 0.15);
-        border-color: var(--soft-olive);
+        background-color: var(--soft-olive);
+        border-color: var(--brand-green);
+        color: var(--brand-green);
     }
+
