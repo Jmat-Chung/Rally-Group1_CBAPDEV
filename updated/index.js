@@ -81,4 +81,18 @@ $(document).ready(function() {
 
         $(".messages-item.active .messages-preview").text(latestMessage);
     });
+
+    $("#login-form").on("click", "#login-btn", function(event) {
+        event.preventDefault(); //stop refresh
+        
+        //setup lang for database connection
+        const username = $("#email").val().trim();
+        const password = $("#password").val().trim();
+
+        if(username !== "" && password !== "") {
+            window.location.href = "index.html"; //redirect to home page
+        } else {
+            alert("Please fill in all fields.");
+        }
+    });
 });
