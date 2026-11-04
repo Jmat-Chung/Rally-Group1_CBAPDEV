@@ -88,11 +88,36 @@ $(document).ready(function() {
         //setup lang for database connection
         const username = $("#email").val().trim();
         const password = $("#password").val().trim();
-
+           
+        //minor error handling
         if(username !== "" && password !== "") {
             window.location.href = "index.html"; //redirect to home page
         } else {
             alert("Please fill in all fields.");
+        }
+    });
+
+    $("#reg-form").on("click", "#reg-btn", function(event) {
+        event.preventDefault(); //stop refresh  
+        
+        //setup lang for database connection
+        const email = $("#email").val().trim();
+        const password = $("#password").val().trim();
+        const cpassword = $("#cpassword").val().trim();
+        const fname = $("#fname").val().trim();
+        const lname = $("#lname").val().trim();
+        const birthday = $("#birthday").val().trim();
+        const username = $("#username").val().trim();
+        
+        //minor error handling
+        if(email === "" || password === "" || cpassword === "" || fname === "" || lname === "" || birthday === "" || username === "") {
+            alert("Please fill in all fields.");
+            return;
+        } else if(password !== cpassword) {
+            alert("Passwords do not match.");
+            return;
+        } else {
+            window.location.href = "index.html" //redirect to home page
         }
     });
 });
