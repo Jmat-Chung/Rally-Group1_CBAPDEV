@@ -181,4 +181,66 @@ $(document).ready(function() {
     $("#msgViewProfile").click(function() {
         window.location.href = "profile.html"; //redirect to profile page
     });
+
+    const tabs = $(".search-filters button");
+    const sections = $(".search-results-main > .search-section");
+
+    const categories = [
+        "All Results",
+        "Players",
+        "Groups",
+        "Courts",
+        "Coaches"
+    ];
+
+    //count actual cards yes
+    const counts = [sections.find(".result-card").length];
+
+    sections.each(function () {
+        counts.push($(this).find(".result-card").length);
+    });
+
+    tabs.each(function (index) {
+        $(this).text(categories[index] + " (" + counts[index] + ")");
+    });
+
+    //switch tab funciton
+    function showTab(selectedIndex) {
+
+        tabs.removeClass("active");
+
+        //highlight tab
+        tabs.eq(selectedIndex).addClass("active");
+
+        //show matching sections
+        sections.each(function (index) {
+
+            if (selectedIndex === 0 || index === selectedIndex - 1) {
+                $(this).show();
+            } else {
+                $(this).hide();
+            }
+
+        });
+    }
+
+    //handler 
+    tabs.on("click", function () {
+        const selectedIndex = tabs.index(this);
+        showTab(selectedIndex);
+    });
+
+    //view all
+    $(".search-results-main .section-title a").on("click", function (e) {
+        e.preventDefault();
+
+        const sectionIndex = sections.index(
+            $(this).closest(".search-section")
+        );
+
+        showTab(sectionIndex + 1);
+    });
+    
+    //default
+    showTab(0);
 });
