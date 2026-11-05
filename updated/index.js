@@ -135,13 +135,60 @@ $(document).ready(function() {
         window.location.href = "login.html"; //redirect to register page
     });
 
-    $(".settings-popup").on("click", "#delete-account", function(event) {
-        event.preventDefault(); //stop refresh
-        //alert("DELETE");
+    //delete acc popup
+    $("#delete-account").click(function(event) {
+        event.preventDefault();
 
-        const password = "PASSWORD"; //placeholder since wala pa database
+        $("#deleteConfirmInput").val("");
+        $("#confirmDeleteBtn").prop("disabled", true);
 
-        window.location.href = "register.html"; //redirect to register page
+        $("#deleteConfirmModal").addClass("is-open");
+        $("#deleteConfirmInput").trigger("focus");
+    });
+
+    //CONFIRM to delete
+    $("#deleteConfirmInput").on("input", function() {
+
+        const confirmation = $(this).val().trim();
+
+        $("#confirmDeleteBtn").prop(
+            "disabled",
+            confirmation !== "CONFIRM"
+        );
+    });
+
+    //cancel delete
+    $("#cancelDeleteBtn").click(function() {
+        $("#deleteConfirmModal").removeClass("is-open");
+        $("#deleteConfirmInput").val("");
+        $("#confirmDeleteBtn").prop("disabled", true);
+    });
+
+    //confirm delete
+    $("#confirmDeleteBtn").click(function() {
+
+        if ($("#deleteConfirmInput").val().trim() !== "CONFIRM") {
+            return;
+        }
+
+        //placeholder
+        window.location.href = "register.html";
+    });
+
+    //close when outside is clicked
+    $("#deleteConfirmModal").click(function(event) {
+
+        if (event.target === this) {
+            $(this).removeClass("is-open");
+        }
+    });
+
+    //close w escape
+    $(document).on("keydown", function(event) {
+
+        if (event.key === "Escape") {
+            $("#deleteConfirmModal").removeClass("is-open");
+        }
     });
 
     $("#shareProfileBtn").click(function() {
