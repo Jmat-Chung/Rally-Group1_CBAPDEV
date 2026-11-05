@@ -76,6 +76,7 @@ body {
     height: 44px;
     width: auto;
     object-fit: contain;
+    border-radius: 50%;
 }
 
 .login-register-app-text {
