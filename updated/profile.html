@@ -9,6 +9,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/universal.css">
     <link rel="stylesheet" href="css/profile.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" type="text/javascript"></script>
+    <script src="index.js"></script>
 </head>
 <body>
     <!-- universal navbar start -->
@@ -92,7 +95,7 @@
 
                         <div class="profile-buttons">
                             <button class="edit-profile">Edit Profile</button>
-                            <button class="share-profile">Share Profile</button>
+                            <button class="share-profile" id="shareProfileBtn">Share Profile</button>
                         </div>
 
                     </div>
@@ -245,8 +248,27 @@
                         </section>
 
                     </div>
+                </div>
         </main>
+    </div>
 
+    <!-- Share Profile Popup -->
+    <div id="shareModal" class="share-modal">
+        <div class="share-modal-content">
+            <button class="share-close" id="closeShareBtn">&times;</button>
+
+            <h2>Share Profile</h2>
+            <p>Copy the link below to share this profile.</p>
+
+            <div class="share-link-box">
+                <input type="text"
+                       id="profileLink"
+                       value="http://localhost:3000/profile.html"
+                       readonly>
+
+                <button id="copyLinkBtn">Copy Link</button>
+            </div>
+        </div>
     </div>
 </body>
 </html>

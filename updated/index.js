@@ -143,4 +143,38 @@ $(document).ready(function() {
 
         window.location.href = "register.html"; //redirect to register page
     });
+
+    $("#shareProfileBtn").click(function() {
+        $("#shareModal").css("display", "flex");
+    });
+
+    //close window
+    $("#closeShareBtn").click(function() {
+        $("#shareModal").hide();
+    });
+
+    //close window pag outside pindot
+    $("#shareModal").click(function(event) {
+        if (event.target === this) {
+            $(this).hide();
+        }
+    });
+
+    //le copy link salamat stack overflow
+    $("#copyLinkBtn").click(async function() {
+        const link = $("#profileLink").val();
+
+        try {
+            await navigator.clipboard.writeText(link);
+
+            $("#copyLinkBtn").text("Copied!");
+
+            setTimeout(function() {
+                $("#copyLinkBtn").text("Copy Link");
+            }, 2000);
+
+        } catch (error) {
+            alert("Unable to copy link. Please copy it manually.");
+        }
+    });
 });

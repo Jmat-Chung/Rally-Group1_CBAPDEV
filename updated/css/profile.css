@@ -430,3 +430,79 @@
             background-color: var(--color-primary-light);
             color: var(--color-primary);
         }
+
+
+/* Share Profile Popup */
+
+.share-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.share-modal-content {
+    background-color: white;
+    width: 400px;
+    max-width: 90%;
+    padding: 25px;
+    border-radius: 16px;
+    position: relative;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+    .share-modal-content h2 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: var(--color-text-main);
+    }
+
+    .share-modal-content p {
+        font-size: 13px;
+        color: var(--color-text-muted);
+        margin-bottom: 20px;
+    }
+
+.share-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--color-text-muted);
+}
+
+.share-link-box {
+    display: flex;
+    gap: 10px;
+}
+
+    .share-link-box input {
+        flex: 1;
+        min-width: 0;
+        padding: 12px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background-color: var(--color-input-bg);
+        font-size: 12px;
+    }
+
+    .share-link-box button {
+        padding: 12px 15px;
+        background-color: var(--color-primary);
+        color: white;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+        .share-link-box button:hover {
+            background-color: var(--color-primary-hover);
+        }
