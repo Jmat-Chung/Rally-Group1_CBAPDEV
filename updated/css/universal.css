@@ -3,7 +3,7 @@
     --color-primary-hover: #0a3d25;
     --color-primary-light: #e6f4ed;
     --color-accent-lime: #a3e635;
-    --color-bg-light: #ffffff;
+    --color-bg-light: #EFFDF1;
     --color-text-main: #111827;
     --color-text-muted: #6b7280;
     --color-border: #e5e7eb;
@@ -19,7 +19,7 @@
 
 body {
     font-family: var(--font-family);
-    background-color: #ffffff;
+    background-color: var(--color-bg-light);
     color: var(--color-text-main);
     font-size: 14px;
     min-height: 100vh;
