@@ -264,4 +264,277 @@ $(document).ready(function() {
     
     //default
     showTab(0);
+
+    //posting stuff
+    
+    // CREATE POST FUNCTIONALITY
+
+    let selectedPhoto = null;
+    let selectedVideo = null;
+    let previewUrls = [];
+
+    // Open file explorer
+    $("#addPhotoBtn").click(function() {
+        $("#postPhotoFile").click();
+    });
+
+    $("#addVideoBtn").click(function() {
+        $("#postVideoFile").click();
+    });
+
+    // When a photo is selected
+    $("#postPhotoFile").change(function() {
+        selectedPhoto = this.files[0] || null;
+        showPostPreview();
+    });
+
+    // When a video is selected
+    $("#postVideoFile").change(function() {
+        selectedVideo = this.files[0] || null;
+        showPostPreview();
+    });
+
+    // Display photo/video previews
+    function showPostPreview() {
+        // Clean up old preview URLs
+        previewUrls.forEach(function(url) {
+            URL.revokeObjectURL(url);
+        });
+
+        previewUrls = [];
+
+        const preview = $("#postPreview");
+        preview.empty();
+
+        if (selectedPhoto) {
+            const photoURL = URL.createObjectURL(selectedPhoto);
+            previewUrls.push(photoURL);
+
+            const image = $("<img>")
+                .attr("src", photoURL)
+                .attr("alt", "Photo preview");
+
+            const removeButton = $("<button>")
+                .attr("type", "button")
+                .text("Remove Photo")
+                .click(function() {
+                    selectedPhoto = null;
+                    $("#postPhotoFile").val("");
+                    showPostPreview();
+                });
+
+            preview.append(image, removeButton);
+        }
+
+        if (selectedVideo) {
+            const videoURL = URL.createObjectURL(selectedVideo);
+            previewUrls.push(videoURL);
+
+            const video = $("<video>")
+                .attr("src", videoURL)
+                .prop("controls", true);
+
+            const removeButton = $("<button>")
+                .attr("type", "button")
+                .text("Remove Video")
+                .click(function() {
+                    selectedVideo = null;
+                    $("#postVideoFile").val("");
+                    showPostPreview();
+                });
+
+            preview.append(video, removeButton);
+        }
+    }
+
+    //post button
+    $("#postRallyBtn").click(function() {
+
+        const content = $("#postContent").val().trim();
+
+        //no empty posts
+        if (content === "" && !selectedPhoto && !selectedVideo) {
+            alert("Please write something or attach a photo/video.");
+            return;
+        }
+
+        //post container
+        const newPost = $("<article>").addClass("post");
+
+        //post info
+        const postInfo = $("<div>").addClass("post-info");
+
+        const author = $("<span>").addClass("post-author").text("@jmat_chung");
+        
+        const time = $("<span>").addClass("post-time").text("Just now");
+
+        postInfo.append(author, time);
+        newPost.append(postInfo);
+
+        const editPostBtn = $("<button>").attr("type", "button").addClass("edit-post-btn").text("Edit");
+        const deletePostBtn = $("<button>").attr("type", "button").addClass("delete-post-btn").text("Delete");
+
+        postInfo.append(author, time, editPostBtn, deletePostBtn);
+        newPost.append(postInfo);
+
+        //add post text
+        if (content !== "") {
+            const description = $("<p>").addClass("post-description").text(content);
+
+            newPost.append(description);
+        }
+
+        //add media
+        const mediaContainer = $("<div>").addClass("new-post-media");
+
+        if (selectedPhoto) {
+            const photoURL = URL.createObjectURL(selectedPhoto);
+
+            const image = $("<img>").attr("src", photoURL).attr("alt", "Post photo");
+
+            //remove photo button
+            const removePhotoBtn = $("<button>").attr("type", "button").addClass("remove-post-photo-btn").text("Remove Photo");
+
+            //container for photo and button
+            const photoContainer = $("<div>").addClass("post-photo-container");
+
+            photoContainer.append(image, removePhotoBtn);
+            mediaContainer.append(photoContainer);
+        }
+
+
+        if (selectedVideo) {
+            const videoURL = URL.createObjectURL(selectedVideo);
+
+            const video = $("<video>")
+                .attr("src", videoURL)
+                .prop("controls", true);
+
+            mediaContainer.append(video);
+        }
+
+        newPost.append(mediaContainer);
+
+        //use post layout
+        const postActions = $("<div>")
+            .addClass("post-actions");
+
+        postActions.append(
+            $("<span>").text("0 Comments"),
+            $("<span>").text("0 Likes"),
+            $("<span>").text("Share")
+        );
+
+        newPost.append(postActions);
+
+        //attach new post above old
+        $(".main-feed .feed-filters").after(newPost);
+
+        //clear post container
+        $("#postContent").val("");
+
+        selectedPhoto = null;
+        selectedVideo = null;
+
+        $("#postPhotoFile").val("");
+        $("#postVideoFile").val("");
+
+        showPostPreview();
+        
+    });
+    
+    //delete post 
+    $(".main-feed").on("click", ".delete-post-btn", function() {
+
+        const post = $(this).closest(".post");
+
+        if (confirm("Are you sure you want to delete this post?")) {
+            post.remove();
+        }
+    });
+
+    
+    //edit post
+    $(".main-feed").on("click", ".edit-post-btn", function() {
+
+        const post = $(this).closest(".post");
+        const description = post.find(".post-description").first();
+
+        //prevent multiple text areas
+        if (post.find(".edit-post-textarea").length > 0) {
+            return;
+        }
+
+        const originalText = description.length ? description.text() : "";
+
+        //create editable text area
+        const editTextarea = $("<textarea>").addClass("edit-post-textarea").val(originalText);
+
+        //save button
+        const saveBtn = $("<button>").attr("type", "button").addClass("save-post-btn").text("Save");
+
+        //cancel button
+        const cancelBtn = $("<button>").attr("type", "button").addClass("cancel-post-btn").text("Cancel");
+        
+        //edit button
+        const editActions = $("<div>").addClass("edit-post-actions").append(saveBtn, cancelBtn);
+
+        //hide old stuffies
+        if (description.length) {
+            description.hide();
+            description.after(editTextarea, editActions);
+        } else {
+            post.find(".post-info").after(editTextarea, editActions);
+        }
+
+        //save edit
+        saveBtn.click(function() {
+
+            const updatedText = editTextarea.val().trim();
+
+            if (updatedText === "") {
+                alert("Post content cannot be empty.");
+                return;
+            }
+
+            if (description.length) {
+                description.text(updatedText).show();
+            } else {
+                const newDescription = $("<p>")
+                    .addClass("post-description")
+                    .text(updatedText);
+
+                editTextarea.before(newDescription);
+            }
+
+            editTextarea.remove();
+            editActions.remove();
+
+            post.find(".post-time").text("Edited just now");
+        });
+
+        //cancel edit
+        cancelBtn.click(function() {
+            description.show();
+            editTextarea.remove();
+            editActions.remove();
+        });
+    });
+
+    $(".main-feed").on("click", ".remove-post-photo-btn", function() {
+
+        const photoContainer = $(this).closest(".post-photo-container");
+
+        if (confirm("Are you sure you want to remove this photo?")) {
+
+            const photoURL = photoContainer.find("img").attr("src");
+
+            //remove
+            if (photoURL && photoURL.startsWith("blob:")) {
+                URL.revokeObjectURL(photoURL);
+            }
+
+            photoContainer.remove();
+        }
+    });
 });
