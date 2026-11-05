@@ -9,6 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/universal.css">
     <link rel="stylesheet" href="css/lessons.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" type="text/javascript"></script>
+    <script src="index.js"></script>
 </head>
 <body>
     <!-- universal navbar start -->
@@ -42,7 +44,7 @@
 
     <!-- universal navbar end-->
 
-    <div class="app-layout">
+    <div class="page-layout">
         <!-- universal sidebar start -->
 
         <aside class="sidebar">
@@ -126,9 +128,16 @@
                                         <div class="curriculum-progress-fill" style="width: 100%;"></div>
                                     </div>
                                 </div>
-                                <button class="card-btn secondary-card-btn">▶Review Lesson</button>
+                                <!-- Lesson 1 Card Button -->
+                                <button class="card-btn secondary-card-btn open-modal-btn" data-target="#modal-lesson-1">
+                                    ▶ Review Lesson
+                                </button>
                             </div>
                         </article>
+
+
+
+
 
                         <!-- Lesson 2: Serving Techniques -->
                         <article class="curriculum-card">
@@ -150,7 +159,11 @@
                                         <div class="curriculum-progress-fill" style="width: 40%;"></div>
                                     </div>
                                 </div>
-                                <button class="card-btn active-card-btn">▶Resume Drill</button>
+
+                                <!-- Lesson 2 Card Button -->
+                                <button class="card-btn outline-card-btn open-modal-btn" data-target="#modal-lesson-2">
+                                    ▶ Start Lesson
+                                </button>
                             </div>
                         </article>
 
@@ -174,7 +187,10 @@
                                         <div class="curriculum-progress-fill" style="width: 0%;"></div>
                                     </div>
                                 </div>
-                                <button class="card-btn outline-card-btn">▶ Start Lesson</button>
+                                <!-- Lesson 3 Card Button -->
+                                <button class="card-btn outline-card-btn open-modal-btn" data-target="#modal-lesson-3">
+                                    ▶ Start Lesson
+                                </button>
                             </div>
                         </article>
 
@@ -198,7 +214,10 @@
                                         <div class="curriculum-progress-fill" style="width: 0%;"></div>
                                     </div>
                                 </div>
-                                <button class="card-btn outline-card-btn">▶ Start Lesson</button>
+                                <!-- Lesson 4 Card Button -->
+                                <button class="card-btn outline-card-btn open-modal-btn" data-target="#modal-lesson-4">
+                                    ▶ Start Lesson
+                                </button>
                             </div>
                         </article>
 
@@ -222,7 +241,10 @@
                                         <div class="curriculum-progress-fill" style="width: 0%;"></div>
                                     </div>
                                 </div>
-                                <button class="card-btn outline-card-btn">▶ Start Lesson</button>
+                                <!-- Lesson 5 Card Button -->
+                                <button class="card-btn outline-card-btn open-modal-btn" data-target="#modal-lesson-5">
+                                    ▶ Start Lesson
+                                </button>
                             </div>
                         </article>
 
@@ -232,5 +254,178 @@
         </main>
 
     </div>
+    <!-- Lesson Modal Popup -->
+    <!-- Lesson 1 Popup: Introduction -->
+    <div id="modal-lesson-1" class="share-modal">
+        <div class="share-modal-content lesson-modal-content">
+            <button class="share-close">&times;</button>
+
+            
+
+            <h2 class="lesson-modal-title">Lesson 1: Introduction to Pickleball</h2>
+
+            <div class="lesson-section">
+                <h3>Overview &amp; Rules</h3>
+                <p>Pickleball combines elements of tennis, badminton, and ping-pong. Key fundamentals include the Non-Volley Zone (the "Kitchen") rules, the two-bounce rule, and basic underhand serving mechanics.</p>
+            </div>
+
+            <div class="lesson-section">
+                <h3>Pro Tips</h3>
+                <ul class="lesson-tips-list">
+                    <li>Keep your paddle high in a neutral ready position at all times.</li>
+                    <li>Focus on control over raw power when starting out.</li>
+                    <li>Get comfortable moving up toward the kitchen line quickly.</li>
+                </ul>
+            </div>
+
+            <div class="lesson-section">
+                <h3>When to Apply</h3>
+                <p>Apply these core fundamentals continuously during every rally to maintain court awareness and proper scoring flow.</p>
+            </div>
+
+            
+        </div>
+    </div>
+
+    <!-- Lesson 2 Popup: Serving Techniques -->
+    <div id="modal-lesson-2" class="share-modal">
+        <div class="share-modal-content lesson-modal-content">
+            <button class="share-close">&times;</button>
+
+            <video controls style="width: 100%; height: 200px; border-radius: 10px; object-fit: cover;">
+                <source src="mp4/ServeLesson.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <h2 class="lesson-modal-title">Lesson 2: Serving Techniques</h2>
+
+            <div class="lesson-section">
+                <h3>Technique Execution</h3>
+                <p>Perform an underhand stroke with an upward arc, making contact below the waist. Keep your stroke smooth and finish with a full follow-through past your opposite shoulder.</p>
+            </div>
+
+            <div class="lesson-section">
+                <h3>Pro Tips</h3>
+                <ul class="lesson-tips-list">
+                    <li>Aim deep into the opponent’s court to push them back behind the baseline.</li>
+                    <li>Prioritize serve consistency and depth over maximum speed or heavy spin.</li>
+                    <li>Keep your feet set firmly behind the baseline before initiating movement.</li>
+                </ul>
+            </div>
+
+            <div class="lesson-section">
+                <h3>When to Use</h3>
+                <p>Use deep serves to open every point you serve, giving your side the strategic positioning advantage early in the point.</p>
+            </div>
+
+           
+        </div>
+    </div>
+
+    <!-- Lesson 3 Popup: Returning the Ball -->
+    <div id="modal-lesson-3" class="share-modal">
+        <div class="share-modal-content lesson-modal-content">
+            <button class="share-close">&times;</button>
+
+            <video controls style="width: 100%; height: 200px; border-radius: 10px; object-fit: cover;">
+                <source src="mp4/ReturnLesson.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <h2 class="lesson-modal-title">Lesson 3: Returning the Ball</h2>
+
+            <div class="lesson-section">
+                <h3>Technique Execution</h3>
+                <p>Stand slightly behind the baseline to receive. Strike the ball with a compact stroke, aiming deep toward the opponent's baseline, and immediately advance toward the kitchen line.</p>
+            </div>
+
+            <div class="lesson-section">
+                <h3>Pro Tips</h3>
+                <ul class="lesson-tips-list">
+                    <li>Hit deep returns to buy yourself time to run up to the non-volley zone.</li>
+                    <li>Target the opponent's weaker foot or the deeper central space.</li>
+                    <li>Do not rush the swing; use the momentum of the incoming ball.</li>
+                </ul>
+            </div>
+
+            <div class="lesson-section">
+                <h3>When to Use</h3>
+                <p>Use high-depth return strategy on shot #2 of every rally to establish strong net dominance before the serving team can move up.</p>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- Lesson 4 Popup: Forehand Shots -->
+    <div id="modal-lesson-4" class="share-modal">
+        <div class="share-modal-content lesson-modal-content">
+            <button class="share-close">&times;</button>
+
+            <video controls style="width: 100%; height: 200px; border-radius: 10px; object-fit: cover;">
+                <source src="mp4/ForehandLesson.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <h2 class="lesson-modal-title">Lesson 4: Forehand Shots</h2>
+
+            <div class="lesson-section">
+                <h3>Technique Execution</h3>
+                <p>Rotate your hips, keep a low-to-high stroke path, and make contact out in front of your body with a stable paddle face.</p>
+            </div>
+
+            <div class="lesson-section">
+                <h3>Pro Tips</h3>
+                <ul class="lesson-tips-list">
+                    <li>Use shoulder rotation for power rather than relying solely on wrist flicking.</li>
+                    <li>Keep backswings short for fast-paced kitchen exchanges.</li>
+                    <li>Watch the ball make contact directly with the center of your paddle face.</li>
+                </ul>
+            </div>
+
+            <div class="lesson-section">
+                <h3>When to Use</h3>
+                <p>Use for third-shot drives, kitchen dinking battles, and putting away high pop-ups on your dominant side.</p>
+            </div>
+
+
+        </div>
+    </div>
+
+    <!-- Lesson 5 Popup: Backhand Shots -->
+    <div id="modal-lesson-5" class="share-modal">
+        <div class="share-modal-content lesson-modal-content">
+            <button class="share-close">&times;</button>
+
+            <video controls style="width: 100%; height: 200px; border-radius: 10px; object-fit: cover;">
+                <source src="mp4/BackhandLesson.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <h2 class="lesson-modal-title">Lesson 5: Backhand Shots</h2>
+
+            <div class="lesson-section">
+                <h3>Technique Execution</h3>
+                <p>Turn your non-dominant shoulder toward the net early. Push through the ball with a steady wrist and firm paddle face, maintaining balance through impact.</p>
+            </div>
+
+            <div class="lesson-section">
+                <h3>Pro Tips</h3>
+                <ul class="lesson-tips-list">
+                    <li>Try a two-handed backhand grip if you need extra stability or control.</li>
+                    <li>Avoid reaching across your body—step into the path of the ball.</li>
+                    <li>Focus on soft-touch resets when under aggressive pressure.</li>
+                </ul>
+            </div>
+
+            <div class="lesson-section">
+                <h3>When to Use</h3>
+                <p>Use to defend your non-dominant side during fast rallies, execute cross-court backhand dinks, or drop soft shots into the kitchen.</p>
+            </div>
+
+
+        </div>
+    </div>
+
 </body>
 </html>

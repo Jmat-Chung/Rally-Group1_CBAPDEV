@@ -160,6 +160,8 @@ $(document).ready(function() {
         }
     });
 
+
+
     //le copy link salamat stack overflow
     $("#copyLinkBtn").click(async function() {
         const link = $("#profileLink").val();
@@ -175,6 +177,25 @@ $(document).ready(function() {
 
         } catch (error) {
             alert("Unable to copy link. Please copy it manually.");
+        }
+    });
+
+
+    // Open targeted modal
+    $(".open-modal-btn").click(function () {
+        const targetModal = $(this).attr("data-target");
+        $(targetModal).css("display", "flex");
+    });
+
+    // Close any open modal via close button
+    $(".share-close").click(function () {
+        $(this).closest(".share-modal").hide();
+    });
+
+    // Close modal when clicking dark overlay
+    $(".share-modal").click(function (event) {
+        if (event.target === this) {
+            $(this).hide();
         }
     });
 

@@ -1,29 +1,152 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rally - Settings</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/universal.css"> 
     <link rel="stylesheet" href="css/settings.css">
-    <!-- CHECK settings.css -->
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" type="text/javascript"></script>
-    <script src="index.js"></script>
+    <script src="index.js" defer></script>
 </head>
 <body>
-    <div class="settings-popup" id="settingsPopup">
-        <h3>Account Settings</h3>
 
-        <button class="settings-option" id="edit-profile">
-            Edit Profile
-        </button>
+    <!-- Universal Navbar -->
+    <header class="navbar">
+        <a href="index.html">
+            <div class="logo">
+                <img src="img/logo.png" alt="Rally Logo" class="nav-logo" />
+                <div>
+                    <h2>Rally</h2>
+                    <p>Learn • Track • Connect</p>
+                </div>
+            </div>
+        </a>
 
-        <button class="settings-option" id="logout">
-            Logout
-        </button>
+        <div class="header-buttons">
+            <a href="messages.html">
+                <button>Messages</button>
+            </a>
+            <a href="create_post.html">
+                <button>Create +</button>
+            </a>
+            <a href="settings.html">
+                <button>Settings</button>
+            </a>
+            <a href="profile.html">
+                <img src="img/pfps/jmat.jpg" alt="Profile" />
+            </a>
+        </div>
+    </header>
 
-        <button class="settings-option" id="delete-account">
-            Delete Account
-        </button>
+    <div class="page-layout">
+
+        <!-- Universal Sidebar -->
+
+        <aside class="sidebar">
+            <nav>
+                <a href="search.html">Search</a>
+                <a href="messages.html">Messages</a>
+                <a href="community.html">Community</a>
+                <a href="lessons.html">Lessons</a>
+            </nav>
+            <a href="profile.html" class="sidebar-profile">
+                <img src="img/pfps/jmat.jpg" alt="Profile">
+                <div>
+                    <p>Josh Chung</p>
+                    <p>Profile Information</p>
+                </div>
+            </a>
+        </aside>
+
+        <!-- Main Page Container -->
+        <div class="page-container">
+            <main class="main-content">
+
+                <div class="settings-header">
+                    <h2>Account Settings</h2>
+                    <p>Manage your account preferences, notifications, and security choices.</p>
+                </div>
+
+                <!-- Settings Content Container -->
+                <div class="settings-grid settings-popup" id="settingsPopup">
+
+                    <!-- Card 1: Account Profile -->
+                    <section class="settings-card">
+                        <h3>Profile Settings</h3>
+                        <p class="section-desc">Update your profile info, bio, and player settings.</p>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <strong>Edit Profile Details</strong>
+                                <p>Change public username, skill rating, and personal information.</p>
+                            </div>
+                            <button class="settings-option edit-btn" id="edit-profile" type="button">
+                                Edit Profile
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Card 2: Notifications -->
+                    <section class="settings-card">
+                        <h3>Preferences</h3>
+                        <p class="section-desc">Manage your notification alerts and curriculum updates.</p>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <strong>Message Notifications</strong>
+                                <p>Receive direct alerts when messaged.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <strong>Drill Reminders</strong>
+                                <p>Get weekly prompts to log drills.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <!-- Card 3: Account Actions -->
+                    <section class="settings-card danger-card">
+                        <h3>Account Actions</h3>
+                        <p class="section-desc">Sign out or manage permanent account choices.</p>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <strong>Log Out</strong>
+                                <p>End your active session on this web browser.</p>
+                            </div>
+                            <button class="settings-option logout-btn" id="logout" type="button">
+                                Logout
+                            </button>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <strong>Delete Account</strong>
+                                <p>Permanently remove account details and lesson history.</p>
+                            </div>
+                            <button class="settings-option delete-btn" id="delete-account" type="button">
+                                Delete Account
+                            </button>
+                        </div>
+                    </section>
+
+                </div>
+            </main>
+        </div>
     </div>
 </body>
 </html>
