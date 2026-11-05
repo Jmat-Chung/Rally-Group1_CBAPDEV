@@ -2,26 +2,6 @@
     margin-top: 72px;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@400;600;700&display=swap');
-
-
-
-html, body {
-    color: var(--text);
-    height: 100%;
-    margin: 0;
-    padding: 0;
-    background-color: var(--primary-color);
-    font-family: "Lato", sans-serif;
-    overflow-x: hidden;
-}
-
-h1, h2, h3, h4, h5, h6 {
-    font-family: "Montserrat", sans-serif;
-    color: var(--text);
-}
-
-
 .icon {
     width: 30px;
     height: 30px;
