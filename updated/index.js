@@ -177,4 +177,8 @@ $(document).ready(function() {
             alert("Unable to copy link. Please copy it manually.");
         }
     });
+
+    $("#msgViewProfile").click(function() {
+        window.location.href = "profile.html"; //redirect to profile page
+    });
 });
