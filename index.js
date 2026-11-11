@@ -91,7 +91,7 @@ $(document).ready(function() {
            
         //minor error handling
         if(username !== "" && password !== "") {
-            window.location.href = "index.html"; //redirect to home page
+            window.location.href = "/index"; //redirect to home page
         } else {
             alert("Please fill in all fields.");
         }
@@ -117,7 +117,7 @@ $(document).ready(function() {
             alert("Passwords do not match.");
             return;
         } else {
-            window.location.href = "index.html" //redirect to home page
+            window.location.href = "/index" //redirect to home page
         }
     });
 
@@ -125,14 +125,14 @@ $(document).ready(function() {
         event.preventDefault(); //stop refresh
         //alert("EDIT");
 
-        window.location.href = "profile.html"; //redirect to profile pages
+        window.location.href = "/profile"; //redirect to profile pages
     });
 
     $(".settings-popup").on("click", "#logout", function(event) {
         event.preventDefault(); //stop refresh
         //alert("LOGOUT");
 
-        window.location.href = "login.html"; //redirect to register page
+        window.location.href = "/login"; //redirect to register page
     });
 
     //delete acc popup
@@ -172,7 +172,7 @@ $(document).ready(function() {
         }
 
         //placeholder
-        window.location.href = "register.html";
+        window.location.href ="/register";
     });
 
     //close when outside is clicked
@@ -247,7 +247,7 @@ $(document).ready(function() {
     });
 
     $("#msgViewProfile").click(function() {
-        window.location.href = "profile.html"; //redirect to profile page
+        window.location.href = "/profile"; //redirect to profile page
     });
 
     const tabs = $(".search-filters button");
