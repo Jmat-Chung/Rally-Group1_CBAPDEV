@@ -1,0 +1,27 @@
+{
+  "name": "rally-group1_cbapdev",
+  "version": "1.0.0",
+  "description": "CBAPDEV\r Rally\r Group # 1\r Members:\r Chung, Josh Matthew A.\r Nomoto, Shintaroh\r Ricalde, Jhobert Alfonso V.\r Vasco, Victor Gerald N.",
+  "homepage": "https://github.com/Jmat-Chung/Rally-Group1_CBAPDEV#readme",
+  "bugs": {
+    "url": "https://github.com/Jmat-Chung/Rally-Group1_CBAPDEV/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jmat-Chung/Rally-Group1_CBAPDEV.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "body-parser": "^2.4.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "hbs": "^4.4.0",
+    "supervisor": "^0.12.0"
+  }
+}
