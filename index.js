@@ -83,17 +83,17 @@ $(document).ready(function() {
     });
 
     $("#login-form").on("click", "#login-btn", function(event) {
-        event.preventDefault(); //stop refresh
+        //event.preventDefault(); //stop refresh
         
         //setup lang for database connection
         const username = $("#email").val().trim();
         const password = $("#password").val().trim();
            
         //minor error handling
-        if(username !== "" && password !== "") {
-            window.location.href = "/index"; //redirect to home page
-        } else {
+        if(email === "" || password === "") {
+            event.preventDefault();
             alert("Please fill in all fields.");
+            return;
         }
     });
 

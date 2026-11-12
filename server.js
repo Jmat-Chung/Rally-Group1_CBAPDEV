@@ -36,6 +36,31 @@ app.get('/login', function(req, res) {
 	res.render('login.hbs');
 });
 
+app.post('/login', async function(req, res) {
+	var email = req.body.email;
+	var pw = req.body.password; 
+
+	console.log(email + ' ' + pw);
+
+	try {
+		const user = await db.findOne('users', {
+			email: email,
+			pw: pw
+		});
+
+		if(user) {
+			console.log('Login successful');
+			return res.redirect('/index');
+		} else {
+			alert('Invalid email or password');
+		}
+
+	} catch (err) {
+		console.error('Login error: ', err);
+		return res.redirect('/login');
+	}
+});
+
 app.get('/messages', function(req, res) {
 	res.render('messages.hbs');
 });
@@ -65,9 +90,10 @@ app.post('/register', async function(req, res) {
 
 	//insert to mongodbb
 	try {
-		await db.insertOne('users', {uname: uname, email: email, pw: pw, cpw: cpw, fname: fname, lname: lname, bday: bday});
+		await db.insertOne('users', {uname: uname, email: email, pw: pw, fname: fname, lname: lname, bday: bday});
 		console.log('User inserted successfully');
-		res.redirect('/index');
+		res.redirect('/login'); //redirect to login after register
+		alert("Account Registered");
 	} catch (err) {
 		console.error('Error inserting user: ', err);
 		res.status(500).send('Error registeing user');
