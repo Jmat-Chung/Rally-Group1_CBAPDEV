@@ -54,6 +54,10 @@
                     Sign in to access your practice logs, personalized lessons, and community feed.
                 </p>
 
+                {{#if error}}
+                <p style="color: #e63946; font-weight: 600; margin-bottom: 12px;">{{error}}</p>
+                {{/if}}
+
                 <form id="login-form" class="login-register-form" action="/login" method="POST">
                     <div class="form-group">
                         <label for="email" class="input-label">Email Address</label>

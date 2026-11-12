@@ -82,25 +82,18 @@ $(document).ready(function() {
         $(".messages-item.active .messages-preview").text(latestMessage);
     });
 
-    $("#login-form").on("click", "#login-btn", function(event) {
-        //event.preventDefault(); //stop refresh
-        
-        //setup lang for database connection
-        const username = $("#email").val().trim();
+    $("#login-form").on("click", "#login-btn", function (event) {
+        const email = $("#email").val().trim();
         const password = $("#password").val().trim();
-           
-        //minor error handling
-        if(email === "" || password === "") {
+
+        if (email === "" || password === "") {
             event.preventDefault();
             alert("Please fill in all fields.");
             return;
         }
     });
 
-    $("#reg-form").on("click", "#reg-btn", function(event) {
-        //event.preventDefault(); //stop refresh  
-        
-        //setup lang for database connection
+    $("#reg-form").on("click", "#reg-btn", function (event) {
         const email = $("#email").val().trim();
         const password = $("#password").val().trim();
         const cpassword = $("#cpassword").val().trim();
@@ -108,16 +101,15 @@ $(document).ready(function() {
         const lname = $("#lname").val().trim();
         const birthday = $("#birthday").val().trim();
         const username = $("#username").val().trim();
-        
-        //minor error handling
-        if(email === "" || password === "" || cpassword === "" || fname === "" || lname === "" || birthday === "" || username === "") {
+
+        if (email === "" || password === "" || cpassword === "" || fname === "" || lname === "" || birthday === "" || username === "") {
+            event.preventDefault();
             alert("Please fill in all fields.");
             return;
-        } else if(password !== cpassword) {
+        } else if (password !== cpassword) {
+            event.preventDefault();
             alert("Passwords do not match.");
             return;
-        } else {
-            //window.location.href = "/index" //redirect to home page
         }
     });
 

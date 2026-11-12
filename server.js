@@ -5,6 +5,7 @@ const path = require('path');
 const hbs = require('hbs');
 
 const db = require('./models/db.js');
+db.createDatabase();
 
 const app = express();
 app.use(bodyParser.urlencoded({ extended: false }));
@@ -36,11 +37,9 @@ app.get('/login', function(req, res) {
 	res.render('login.hbs');
 });
 
-app.post('/login', async function(req, res) {
-	var email = req.body.email;
-	var pw = req.body.password; 
-
-	console.log(email + ' ' + pw);
+app.post('/login', async function (req, res) {
+	var email = req.body.email.trim();
+	var pw = req.body.password;
 
 	try {
 		const user = await db.findOne('users', {
@@ -48,16 +47,15 @@ app.post('/login', async function(req, res) {
 			pw: pw
 		});
 
-		if(user) {
+		if (user) {
 			console.log('Login successful');
 			return res.redirect('/index');
 		} else {
-			alert('Invalid email or password');
+			return res.render('login.hbs', { error: 'Invalid email or password.' });
 		}
-
 	} catch (err) {
 		console.error('Login error: ', err);
-		return res.redirect('/login');
+		return res.render('login.hbs', { error: 'Something went wrong. Please try again.' });
 	}
 });
 
@@ -75,28 +73,48 @@ app.get('/register', function(req, res) {
 });
 
 // get inputs for database
-app.post('/register', async function(req, res) {
-	var email = req.body.email;
+app.post('/register', async function (req, res) {
+	var email = req.body.email.trim();
 	var pw = req.body.password;
 	var cpw = req.body.cpassword;
-	var fname = req.body.fname;
-	var lname = req.body.lname;
+	var fname = req.body.fname.trim();
+	var lname = req.body.lname.trim();
 	var bday = req.body.birthday;
-	var uname = req.body.username;
+	var uname = req.body.username.trim();
 
-	//debug
-	console.log('Account Info: ' + uname + ' ' + email + ' ' + pw + ' ' + cpw);
-	console.log('Profile Info: ' + fname + ' ' +  lname + ' ' + bday);
+	// Check if password and confirm password match
+	if (pw !== cpw) {
+		return res.render('register.hbs', { error: 'Passwords do not match.' });
+	}
 
-	//insert to mongodbb
 	try {
-		await db.insertOne('users', {uname: uname, email: email, pw: pw, fname: fname, lname: lname, bday: bday});
+		// Check if email already exists
+		const existingEmail = await db.findOne('users', { email: email });
+		if (existingEmail) {
+			return res.render('register.hbs', { error: 'Email is already registered.' });
+		}
+
+		// Check if username already exists
+		const existingUsername = await db.findOne('users', { uname: uname });
+		if (existingUsername) {
+			return res.render('register.hbs', { error: 'Username is already taken.' });
+		}
+
+		// Insert new user into MongoDB
+		await db.insertOne('users', {
+			uname: uname,
+			email: email,
+			pw: pw,
+			fname: fname,
+			lname: lname,
+			bday: bday
+		});
+
 		console.log('User inserted successfully');
-		res.redirect('/login'); //redirect to login after register
-		alert("Account Registered");
+		return res.redirect('/login');
 	} catch (err) {
 		console.error('Error inserting user: ', err);
-		res.status(500).send('Error registeing user');
+		return res.status(500).send('Error registering user');
 	}
 });
 

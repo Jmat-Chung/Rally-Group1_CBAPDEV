@@ -49,6 +49,10 @@
                     Register to access your practice logs, personalized lessons, and community feed.
                 </p>
 
+                {{#if error}}
+                <p style="color: #e63946; font-weight: 600; margin-bottom: 12px;">{{error}}</p>
+                {{/if}}
+
                 <!-- start of form-->
 
                 <form class="login-form" id="reg-form" action="/register" method="POST">
