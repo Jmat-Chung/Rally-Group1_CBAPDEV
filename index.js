@@ -98,7 +98,7 @@ $(document).ready(function() {
     });
 
     $("#reg-form").on("click", "#reg-btn", function(event) {
-        event.preventDefault(); //stop refresh  
+        //event.preventDefault(); //stop refresh  
         
         //setup lang for database connection
         const email = $("#email").val().trim();
@@ -117,7 +117,7 @@ $(document).ready(function() {
             alert("Passwords do not match.");
             return;
         } else {
-            window.location.href = "/index" //redirect to home page
+            //window.location.href = "/index" //redirect to home page
         }
     });
 
