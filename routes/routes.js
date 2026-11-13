@@ -9,6 +9,7 @@ const searchController = require('../controllers/searchController.js');
 const messagesController = require('../controllers/messagesController.js');
 const communityController = require('../controllers/communityController.js');
 const lessonsController = require('../controllers/lessonsController.js');
+const settingsController = require('../controllers/settingsController.js');
 const profileController = require('../controllers/profileController.js');
 
 const app = express();
@@ -26,6 +27,7 @@ app.get('/messages', messagesController.getMessages);
 app.get('/community', communityController.getCommunity);
 app.get('/lessons', lessonsController.getLessons);
 
+app.get('/settings', settingsController.getSettings);
 app.get('/profile', profileController.getProfile);
 
 module.exports = app;
