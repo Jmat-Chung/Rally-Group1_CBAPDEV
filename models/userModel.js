@@ -24,7 +24,25 @@ var userSchema = new mongoose.Schema({
 	uname: {
 		type: String,
 		required: true
-	}
+	},
+	rating: {
+		type: String,
+		required: false
+	},
+	location: {
+		type: String,
+		required: false
+	},
+	bio: {
+		type: String,
+		required: false
+	},
+	friends: [{
+		type: String
+	}],
+	communities: [{
+		type: String
+	}]
 });
 
 module.exports = mongoose.model('User', userSchema);

@@ -52,7 +52,7 @@
 
         <aside class="sidebar">
             <nav>
-                <a href="/search">Search</a>
+                <a href="/search?uname={{uname}}">Search</a>
                 <a href="/messages">Messages</a>
                 <a href="/community">Community</a>
                 <a href="/lessons">Lessons</a>
@@ -60,7 +60,7 @@
             <a href="/profile" class="sidebar-profile">
                 <img src="./img/pfps/jmat.jpg" alt="Profile">
                 <div>
-                    <p>Josh Chung</p>
+                    <p>{{fname}} {{lname}}</p>
                     <p>Profile Information</p>
                 </div>
             </a>
@@ -82,8 +82,8 @@
                         <img src="./img/pfps/jmat.jpg" alt="Profile Picture" class="profile-picture">
 
                         <div class="profile-details">
-                            <h1>Josh Chung</h1>
-                            <p class="profile-bio">Pikolbolerist | Minsan goated, minsan hindi.</p>
+                            <h1>{{fname}} {{lname}}</h1>
+                            <p class="profile-bio">{{bio}}</p>
 
                             <div class="profile-meta">
                                 <span>Goated Player</span>

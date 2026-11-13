@@ -7,7 +7,7 @@ const successController = {
 		var details = {
 			fname: request.query.fname,
 			lname: request.query.lname,
-			uname: request.query.lname
+			uname: request.query.uname
 		}
 		response.render('index', details);
 	}
