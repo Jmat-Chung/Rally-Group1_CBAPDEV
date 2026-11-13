@@ -21,7 +21,7 @@ var postSchema = new mongoose.Schema({
 		type: Date,
 		required: true
 	},
-	postDate: {
+	postTime: {
 		type: Date,
 		required: true
 	}

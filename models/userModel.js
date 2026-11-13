@@ -42,7 +42,16 @@ var userSchema = new mongoose.Schema({
 	}],
 	communities: [{
 		type: String
-	}]
+	}],
+	matchCount: { // we can remove this and just do win + lose
+		type: integer
+	},
+	matchWin: {
+		type: integer
+	},
+	matchLose: {
+		type: integer
+	}
 });
 
 module.exports = mongoose.model('User', userSchema);

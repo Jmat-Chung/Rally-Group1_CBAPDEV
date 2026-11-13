@@ -17,9 +17,13 @@ var commentSchema = new mongoose.Schema({
 		type: String,
 		required: true
 	},
-	commentDate: {
+	commentTime: {
 		type: Date,
 		required: true
+	},
+	replyTo: {
+		type: String,
+		required: false
 	}
 });
 
