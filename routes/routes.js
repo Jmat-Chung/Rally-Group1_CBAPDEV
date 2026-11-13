@@ -5,8 +5,11 @@ const express = require('express');
 const loginController = require('../controllers/loginController.js');
 const registerController = require('../controllers/registerController.js');
 const successController = require('../controllers/successController.js');
-//const profileController = require('../controllers/profileController.js');
 const searchController = require('../controllers/searchController.js');
+const messagesController = require('../controllers/messagesController.js');
+const communityController = require('../controllers/communityController.js');
+const lessonsController = require('../controllers/lessonsController.js');
+const profileController = require('../controllers/profileController.js');
 
 const app = express();
 
@@ -19,7 +22,10 @@ app.post('/register', registerController.postRegister);
 app.get('/success', successController.getIndex);
 
 app.get('/search', searchController.getSearch);
+app.get('/messages', messagesController.getMessages);
+app.get('/community', communityController.getCommunity);
+app.get('/lessons', lessonsController.getLessons);
 
-//app.get('/profile', profileController.getProfile);
+app.get('/profile', profileController.getProfile);
 
 module.exports = app;

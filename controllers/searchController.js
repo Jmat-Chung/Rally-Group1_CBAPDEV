@@ -14,7 +14,6 @@ const searchController = {
 			let excludedUnames = [currentUname];
 
 			const dynamicPlayers = await db.findMany('users', { uname: { $nin: excludedUnames } });
-			console.log('Players returned:', dynamicPlayers);
 			var details = {
 				uname: currentUname,
 				players: dynamicPlayers

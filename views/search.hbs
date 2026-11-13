@@ -103,7 +103,7 @@
                                         <div class="result-details">
                                             <div class="result-header">
                                                 <h4>{{fname}} {{lname}}</h4>
-                                                <span class="badge player-badge">Intermediate • 3.5 Rating</span>
+                                                <span class="badge player-badge">Intermediate • {{#if rating}}{{rating}} Rating{{else}}Unrated{{/if}}</span>
                                             </div>
                                             <p class="result-subtext">Pikolbolerist | {{#if location}}{{location}}{{else}}Laguna{{/if}} • Active 2h ago</p>
                                             <p class="result-bio">{{#if bio}}{{bio}}{{else}}Ready to rally!{{/if}}</p>

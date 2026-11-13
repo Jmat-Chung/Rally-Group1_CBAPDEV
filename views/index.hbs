@@ -31,7 +31,7 @@
         </a>
 
         <div class="header-buttons">
-            <a href="/messages">
+            <a href="/messages?uname={{uname}}">
                 <button>Messages</button>
             </a>
             <a href="/index">
@@ -40,7 +40,7 @@
             <a href="/settings">
                 <button>Settings</button>
             </a>
-            <a href="/profile">
+            <a href="/profile?uname={{uname}}">
                 <img src="./img/pfps/jmat.jpg" alt="Profile" />
             </a>
         </div>
@@ -54,11 +54,11 @@
         <aside class="sidebar">
             <nav>
                 <a href="/search?uname={{uname}}">Search</a>
-                <a href="/messages">Messages</a>
-                <a href="/community">Community</a>
-                <a href="/lessons">Lessons</a>
+                <a href="/messages?uname={{uname}}">Messages</a>
+                <a href="/community?uname={{uname}}">Community</a>
+                <a href="/lessons?uname={{uname}}">Lessons</a>
             </nav>
-            <a href="/profile" class="sidebar-profile">
+            <a href="/profile?uname={{uname}}" class="sidebar-profile">
                 <img src="./img/pfps/jmat.jpg" alt="Profile">
                 <div>
                     <p>{{fname}} {{lname}}</p>
