@@ -577,3 +577,50 @@ $(document).ready(function() {
         }
     });
 });
+
+// dis when adding fren
+
+$(document).on("click", ".connect-btn", function() {
+    const button = $(this);
+    const targetUname = button.attr("data-uname");
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentUname = urlParams.get("uname");
+
+    $.ajax({
+        url: `/connect?uname=${currentUname}`,
+        type: "POST",
+        data: { targetUname: targetUname },
+        success: function(res) {
+            if (res.success) {
+                button.text("Request Sent")
+                      .removeClass("btn-primary connect-btn")
+                      .addClass("btn-secondary")
+                      .prop("disabled", true);
+            }
+        },
+        error: function() {
+            alert("Failed to send friend request.");
+        }
+    });
+});
+
+
+$(document).on("click", ".accept-btn", function() {
+    const button = $(this);
+    const requesterUname = button.attr("data-uname");
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentUname = urlParams.get("uname");
+    $.ajax({
+        url: `/accept-request?uname=${currentUname}`,
+        type: "POST",
+        data: { requesterUname: requesterUname },
+        success: function(res) {
+            if (res.success) {
+                location.reload();
+            }
+        },
+        error: function() {
+            alert("Failed to accept friend request.");
+        }
+    });
+});

@@ -44,14 +44,20 @@ var userSchema = new mongoose.Schema({
 		type: String
 	}],
 	matchCount: { // we can remove this and just do win + lose
-		type: integer
+		type: Number
 	},
 	matchWin: {
-		type: integer
+		type: Number
 	},
 	matchLose: {
-		type: integer
-	}
+		type: Number
+	},
+	requestReceived: [{
+		type: String
+	}],
+	requestSent: [{
+		type: String
+	}]
 });
 
 module.exports = mongoose.model('User', userSchema);

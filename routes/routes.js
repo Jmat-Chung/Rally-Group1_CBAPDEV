@@ -29,5 +29,8 @@ app.get('/lessons', lessonsController.getLessons);
 
 app.get('/settings', settingsController.getSettings);
 app.get('/profile', profileController.getProfile);
+// friend req stuff 
+app.post('/connect', searchController.postConnect);
+app.post('/accept-request', searchController.postAcceptRequest);
 
 module.exports = app;

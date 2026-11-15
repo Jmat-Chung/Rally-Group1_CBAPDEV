@@ -90,6 +90,32 @@
 
                         <div class="search-results-main">
 
+                            <!-- if friend requests exists -->
+                            {{#if incomingRequests}}
+                            <section class="search-section">
+                                <div class="section-title">
+                                    <h3>Friend Requests</h3>
+                                </div>
+                                <div class="results-list">
+                                    {{#each incomingRequests}}
+                                    <article class="result-card" data-uname="{{uname}}">
+                                        <img src="/img/pfps/jmat.jpg" alt="Player Avatar" class="result-avatar">
+                                        <div class="result-details">
+                                            <div class="result-header">
+                                                <h4>{{fname}} {{lname}}</h4>
+                                                <span class="badge player-badge">Incoming Request</span>
+                                            </div>
+                                            <p class="result-subtext">@{{uname}} • {{#if location}}{{location}}{{else}}Laguna{{/if}}</p>
+                                        </div>
+                                        <div class="result-actions">
+                                            <button class="btn-primary accept-btn" data-uname="{{uname}}">Accept</button>
+                                        </div>
+                                    </article>
+                                    {{/each}}
+                                </div>
+                            </section>
+                            {{/if}}
+
                             <section class="search-section">
                                 <div class="section-title">
                                     <h3>Players & Community</h3>
@@ -108,8 +134,23 @@
                                             <p class="result-subtext">Pikolbolerist | {{#if location}}{{location}}{{else}}Laguna{{/if}} • Active 2h ago</p>
                                             <p class="result-bio">{{#if bio}}{{bio}}{{else}}Ready to rally!{{/if}}</p>
                                         </div>
+
+                                        <!-- holy nested if else: button changes depende kung friend na or nasa friend reqs ren or smthn pero di pa nagana yung it only shows non-friends once naaccept na -->
+
                                         <div class="result-actions">
-                                            <button class="btn-primary">Connect</button>
+                                            {{#if isFriend}}
+                                                <button class="btn-secondary" disabled>Friends</button>
+                                            {{else}}
+                                                {{#if isRequested}}
+                                                    <button class="btn-secondary" disabled>Pending</button>
+                                                {{else}}
+                                                    {{#if hasReceivedRequest}}
+                                                        <button class="btn-primary accept-btn" data-uname="{{uname}}">Accept</button>
+                                                    {{else}}
+                                                        <button class="btn-primary connect-btn" data-uname="{{uname}}">Connect</button>
+                                                    {{/if}}
+                                                {{/if}}
+                                            {{/if}}
                                             <button class="btn-secondary">Message</button>
                                         </div>
                                     </article>
