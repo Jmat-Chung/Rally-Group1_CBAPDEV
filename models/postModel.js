@@ -28,18 +28,18 @@ var postSchema = new mongoose.Schema({
 	postCaption: {
 		type: String,
 		//required: true
-		defaukt: ''
+		default: ''
 	},
 
 	postTime: {
 		type: Date,
 		//required: true
 		default: Date.now
-	}
+	},
 
 	photo: {
 		type: String,
-		deault: null
+		default: null
 	},
 
 	video: {

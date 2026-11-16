@@ -3,6 +3,11 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const path = require('path');
 const hbs = require('hbs');
+const mongoose = require('mongoose');
+
+mongoose.connect('mongodb://127.0.0.1:27017/rallydb')
+    .then(() => console.log('Mongoose connected'))
+    .catch(err => console.error('Mongoose error:', err));
 
 const routes = require('./routes/routes.js');
 const db = require('./models/db.js');
@@ -18,6 +23,7 @@ dotenv.config();
 port = process.env.PORT;
 hostname = process.env.HOSTNAME;
 
+app.use(express.json());
 app.use('/', routes);
 
 app.get('/index.js', function(req, res) {

@@ -387,6 +387,7 @@ $(document).ready(function() {
     }
 
     //post button
+    /**
     $("#postRallyBtn").click(function() {
 
         const content = $("#postContent").val().trim();
@@ -483,6 +484,46 @@ $(document).ready(function() {
         showPostPreview();
         
     });
+    **/
+
+    $("#postRallyBtn").click(function() {
+
+    const postCaption = $("#postContent").val().trim();
+    const uname = $(this).attr("data-uname");
+
+    if (!postCaption) {
+        alert("Please write something.");
+        return;
+    }
+
+    if (selectedPhoto || selectedVideo) {
+        alert("Photo and video uploading has not been implemented yet.");
+        return;
+    }
+
+    $.ajax({
+        url: "/index",
+        type: "POST",
+        contentType: "application/json",
+
+        data: JSON.stringify({
+            uname: uname,
+            postCaption: postCaption
+        }),
+
+        success: function(response) {
+            if (response.success) {
+                alert("Post created successfully!");
+                location.reload();
+            }
+        },
+
+        error: function() {
+            alert("Failed to create post.");
+        }
+    });
+
+});
     
     //delete post 
     $(".main-feed").on("click", ".delete-post-btn", function() {

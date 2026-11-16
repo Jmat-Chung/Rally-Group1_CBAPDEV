@@ -11,6 +11,7 @@ const communityController = require('../controllers/communityController.js');
 const lessonsController = require('../controllers/lessonsController.js');
 const settingsController = require('../controllers/settingsController.js');
 const profileController = require('../controllers/profileController.js');
+const postController = require('../controllers/postController.js');
 
 const app = express();
 
@@ -32,5 +33,9 @@ app.get('/profile', profileController.getProfile);
 // friend req stuff 
 app.post('/connect', searchController.postConnect);
 app.post('/accept-request', searchController.postAcceptRequest);
+
+//posting stuffies
+app.post('/index', postController.createPost);
+app.get('/index', postController.getPosts);
 
 module.exports = app;
