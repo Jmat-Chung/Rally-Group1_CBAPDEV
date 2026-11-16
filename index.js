@@ -403,7 +403,9 @@ $(document).ready(function() {
         //post info
         const postInfo = $("<div>").addClass("post-info");
 
-        const author = $("<span>").addClass("post-author").text("@jmat_chung");
+        //const author = $("<span>").addClass("post-author").text("placeholder");
+        const username = $("#postRallyBtn").attr("data-uname");
+        const author = $("<span>").addClass("post-author").text("@" + username);
         
         const time = $("<span>").addClass("post-time").text("Just now");
 
