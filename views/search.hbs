@@ -99,7 +99,7 @@
                                 <div class="results-list">
                                     {{#each incomingRequests}}
                                     <article class="result-card" data-uname="{{uname}}">
-                                        <img src="/img/pfps/jmat.jpg" alt="Player Avatar" class="result-avatar">
+                                        <img src="{{#if pfp}}{{pfp}}{{else}}/img/pfps/jmat.jpg{{/if}}" alt="Player Avatar" class="result-avatar">
                                         <div class="result-details">
                                             <div class="result-header">
                                                 <h4>{{fname}} {{lname}}</h4>
@@ -125,7 +125,7 @@
                                 <div class="results-list">
                                     {{#each players}}
                                     <article class="result-card">
-                                        <img src="/img/pfps/jmat.jpg" alt="Player Avatar" class="result-avatar">
+                                        <img src="{{#if pfp}}{{pfp}}{{else}}/img/pfps/jmat.jpg{{/if}}" alt="Player Avatar" class="result-avatar">
                                         <div class="result-details">
                                             <div class="result-header">
                                                 <h4>{{fname}} {{lname}}</h4>

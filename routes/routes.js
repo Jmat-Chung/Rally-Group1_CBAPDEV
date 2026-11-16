@@ -30,12 +30,14 @@ app.get('/lessons', lessonsController.getLessons);
 
 app.get('/settings', settingsController.getSettings);
 app.get('/profile', profileController.getProfile);
+app.post('/update-pfp', profileController.updatePfp);
 // friend req stuff 
 app.post('/connect', searchController.postConnect);
 app.post('/accept-request', searchController.postAcceptRequest);
 
 //posting stuffies
 app.post('/index', postController.createPost);
-app.get('/index', postController.getPosts);
+app.get('/index', successController.getIndex);
+app.get('/posts', postController.getPosts);
 
 module.exports = app;

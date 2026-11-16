@@ -30,7 +30,7 @@ const searchController = {
 
 			var details = {
 				uname: currentUname,
-				players: dynamicPlayers,
+				players: playersWithStatus,
 				incomingRequests: incomingRequests
 			};
 

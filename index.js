@@ -1,5 +1,123 @@
 $(document).ready(function() {
 
+
+
+
+    // Keep Logged in user between pages
+    const pageParams = new URLSearchParams(window.location.search);
+    const urlUname = pageParams.get("uname");
+    const urlFname = pageParams.get("fname");
+    const urlLname = pageParams.get("lname");
+
+    let currentUser = JSON.parse(localStorage.getItem("rallyUser") || "null");
+
+    // Save to localStorage right after login (/success?fname=...&lname=...&uname=...)
+    if (urlUname && (urlFname || !currentUser)) {
+        currentUser = {
+            uname: urlUname,
+            fname: urlFname || (currentUser && currentUser.fname) || "",
+            lname: urlLname || (currentUser && currentUser.lname) || ""
+        };
+        localStorage.setItem("rallyUser", JSON.stringify(currentUser));
+    }
+
+    // Automatically attach ?uname=... to all internal navbar/sidebar links
+    if (currentUser && currentUser.uname) {
+        const protectedPaths = [
+            "/index", "/success", "/search", "/messages",
+            "/community", "/lessons", "/settings", "/profile"
+        ];
+
+        $("a[href]").each(function () {
+            const href = $(this).attr("href");
+            if (!href || href.startsWith("#")) return;
+
+            const linkUrl = new URL(href, window.location.origin);
+            if (protectedPaths.includes(linkUrl.pathname) && !linkUrl.searchParams.has("uname")) {
+                linkUrl.searchParams.set("uname", currentUser.uname);
+                $(this).attr("href", linkUrl.pathname + linkUrl.search);
+            }
+        });
+
+        
+        if (currentUser.fname) {
+            $(".sidebar-profile div p:first-child").text(currentUser.fname + " " + currentUser.lname);
+        }
+    }
+
+    // Sync pfp from server-rendered data-pfp attribute (index.hbs & profile.hbs)
+    const serverPfp = $(".sidebar-profile").attr("data-pfp");
+    if (currentUser && serverPfp && serverPfp !== "{{pfp}}") {
+        currentUser.pfp = serverPfp;
+        localStorage.setItem("rallyUser", JSON.stringify(currentUser));
+    }
+
+    // Apply saved pfp across navbar, sidebar, post box, and profile header
+    if (currentUser && currentUser.pfp) {
+        $(".header-buttons img[alt='Profile'], .sidebar-profile img, .post-input img, .profile-picture")
+            .attr("src", currentUser.pfp);
+    }
+
+    // Trigger hidden file input when "Change Photo" is clicked
+    $("#changePfpBtn").on("click", function () {
+        $("#pfpInput").click();
+    });
+
+    // Resize image on a canvas and save to MongoDB
+    $("#pfpInput").on("change", function () {
+        const file = this.files[0];
+        if (!file || !currentUser || !currentUser.uname) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const img = new Image();
+            img.onload = function () {
+                const maxSize = 300;
+                let width = img.width;
+                let height = img.height;
+
+                if (width > height && width > maxSize) {
+                    height = Math.round((height * maxSize) / width);
+                    width = maxSize;
+                } else if (height > maxSize) {
+                    width = Math.round((width * maxSize) / height);
+                    height = maxSize;
+                }
+
+                const canvas = document.createElement("canvas");
+                canvas.width = width;
+                canvas.height = height;
+                canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+
+                const compressedPfp = canvas.toDataURL("image/jpeg", 0.8);
+
+                $.ajax({
+                    url: "/update-pfp",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        uname: currentUser.uname,
+                        pfp: compressedPfp
+                    }),
+                    success: function (res) {
+                        if (res.success) {
+                            currentUser.pfp = res.pfp;
+                            localStorage.setItem("rallyUser", JSON.stringify(currentUser));
+                            $(".header-buttons img[alt='Profile'], .sidebar-profile img, .post-input img, .profile-picture")
+                                .attr("src", res.pfp);
+                            alert("Profile picture updated!");
+                        }
+                    },
+                    error: function () {
+                        alert("Failed to update profile picture.");
+                    }
+                });
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
     //create msg
     $("#chatForm").on("submit", function(event) {
 
@@ -113,18 +231,16 @@ $(document).ready(function() {
         }
     });
 
-    $(".settings-popup").on("click", "#edit-profile", function(event) {
-        event.preventDefault(); //stop refresh
-        //alert("EDIT");
-
-        window.location.href = "/profile"; //redirect to profile pages
+    $(".settings-popup").on("click", "#edit-profile", function (event) {
+        event.preventDefault();
+        const u = currentUser ? "?uname=" + currentUser.uname : "";
+        window.location.href = "/profile" + u;
     });
 
-    $(".settings-popup").on("click", "#logout", function(event) {
-        event.preventDefault(); //stop refresh
-        //alert("LOGOUT");
-
-        window.location.href = "/login"; //redirect to register page
+    $(".settings-popup").on("click", "#logout", function (event) {
+        event.preventDefault();
+        localStorage.removeItem("rallyUser");
+        window.location.href = "/login";
     });
 
     //delete acc popup
@@ -238,8 +354,9 @@ $(document).ready(function() {
         }
     });
 
-    $("#msgViewProfile").click(function() {
-        window.location.href = "/profile"; //redirect to profile page
+    $("#msgViewProfile").click(function () {
+        const u = currentUser ? "?uname=" + currentUser.uname : "";
+        window.location.href = "/profile" + u;
     });
 
     const tabs = $(".search-filters button");

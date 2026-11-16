@@ -40,7 +40,7 @@
                 <button>Settings</button>
             </a>
             <a href="/profile">
-                <img src="./img/pfps/jmat.jpg" alt="Profile" />
+                <img src="{{pfp}}" alt="Profile" />
             </a>
         </div>
     </header>
@@ -52,13 +52,13 @@
 
         <aside class="sidebar">
             <nav>
-                <a href="/search?uname={{uname}}">Search</a>
+                <a href="/search">Search</a>
                 <a href="/messages">Messages</a>
                 <a href="/community">Community</a>
                 <a href="/lessons">Lessons</a>
             </nav>
             <a href="/profile" class="sidebar-profile">
-                <img src="./img/pfps/jmat.jpg" alt="Profile">
+                <img src="{{pfp}}" alt="Profile">
                 <div>
                     <p>{{fname}} {{lname}}</p>
                     <p>Profile Information</p>
@@ -79,7 +79,7 @@
 
                     <div class="profile-info">
 
-                        <img src="./img/pfps/jmat.jpg" alt="Profile Picture" class="profile-picture">
+                        <img src="{{pfp}}" alt="Profile Picture" class="profile-picture">
 
                         <div class="profile-details">
                             <h1>{{fname}} {{lname}}</h1>
@@ -99,6 +99,8 @@
                         </div>
 
                         <div class="profile-buttons">
+                            <button type="button" class="edit-profile" id="changePfpBtn">Change Photo</button>
+                            <input type="file" id="pfpInput" accept="image/*" hidden>
                             <button class="edit-profile">Edit Profile</button>
                             <button class="share-profile" id="shareProfileBtn">Share Profile</button>
                         </div>

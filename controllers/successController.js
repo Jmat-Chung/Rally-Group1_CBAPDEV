@@ -1,26 +1,37 @@
 const db = require('../models/db.js');
-const User = require('../models/userModel.js');
 const Post = require('../models/postModel.js');
 
 const successController = {
 
-	getIndex: async function (request, response) {
-		try {
-			const posts = await Post.find().sort({ postTime: -1 }).lean();
-		
-			var details = {
-				fname: request.query.fname,
-				lname: request.query.lname,
-				uname: request.query.uname,
-				posts: posts
-			}
+    getIndex: async function (request, response) {
+        var uname = request.query.uname;
 
-			response.render('index', details);
-		} catch (err) {
-			console.error('Error retrieving posts:', err);
-			response.status(500).send('Error loading posts');
-		}
-	}
+        if (!uname) {
+            return response.redirect('/login');
+        }
+
+        try {
+            const user = await db.findOne('users', { uname: uname });
+            if (!user) {
+                return response.redirect('/login');
+            }
+
+            const fname = request.query.fname || user.fname || user.fName;
+            const lname = request.query.lname || user.lname || user.lName;
+            const posts = await Post.find().sort({ postTime: -1 }).lean();
+
+            response.render('index', {
+                fname: fname,
+                lname: lname,
+                uname: uname,
+                pfp: user.pfp || '/img/pfps/jmat.jpg',
+                posts: posts
+            });
+        } catch (err) {
+            console.error('Error loading index:', err);
+            response.status(500).send('Error loading home page');
+        }
+    }
 
 };
 
