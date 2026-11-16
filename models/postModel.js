@@ -1,29 +1,50 @@
 var mongoose = require('mongoose');
 
 var postSchema = new mongoose.Schema({
+
+/**
 	postID: {
 		type: String,
 		required: true
 	},
+**/
+
 	uname: {
 		type: String,
 		required: true
 	}, 
+
 	community: {
 		type: String,
 		required: false
 	},
+
 	postTitle: {
 		type: String,
-		required: true
+		//required: true
+		default: ''
 	},
+
 	postCaption: {
-		type: Date,
-		required: true
+		type: String,
+		//required: true
+		defaukt: ''
 	},
+
 	postTime: {
 		type: Date,
-		required: true
+		//required: true
+		default: Date.now
+	}
+
+	photo: {
+		type: String,
+		deault: null
+	},
+
+	video: {
+		type: String,
+		default: null
 	}
 });
 
