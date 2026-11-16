@@ -12,6 +12,7 @@ const lessonsController = require('../controllers/lessonsController.js');
 const settingsController = require('../controllers/settingsController.js');
 const profileController = require('../controllers/profileController.js');
 const postController = require('../controllers/postController.js');
+const editProfileController = require('../controllers/editProfileController.js');
 
 const app = express();
 
@@ -39,5 +40,8 @@ app.post('/accept-request', searchController.postAcceptRequest);
 app.post('/index', postController.createPost);
 app.get('/index', successController.getIndex);
 app.get('/posts', postController.getPosts);
+
+app.get('/edit-profile', editProfileController.getEditProfile);
+app.post('/edit-profile', editProfileController.postEditProfile);
 
 module.exports = app;

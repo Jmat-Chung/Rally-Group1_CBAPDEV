@@ -61,7 +61,16 @@ var userSchema = new mongoose.Schema({
 	}],
 	requestSent: [{
 		type: String
-	}]
+	}],
+	playingLevel: {
+		type:String
+	},
+	playingStyle: {
+		type:String
+	},
+	favoriteShot: {
+		type:String
+	}
 });
 
 module.exports = mongoose.model('User', userSchema);

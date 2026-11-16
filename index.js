@@ -756,7 +756,7 @@ $(document).on("click", ".connect-btn", function() {
         data: { targetUname: targetUname },
         success: function(res) {
             if (res.success) {
-                button.text("Request Sent")
+                button.text("Following")
                       .removeClass("btn-primary connect-btn")
                       .addClass("btn-secondary")
                       .prop("disabled", true);

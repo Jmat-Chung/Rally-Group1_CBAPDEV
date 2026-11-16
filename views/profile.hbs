@@ -57,7 +57,7 @@
                 <a href="/community">Community</a>
                 <a href="/lessons">Lessons</a>
             </nav>
-            <a href="/profile" class="sidebar-profile">
+            <a href="/profile" class="sidebar-profile" data-pfp="{{pfp}}">
                 <img src="{{pfp}}" alt="Profile">
                 <div>
                     <p>{{fname}} {{lname}}</p>
@@ -86,22 +86,22 @@
                             <p class="profile-bio">{{bio}}</p>
 
                             <div class="profile-meta">
-                                <span>Goated Player</span>
+                                <span>@{{uname}}</span>
                                 <span>•</span>
                                 <span>Member since 2026</span>
                             </div>
 
                             <div class="profile-counts">
-                                <p><strong>1</strong> Posts</p>
-                                <p><strong>2</strong> Followers</p>
-                                <p><strong>3</strong> Following</p>
+                                <p><strong>{{postCount}}</strong> Posts</p>
+                                <p><strong>{{followerCount}}</strong> Followers</p>
+                                <p><strong>{{followingCount}}</strong> Following</p>
                             </div>
                         </div>
 
                         <div class="profile-buttons">
                             <button type="button" class="edit-profile" id="changePfpBtn">Change Photo</button>
                             <input type="file" id="pfpInput" accept="image/*" hidden>
-                            <button class="edit-profile">Edit Profile</button>
+                            <a href="/edit-profile?uname={{uname}}" class="edit-profile">Edit Profile</a>
                             <button class="share-profile" id="shareProfileBtn">Share Profile</button>
                         </div>
 
@@ -121,17 +121,17 @@
                     <div class="profile-left">
 
                         <section class="widget">
-                            <h3>About Me</h3>
+                            <h3>About me</h3>
 
                             <p class="about-text">
-                                I pikolbolerist and pikolbol I play and play I pikolbol bc it is layp oms
+                                {{bio}}
                             </p>
 
                             <div class="about-details">
-                                <p><strong>Playing Level:</strong> Intermediate</p>
-                                <p><strong>Playing Style:</strong> All-Rounder</p>
-                                <p><strong>Favorite Shot:</strong> Spike</p>
-                                <p><strong>Location:</strong> Philippines</p>
+                                <p><strong>Playing Level:</strong> {{playingLevel}}</p>
+                                <p><strong>Playing Style:</strong> {{playingStyle}}</p>
+                                <p><strong>Favorite Shot:</strong> {{favoriteShot}}</p>
+                                <p><strong>Location:</strong> {{location}}</p>
                             </div>
                         </section>
 
@@ -144,22 +144,22 @@
                             <div class="statistics-grid">
 
                                  <div class="stat-card">
-                                    <h2>3.5</h2>
+                                    <h2>{{rating}}</h2>
                                     <p>DUPR Rating</p>
                                 </div>
 
                                 <div class="stat-card">
-                                    <h2>24</h2>
+                                    <h2>{{matchCount}}</h2>
                                     <p>Total Matches</p>
                                 </div>
 
                                 <div class="stat-card">
-                                    <h2>15</h2>
+                                    <h2>{{matchWin}}</h2>
                                     <p>Wins</p>
                                 </div>
 
                                 <div class="stat-card">
-                                    <h2>9</h2>
+                                    <h2>{{matchLose}}</h2>
                                     <p>Losses</p>
                                 </div>
 
@@ -206,19 +206,25 @@
                                 <button>Filter</button>
                             </div>
 
+                            {{#if posts.length}}
+                            {{#each posts}}
                             <article class="post-card">
 
                                 <div class="post-author">
-                                    <img src="./img/pfps/jmat.jpg" alt="Profile">
+                                    <img src="{{../pfp}}" alt="Profile">
 
                                     <div>
-                                        <h4>Josh Chung</h4>
-                                        <p>2 hours ago</p>
+                                        <h4>{{../fname}} {{../lname}}</h4>
+                                        <p>{{postTime}}</p>
                                     </div>
                                 </div>
 
+                                {{#if postTitle}}
+                                <h4 style="margin-bottom: 6px; font-size: 15px;">{{postTitle}}</h4>
+                                {{/if}}
+
                                 <p class="post-content">
-                                    Bery naysh practice session!
+                                    {{postCaption}}
                                 </p>
 
                                 <div class="post-interactions">
@@ -228,100 +234,10 @@
                                 </div>
 
                             </article>
-
-
-                            <article class="post-card">
-
-                                <div class="post-author">
-                                    <img src="./img/pfps/jmat.jpg" alt="Profile">
-
-                                    <div>
-                                        <h4>Josh Chung</h4>
-                                        <p>Yesterday</p>
-                                    </div>
-                                </div>
-
-                                <p class="post-content">
-                                    IT'S TOO EASY
-                                </p>
-
-                                <div class="post-interactions">
-                                    <button>Like</button>
-                                    <button>Comment</button>
-                                    <button>Share</button>
-                                </div>
-
-                            </article>
-
-                            <article class="post-card">
-
-                                <div class="post-author">
-                                    <img src="./img/pfps/jmat.jpg" alt="Profile">
-
-                                    <div>
-                                        <h4>Josh Chung</h4>
-                                        <p>Yesterday</p>
-                                    </div>
-                                </div>
-
-                                <p class="post-content">
-                                    Para sa matanda talaga ang pickleball, kaya trip ko!
-                                </p>
-
-                                <div class="post-interactions">
-                                    <button>Like</button>
-                                    <button>Comment</button>
-                                    <button>Share</button>
-                                </div>
-
-                            </article>
-
-                            <article class="post-card">
-
-                                <div class="post-author">
-                                    <img src="./img/pfps/jmat.jpg" alt="Profile">
-
-                                    <div>
-                                        <h4>Josh Chung</h4>
-                                        <p>Yesterday</p>
-                                    </div>
-                                </div>
-
-                                <p class="post-content">
-                                    How does this work kaya?
-                                </p>
-
-                                <div class="post-interactions">
-                                    <button>Like</button>
-                                    <button>Comment</button>
-                                    <button>Share</button>
-                                </div>
-
-                            </article>
-
-                            <article class="post-card">
-
-                                <div class="post-author">
-                                    <img src="./img/pfps/jmat.jpg" alt="Profile">
-
-                                    <div>
-                                        <h4>Josh Chung</h4>
-                                        <p>Yesterday</p>
-                                    </div>
-                                </div>
-
-                                <p class="post-content">
-                                    Hello, are there any single ladies out there who need a strong and handsome partner? Pm if interested -_<
-                                </p>
-
-                                <div class="post-interactions">
-                                    <button>Like</button>
-                                    <button>Comment</button>
-                                    <button>Share</button>
-                                </div>
-
-                            </article>
-
+                            {{/each}}
+                            {{else}}
+                            <p style="text-align: center; color: var(--color-text-muted); padding: 20px;">No posts yet. Share your latest rally above!</p>
+                            {{/if}}
 
                         </section>
 
@@ -341,7 +257,7 @@
             <div class="share-link-box">
                 <input type="text"
                        id="profileLink"
-                       value="http://localhost:3000/profile.html"
+                       value="http://localhost:3000/profile?uname={{uname}}"
                        readonly>
 
                 <button id="copyLinkBtn">Copy Link</button>

@@ -1,4 +1,5 @@
 const db = require('../models/db.js');
+const Post = require('../models/postModel.js');
 
 const profileController = {
 
@@ -16,16 +17,37 @@ const profileController = {
                 return response.redirect('/login');
             }
 
+            let userPosts = [];
+            try {
+                userPosts = await Post.find({ uname: username }).sort({ postTime: -1 }).lean();
+            } catch (postErr) {
+                console.error("Could not fetch posts for this user:", postErr);
+            }
+
+            const friends = Array.isArray(user.friends) ? user.friends : [];
+            const requestSent = Array.isArray(user.requestSent) ? user.requestSent : [];
+            const requestReceived = Array.isArray(user.requestReceived) ? user.requestReceived : [];
+
             response.render('profile', {
                 fname: user.fName || user.fname,
                 lname: user.lName || user.lname,
                 uname: user.uname,
                 email: user.email,
                 bday: user.bday,
-                rating: user.rating,
-                location: user.location,
-                bio: user.bio,
-                pfp: user.pfp || '/img/pfps/jmat.jpg'
+                rating: user.rating || 0,
+                location: user.location || '',
+                bio: user.bio || '',
+                pfp: user.pfp || '/img/pfps/jmat.jpg',
+                playingLevel: user.playingLevel || 'Not specified',
+                playingStyle: user.playingStyle || 'Not specified',
+                favoriteShot: user.favoriteShot || 'Not specified',
+                matchCount: user.matchCount || 0,
+                matchWin: user.matchWin || 0,
+                matchLose: user.matchLose || 0,
+                posts: userPosts,
+                postCount: userPosts.length,
+                followingCount: friends.length + requestSent.length,
+                followerCount: friends.length + requestReceived.length
             });
 
         } catch (error) {

@@ -94,7 +94,7 @@
                             {{#if incomingRequests}}
                             <section class="search-section">
                                 <div class="section-title">
-                                    <h3>Friend Requests</h3>
+                                    <h3>Followers you don't Follow back</h3>
                                 </div>
                                 <div class="results-list">
                                     {{#each incomingRequests}}
@@ -103,9 +103,10 @@
                                         <div class="result-details">
                                             <div class="result-header">
                                                 <h4>{{fname}} {{lname}}</h4>
-                                                <span class="badge player-badge">Incoming Request</span>
+                                                <span class="badge player-badge">Follows You</span>
                                             </div>
-                                            <p class="result-subtext">@{{uname}} • {{#if location}}{{location}}{{else}}Laguna{{/if}}</p>
+                                            <p class="result-subtext">@{{uname}}{{#if location}} • {{location}}{{/if}}</p>
+                                            <p class="result-bio">{{#if bio}}{{bio}}{{else}}Ready to rally!{{/if}}</p>
                                         </div>
                                         <div class="result-actions">
                                             <button class="btn-primary accept-btn" data-uname="{{uname}}">Accept</button>
@@ -118,7 +119,7 @@
 
                             <section class="search-section">
                                 <div class="section-title">
-                                    <h3>Players & Community</h3>
+                                    <h3>Players</h3>
                                     <a href="#">View All Players</a>
                                 </div>
 
@@ -131,7 +132,7 @@
                                                 <h4>{{fname}} {{lname}}</h4>
                                                 <span class="badge player-badge">Intermediate • {{#if rating}}{{rating}} Rating{{else}}Unrated{{/if}}</span>
                                             </div>
-                                            <p class="result-subtext">Pikolbolerist | {{#if location}}{{location}}{{else}}Laguna{{/if}} • Active 2h ago</p>
+                                            <p class="result-subtext">@{{uname}}{{#if location}} • {{location}}{{/if}}</p>
                                             <p class="result-bio">{{#if bio}}{{bio}}{{else}}Ready to rally!{{/if}}</p>
                                         </div>
 
@@ -142,10 +143,10 @@
                                                 <button class="btn-secondary" disabled>Friends</button>
                                             {{else}}
                                                 {{#if isRequested}}
-                                                    <button class="btn-secondary" disabled>Pending</button>
+                                                    <button class="btn-secondary" disabled>Following</button>
                                                 {{else}}
                                                     {{#if hasReceivedRequest}}
-                                                        <button class="btn-primary accept-btn" data-uname="{{uname}}">Accept</button>
+                                                        <button class="btn-primary accept-btn" data-uname="{{uname}}">Follow</button>
                                                     {{else}}
                                                         <button class="btn-primary connect-btn" data-uname="{{uname}}">Connect</button>
                                                     {{/if}}
