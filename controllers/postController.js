@@ -4,7 +4,7 @@ const postController = {
 
 	createPost: async function(req, res) {
     try {
-        const { uname, postCaption } = req.body;
+        const { uname, postTitle, postCaption } = req.body;
 
         console.log("Received:", req.body);
 
@@ -17,6 +17,7 @@ const postController = {
 
         const newPost = await Post.create({
             uname: uname,
+            postTitle: (postTitle || '').trim(),
             postCaption: postCaption.trim()
         });
 

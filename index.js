@@ -488,6 +488,7 @@ $(document).ready(function() {
 
     $("#postRallyBtn").click(function() {
 
+    const postTitle = $("#postTitle").val().trim();
     const postCaption = $("#postContent").val().trim();
     const uname = $(this).attr("data-uname");
 
@@ -508,11 +509,14 @@ $(document).ready(function() {
 
         data: JSON.stringify({
             uname: uname,
+            postTitle: postTitle,
             postCaption: postCaption
         }),
 
         success: function(response) {
             if (response.success) {
+                $("#postTitle").val("");
+                $("#postContent").val("");
                 alert("Post created successfully!");
                 location.reload();
             }
