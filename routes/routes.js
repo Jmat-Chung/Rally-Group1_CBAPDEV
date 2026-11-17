@@ -49,6 +49,10 @@ app.post('/index', postController.createPost);
 app.get('/index', successController.getIndex);
 app.get('/posts', postController.getPosts);
 
+//edit and delete posts
+app.put('/index/:postID', postController.editPost);
+app.delete('/index/:postID', postController.deletePost);
+
 app.get('/edit-profile', editProfileController.getEditProfile);
 app.post('/edit-profile', editProfileController.postEditProfile);
 

@@ -449,3 +449,42 @@
     color: var(--color-text-main);
     margin: 12px 0 8px;
 }
+
+.post-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.post-controls {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.post-controls .edit-post-btn,
+.post-controls .delete-post-btn {
+    margin-left: 0;
+}
+
+.edit-post-title {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 12px;
+    margin-bottom: 8px;
+    background-color: var(--color-input-bg);
+    color: var(--color-text-main);
+    border: 1.5px solid var(--color-border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.edit-post-title:focus {
+    border-color: var(--color-primary);
+    background-color: white;
+    box-shadow: 0 0 0 4px rgba(15, 82, 51, 0.08);
+}

@@ -2,12 +2,12 @@ var mongoose = require('mongoose');
 
 var postSchema = new mongoose.Schema({
 
-/**
 	postID: {
 		type: String,
-		required: true
+		required: true,
+		unique: true,
+		default: () => new mongoose.Types.ObjectId().toString()
 	},
-**/
 
 	uname: {
 		type: String,

@@ -19,10 +19,31 @@ const successController = {
             const fname = request.query.fname || user.fname || user.fName;
             const lname = request.query.lname || user.lname || user.lName;
             let userPosts = [];
+
+            /**
             try {
                 userPosts = await Post.find().sort({ postTime: -1 }).lean();
             } catch (postErr) {
                 console.error("Could not fetch posts for this user:", postErr);
+            }
+            **/
+
+            let postCount = 0;
+
+            try {
+                posts = await Post.find()
+                    .sort({ postTime: -1 })
+                    .lean();
+
+                postCount = posts.filter(post => post.uname === uname).length;
+
+                posts = posts.map(post => ({
+                    ...post,
+                    isOwner: post.uname === uname
+                }));
+
+            } catch (err) {
+                console.error("Error retrieving posts:", err);
             }
 
             const friends = Array.isArray(user.friends) ? user.friends : [];
@@ -38,8 +59,8 @@ const successController = {
                 matchCount: user.matchCount || 0,
                 matchWin: user.matchWin || 0,
                 matchLose: user.matchLose || 0,
-                posts: userPosts,
-                postCount: userPosts.length,
+                posts: posts,
+                postCount: postCount,
                 followingCount: friends.length + requestSent.length,
                 followerCount: friends.length + requestReceived.length
             });

@@ -650,10 +650,27 @@ $(document).ready(function() {
     $(".main-feed").on("click", ".delete-post-btn", function() {
 
         const post = $(this).closest(".post");
+        const postID = post.attr("data-post-id");
 
-        if (confirm("Are you sure you want to delete this post?")) {
-            post.remove();
+        if (!confirm("Are you sure you want to delete this post?")) {
+            return;
         }
+
+        $.ajax({
+            url: "/index/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(currentUser.uname),
+            type: "DELETE",
+
+            success: function (response) {
+                if (response.success) {
+                    post.remove();
+                    alert("Post deleted successfully!");
+                }
+            },
+
+            error: function (xhr) {
+                alert(xhr.responseJSON?.message || "Failed to delete post.");
+            }
+        });
     });
 
     
@@ -661,17 +678,24 @@ $(document).ready(function() {
     $(".main-feed").on("click", ".edit-post-btn", function() {
 
         const post = $(this).closest(".post");
-        const description = post.find(".post-description").first();
+        const postID = post.attr("data-post-id");
 
         //prevent multiple text areas
         if (post.find(".edit-post-textarea").length > 0) {
             return;
         }
 
-        const originalText = description.length ? description.text() : "";
+        const title = post.find(".post-title").first();
+        const description = post.find(".post-description").first();
+
+        const originalTitle = title.text().trim();
+        const originalCaption = description.text().trim();
+
+        //title input
+        const titleInput = $("<input>").attr("type", "text").addClass("edit-post-title").val(originalTitle);
 
         //create editable text area
-        const editTextarea = $("<textarea>").addClass("edit-post-textarea").val(originalText);
+        const editTextarea = $("<textarea>").addClass("edit-post-textarea").val(originalCaption);
 
         //save button
         const saveBtn = $("<button>").attr("type", "button").addClass("save-post-btn").text("Save");
@@ -683,42 +707,65 @@ $(document).ready(function() {
         const editActions = $("<div>").addClass("edit-post-actions").append(saveBtn, cancelBtn);
 
         //hide old stuffies
-        if (description.length) {
-            description.hide();
-            description.after(editTextarea, editActions);
-        } else {
-            post.find(".post-info").after(editTextarea, editActions);
-        }
+        title.hide();
+        description.hide();
+
+        title.after(titleInput);
+        description.after(editTextarea, editActions);
 
         //save edit
         saveBtn.click(function() {
 
-            const updatedText = editTextarea.val().trim();
+            const updatedTitle = titleInput.val().trim();
+            const updatedCaption = editTextarea.val().trim();
 
-            if (updatedText === "") {
+            if (!updatedCaption) {
                 alert("Post content cannot be empty.");
                 return;
             }
 
-            if (description.length) {
-                description.text(updatedText).show();
-            } else {
-                const newDescription = $("<p>")
-                    .addClass("post-description")
-                    .text(updatedText);
+            saveBtn.prop("disable", true);
 
-                editTextarea.before(newDescription);
-            }
+            $.ajax({
+                url: "/index/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(currentUser.uname),
+                type: "PUT",
+                contentType: "application/json",
 
-            editTextarea.remove();
-            editActions.remove();
+                data: JSON.stringify({
+                    postTitle: updatedTitle,
+                    postCaption: updatedCaption
+                }),
 
-            post.find(".post-time").text("Edited just now");
+                success: function (response) {
+                    if (response.success) {
+
+                        title.text(response.post.postTitle).show();
+                        description.text(response.post.postCaption).show();
+
+                        titleInput.remove();
+                        editTextarea.remove();
+                        editActions.remove();
+
+                        alert("Post updated successfully!");
+                    }
+                },
+
+                error: function (xhr) {
+                    alert(xhr.responseJSON?.message || "Failed to update post.");
+                },
+
+                complete: function () {
+                    saveBtn.prop("disabled", false);
+                }
+            });
         });
 
         //cancel edit
-        cancelBtn.click(function() {
+        cancelBtn.click(function () {
+            title.show();
             description.show();
+
+            titleInput.remove()
             editTextarea.remove();
             editActions.remove();
         });

@@ -146,10 +146,20 @@
                         </nav>
 
                         {{#each posts}}
-                        <article class="post">
+
+                        <article class="post" data-post-id="{{postID}}">
                             <div class="post-info">
                                 <span class="post-author">@{{uname}}</span>
                                 <span class="post-time">{{postTime}}</span>
+
+
+                                {{#if isOwner}}
+                                <div class="post-controls">
+                                    <button class="edit-post-btn">Edit</button>
+                                    <button class="delete-post-btn">Delete</button>
+                                </div>
+                                {{/if}}
+
                             </div>
 
                             <h3 class="post-title">{{postTitle}}</h3>
@@ -162,6 +172,7 @@
                                 <span>Share</span>
                             </div>
                         </article>
+
                         {{/each}}
 
                         <!--
