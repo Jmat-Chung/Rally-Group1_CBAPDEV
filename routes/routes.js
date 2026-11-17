@@ -13,6 +13,7 @@ const settingsController = require('../controllers/settingsController.js');
 const profileController = require('../controllers/profileController.js');
 const postController = require('../controllers/postController.js');
 const editProfileController = require('../controllers/editProfileController.js');
+const statisticsController = require('../controllers/statisticsController.js');
 
 const app = express();
 
@@ -32,6 +33,13 @@ app.get('/lessons', lessonsController.getLessons);
 app.get('/settings', settingsController.getSettings);
 app.get('/profile', profileController.getProfile);
 app.post('/update-pfp', profileController.updatePfp);
+
+// stats stuff
+app.post('/statistics/match', statisticsController.createMatch);
+app.post('/statistics/practice', statisticsController.createPractice);
+app.post('/statistics/delete-match', statisticsController.deleteMatch);
+app.post('/statistics/delete-practice', statisticsController.deletePractice);
+
 // friend req stuff 
 app.post('/connect', searchController.postConnect);
 app.post('/accept-request', searchController.postAcceptRequest);

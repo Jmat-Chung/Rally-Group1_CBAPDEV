@@ -108,14 +108,15 @@
                     </div>
 
                 </section>
-                </div>
+            </div>
 
-                <nav class="profile-tabs">
-                    <a href="#" class="active">Posts</a>
-                    <a href="#">Statistics</a>
-                    <a href="#">Match History</a>
-                </nav>
+            <nav class="profile-tabs">
+                <a href="#posts" class="active" data-tab="posts">Posts</a>
+                <a href="#statistics" data-tab="statistics">Statistics</a>
+                <a href="#match-history" data-tab="match-history">Match History</a>
+            </nav>
 
+            <section class="profile-tab-content active" id="posts-tab">
                 <div class="content-layout">
 
                     <div class="profile-left">
@@ -138,12 +139,11 @@
                         <section class="widget">
                             <div class="widget-heading">
                                 <h3>Player Statistics</h3>
-                                <a href="#">Edit stats</a>
                             </div>
 
                             <div class="statistics-grid">
 
-                                 <div class="stat-card">
+                                <div class="stat-card">
                                     <h2>{{rating}}</h2>
                                     <p>DUPR Rating</p>
                                 </div>
@@ -243,6 +243,168 @@
 
                     </div>
                 </div>
+            </section>
+            <section class="profile-tab-content" id="statistics-tab">
+
+                <div class="content-layout">
+
+                    <div class="profile-left">
+
+                        <div class="widget">
+                            <h3 class="widget-heading">Player Statistics</h3>
+
+                            <div class="statistics-grid">
+                                <div class="stat-card">
+                                    <h2>{{rating}}</h2>
+                                    <p>DUPR Rating</p>
+                                </div>
+
+                                <div class="stat-card">
+                                    <h2>{{matchCount}}</h2>
+                                    <p>Total Matches</p>
+                                </div>
+
+                                <div class="stat-card">
+                                    <h2>{{matchWin}}</h2>
+                                    <p>Wins</p>
+                                </div>
+
+                                <div class="stat-card">
+                                    <h2>{{matchLose}}</h2>
+                                    <p>Losses</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-right">
+
+                        <div class="widget">
+                            <h3 class="widget-heading">Log a Match</h3>
+
+                            <form id="matchForm">
+                                <input type="hidden" name="uname" value="{{uname}}">
+
+                                <label>Opponent</label>
+                                <input type="text" name="opponent" required>
+
+                                <label>Score</label>
+                                <input type="text" name="score"
+                                       placeholder="Example: 11-7, 11-9" required>
+
+                                <label>Result</label>
+                                <select name="result" required>
+                                    <option value="">Select Result</option>
+                                    <option value="Win">Win</option>
+                                    <option value="Loss">Loss</option>
+                                </select>
+
+                                <label>Date</label>
+                                <input type="date" name="date" required>
+
+                                <button type="submit">Save Match</button>
+                            </form>
+                        </div>
+
+                        <div class="widget">
+                            <h3 class="widget-heading">Log a Practice</h3>
+
+                            <form id="practiceForm">
+                                <input type="hidden" name="uname" value="{{uname}}">
+
+                                <label>Drill</label>
+                                <input type="text" name="drill"
+                                       placeholder="Example: Serving Practice" required>
+
+                                <label>Duration (minutes)</label>
+                                <input type="number" name="duration" min="1" required>
+
+                                <label>Accuracy (%)</label>
+                                <input type="number" name="accuracy"
+                                       min="0" max="100" required>
+
+                                <label>Date</label>
+                                <input type="date" name="date" required>
+
+                                <button type="submit">Save Practice</button>
+                            </form>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="profile-tab-content" id="match-history-tab">
+
+                <div class="content-layout">
+
+                    <div class="profile-left">
+
+                        <div class="widget">
+                            <h3 class="widget-heading">Match History</h3>
+
+                            {{#if matches.length}}
+                            {{#each matches}}
+                            <div class="history-card">
+                                <div>
+                                    <h4>vs. {{opponent}}</h4>
+                                    <p>Score: {{score}}</p>
+                                    <p>Date: {{date}}</p>
+                                </div>
+
+                                <span>{{result}}</span>
+
+                                <button type="button"
+                                        class="delete-match"
+                                        data-id="{{_id}}">
+                                    Delete
+                                </button>
+                            </div>
+                            {{/each}}
+                            {{else}}
+                            <p>No matches recorded yet.</p>
+                            {{/if}}
+
+                        </div>
+
+                    </div>
+
+                    <div class="profile-right">
+
+                        <div class="widget">
+                            <h3 class="widget-heading">Practice History</h3>
+
+                            {{#if practices.length}}
+                            {{#each practices}}
+                            <div class="history-card">
+                                <div>
+                                    <h4>{{drill}}</h4>
+                                    <p>Duration: {{duration}} minutes</p>
+                                    <p>Accuracy: {{accuracy}}%</p>
+                                    <p>Date: {{date}}</p>
+                                </div>
+
+                                <button type="button"
+                                        class="delete-practice"
+                                        data-id="{{_id}}">
+                                    Delete
+                                </button>
+                            </div>
+                            {{/each}}
+                            {{else}}
+                            <p>No practice sessions recorded yet.</p>
+                            {{/if}}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
         </main>
     </div>
 

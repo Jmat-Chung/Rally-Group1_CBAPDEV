@@ -39,10 +39,12 @@ const database = {
 		try{
 			await client.connect();
 			const db = client.db(dbName);
-			await db.collection(collection).insertOne(doc);
+			const result = await db.collection(collection).insertOne(doc);
 			console.log('1 document inserted');
+			return result;
 		} catch (err) {
 			console.error('Error inserting document:', err);
+			throw err;
 		} finally {
 			await client.close();
 		}
@@ -98,10 +100,12 @@ const database = {
 	    try {
 	        await client.connect();
 	        const db = client.db(dbName);
-	        await db.collection(collection).deleteOne(filter);
-	        console.log('1 document deleted');
+	        const result = await db.collection(collection).deleteOne(filter);
+	        console.log('1 document deleted: ${result.deletedCount}');
+	        return result;
 	    } catch (err) {
 	        console.error('Error deleting document:', err);
+	        throw err;
 	    } finally {
 	        await client.close();
 	    }

@@ -740,6 +740,145 @@ $(document).ready(function() {
             photoContainer.remove();
         }
     });
+
+    // PROFILE TABS
+
+    $(".profile-tabs").on("click", "a[data-tab]", function (event) {
+        event.preventDefault();
+
+        const selectedTab = $(this).attr("data-tab");
+
+        // Remove active class from all tabs
+        $(".profile-tabs a").removeClass("active");
+
+        // Activate the selected tab
+        $(this).addClass("active");
+
+        // Hide all tab sections
+        $(".profile-tab-content").removeClass("active");
+
+        // Show the selected section
+        $("#" + selectedTab + "-tab").addClass("active");
+    });
+
+    // SAVE MATCH
+
+    $("#matchForm").on("submit", function (event) {
+        event.preventDefault();
+
+        $.ajax({
+            url: "/statistics/match",
+            type: "POST",
+            data: $(this).serialize(),
+
+            success: function (response) {
+                if (response.success) {
+                    alert("Match recorded successfully!");
+                    location.reload();
+                } else {
+                    alert(response.message);
+                }
+            },
+
+            error: function (xhr) {
+                alert(xhr.responseJSON?.message || "Failed to save match.");
+            }
+        });
+    });
+
+    // SAVE PRACTICE
+
+    $("#practiceForm").on("submit", function (event) {
+        event.preventDefault();
+
+        $.ajax({
+            url: "/statistics/practice",
+            type: "POST",
+            data: $(this).serialize(),
+
+            success: function (response) {
+                if (response.success) {
+                    alert("Practice recorded successfully!");
+                    location.reload();
+                } else {
+                    alert(response.message);
+                }
+            },
+
+            error: function (xhr) {
+                alert(xhr.responseJSON?.message || "Failed to save practice.");
+            }
+        });
+    });
+
+    // DELETE MATCH
+
+    $(".profile-tab-content").on("click", ".delete-match", function () {
+
+        const id = $(this).attr("data-id");
+        const uname = $("#matchForm input[name='uname']").val();
+
+        if (!confirm("Are you sure you want to delete this match?")) {
+            return;
+        }
+
+        $.ajax({
+            url: "/statistics/delete-match",
+            type: "POST",
+            data: {
+                id: id,
+                uname: uname
+            },
+
+            success: function (response) {
+                if (response.success) {
+                    alert("Match deleted successfully!");
+                    location.reload();
+                } else {
+                    alert(response.message);
+                }
+            },
+
+            error: function (xhr) {
+                alert(xhr.responseJSON?.message || "Failed to delete match.");
+            }
+        });
+    });
+
+    // DELETE PRACTICE
+
+    $(".profile-tab-content").on("click", ".delete-practice", function () {
+
+        const id = $(this).attr("data-id");
+        const uname = $("#practiceForm input[name='uname']").val();
+
+        if (!confirm("Are you sure you want to delete this practice record?")) {
+            return;
+        }
+
+        $.ajax({
+            url: "/statistics/delete-practice",
+            type: "POST",
+            data: {
+                id: id,
+                uname: uname
+            },
+
+            success: function (response) {
+                if (response.success) {
+                    alert("Practice deleted successfully!");
+                    location.reload();
+                } else {
+                    alert(response.message);
+                }
+            },
+
+            error: function (xhr) {
+                alert(xhr.responseJSON?.message || "Failed to delete practice.");
+            }
+        });
+    });
+
 });
 
 // dis when adding fren
@@ -787,4 +926,6 @@ $(document).on("click", ".accept-btn", function() {
             alert("Failed to accept friend request.");
         }
     });
+
+
 });

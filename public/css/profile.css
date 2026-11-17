@@ -522,3 +522,98 @@
         .share-link-box button:hover {
             background-color: var(--color-primary-hover);
         }
+
+/* Profile Tab Sections */
+.profile-tab-content {
+    display: none;
+}
+
+    .profile-tab-content.active {
+        display: block;
+    }
+
+/* Statistics Forms */
+#matchForm,
+#practiceForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#matchForm label,
+#practiceForm label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+#matchForm input,
+#matchForm select,
+#practiceForm input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#matchForm button,
+#practiceForm button {
+    padding: 10px;
+    background-color: #0f5233;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+#matchForm button:hover,
+#practiceForm button:hover {
+    background-color: #0a3d25;
+}
+
+/* Match and Practice History */
+.history-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+    .history-card h4 {
+        margin: 0 0 6px;
+        font-size: 15px;
+    }
+
+    .history-card p {
+        margin: 4px 0;
+        font-size: 13px;
+        color: var(--color-text-muted);
+    }
+
+    .history-card span {
+        font-weight: 600;
+    }
+
+/* Delete Record Buttons */
+.delete-match,
+.delete-practice {
+    padding: 7px 12px;
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+    .delete-match:hover,
+    .delete-practice:hover {
+        background-color: #fecaca;
+    }

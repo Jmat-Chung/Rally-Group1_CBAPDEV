@@ -27,7 +27,21 @@ const profileController = {
             const friends = Array.isArray(user.friends) ? user.friends : [];
             const requestSent = Array.isArray(user.requestSent) ? user.requestSent : [];
             const requestReceived = Array.isArray(user.requestReceived) ? user.requestReceived : [];
+            
+            // Retrieve user's match records
+            const matches = await db.findMany(
+                'matches',
+                { uname: username },
+                { date: -1 }
+            );
 
+            // Retrieve user's practice records
+            const practices = await db.findMany(
+                'practices',
+                { uname: username },
+                { date: -1 }
+            );
+            
             response.render('profile', {
                 fname: user.fName || user.fname,
                 lname: user.lName || user.lname,
@@ -41,9 +55,14 @@ const profileController = {
                 playingLevel: user.playingLevel || 'Not specified',
                 playingStyle: user.playingStyle || 'Not specified',
                 favoriteShot: user.favoriteShot || 'Not specified',
-                matchCount: user.matchCount || 0,
-                matchWin: user.matchWin || 0,
-                matchLose: user.matchLose || 0,
+
+                matchCount: matches.length,
+                matchWin: matches.filter(match => match.result === 'Win').length,
+                matchLose: matches.filter(match => match.result === 'Loss').length,
+
+                matches: matches,
+                practices: practices,
+
                 posts: userPosts,
                 postCount: userPosts.length,
                 followingCount: friends.length + requestSent.length,
