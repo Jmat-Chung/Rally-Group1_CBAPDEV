@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rally - {{fname}} {{lname}}'s Profile</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/universal.css">
+    <link rel="stylesheet" href="/css/profile.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" type="text/javascript"></script>
+    <script src="/index.js"></script>
+</head>
+<body>
+    <!-- universal navbar start -->
+    <header class="navbar">
+        <a href="/index?uname={{currentUser.uname}}">
+            <div class="logo">
+                <img src="/img/logo.png" alt="Rally Logo" class="nav-logo" />
+                <div>
+                    <h2>Rally</h2>
+                    <p>Learn • Track • Connect</p>
+                </div>
+            </div>
+        </a>
+
+        <div class="header-buttons">
+            <a href="/messages?uname={{currentUser.uname}}">
+                <button>Messages</button>
+            </a>
+            <a href="/index?uname={{currentUser.uname}}">
+                <button>Create +</button>
+            </a>
+            <a href="/settings?uname={{currentUser.uname}}">
+                <button>Settings</button>
+            </a>
+            <a href="/profile?uname={{currentUser.uname}}">
+                <img src="{{currentUser.pfp}}" alt="Profile" />
+            </a>
+        </div>
+    </header>
+    <!-- universal navbar end -->
+
+    <div class="page-layout">
+        <!-- universal sidebar start -->
+        <aside class="sidebar">
+            <nav>
+                <a href="/search?uname={{currentUser.uname}}">Search</a>
+                <a href="/messages?uname={{currentUser.uname}}">Messages</a>
+                <a href="/community?uname={{currentUser.uname}}">Community</a>
+                <a href="/lessons?uname={{currentUser.uname}}">Lessons</a>
+            </nav>
+            <a href="/profile?uname={{currentUser.uname}}" class="sidebar-profile" data-pfp="{{currentUser.pfp}}">
+                <img src="{{currentUser.pfp}}" alt="Profile">
+                <div>
+                    <p>{{currentUser.fname}} {{currentUser.lname}}</p>
+                    <p>Profile Information</p>
+                </div>
+            </a>
+        </aside>
+        <!-- universal sidebar end -->
+        <!-- actual page -->
+        <main class="page-container">
+            <div class="main-content">
+                <section class="profile-header">
+                    <div class="cover-photo">
+                        <img src="/img/cover.jpg" alt="Profile Cover Photo">
+                    </div>
+
+                    <div class="profile-info">
+                        <img src="{{pfp}}" alt="Profile Picture" class="profile-picture">
+                        <div class="profile-details">
+                            <h1>{{fname}} {{lname}}</h1>
+
+                            <div class="profile-meta">
+                                <span>@{{uname}}</span>
+                                <span>•</span>
+                                <span>Member since 2026</span>
+                            </div>
+
+                            <div class="profile-counts">
+                                <p><strong>{{postCount}}</strong> Posts</p>
+                                <p><strong>{{followerCount}}</strong> Followers</p>
+                                <p><strong>{{followingCount}}</strong> Following</p>
+                            </div>
+                        </div>
+
+                        <div class="profile-buttons">
+                            {{#if isFriend}}
+                            <button class="btn-secondary" disabled>Friends</button>
+                            {{else}}
+                            {{#if isRequested}}
+                            <button class="btn-secondary" disabled>Following</button>
+                            {{else}}
+                            <button class="btn-primary connect-btn" data-uname="{{uname}}">Follow</button>
+                            {{/if}}
+                            {{/if}}
+                            <a href="/messages?uname={{currentUser.uname}}&to={{uname}}">
+                                <button class="btn-secondary">Message</button>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <nav class="profile-tabs">
+                <a href="#posts" class="active" data-tab="posts">Posts</a>
+                <a href="#statistics" data-tab="statistics">Statistics</a>
+            </nav>
+
+            <section class="profile-tab-content active" id="posts-tab">
+                <div class="content-layout">
+                    <div class="profile-left">
+                        <section class="widget">
+                            <h3>About me</h3>
+                            <p class="about-text">{{#if bio}}{{bio}}{{else}}No bio yet.{{/if}}</p>
+                            <div class="about-details">
+                                <p><strong>Playing Level:</strong> {{#if playingLevel}}{{playingLevel}}{{else}} Not set{{/if}}</p>
+                                <p><strong>Playing Style:</strong> {{#if playingStyle}}{{playingStyle}}{{else}} Not set{{/if}}</p>
+                                <p><strong>Favorite Shot:</strong> {{#if favoriteShot}}{{favoriteShot}}{{else}} Not set{{/if}}</p>
+                                <p><strong>Location:</strong> {{#if location}}{{location}}{{else}} Not set{{/if}}</p>
+                            </div>
+                        </section>
+
+                        <section class="widget">
+                            <div class="widget-heading">
+                                <h3>Player Statistics</h3>
+                            </div>
+                            <div class="statistics-grid">
+                                <div class="stat-card">
+                                    <h2>{{#if rating}}{{rating}}{{else}}Unrated{{/if}}</h2>
+                                    <p>DUPR Rating</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h2>{{#if matchCount}}{{matchCount}}{{else}}0{{/if}}</h2>
+                                    <p>Total Matches</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h2>{{#if matchWin}}{{matchWin}}{{else}}0{{/if}}</h2>
+                                    <p>Wins</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h2>{{#if matchLose}}{{matchLose}}{{else}}0{{/if}}</h2>
+                                    <p>Losses</p>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="profile-right">
+                        <section class="posts-section">
+                            <div class="posts-heading">
+                                <h3>Recent Posts</h3>
+                            </div>
+
+                            {{#if posts.length}}
+                            {{#each posts}}
+                            <article class="post-card">
+                                <div class="post-author">
+                                    <img src="{{../pfp}}" alt="Profile">
+                                    <div>
+                                        <h4>{{../fname}} {{../lname}}</h4>
+                                        <p>{{postTime}}</p>
+                                    </div>
+                                </div>
+
+                                {{#if postTitle}}
+                                <h4 style="margin-bottom: 6px; font-size: 15px;">{{postTitle}}</h4>
+                                {{/if}}
+
+                                <p class="post-content">
+                                    {{postCaption}}
+                                </p>
+                            </article>
+                            {{/each}}
+                            {{else}}
+                            <p style="text-align: center; color: var(--color-text-muted); padding: 20px;">No posts yet from this user.</p>
+                            {{/if}}
+                        </section>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

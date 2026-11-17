@@ -56,4 +56,12 @@ app.delete('/index/:postID', postController.deletePost);
 app.get('/edit-profile', editProfileController.getEditProfile);
 app.post('/edit-profile', editProfileController.postEditProfile);
 
+app.get('/profile/view', searchController.getViewProfile);
+
+app.get('/messages', messagesController.getMessages);
+app.post('/messages/send', messagesController.postSendMessage);
+
+app.get('/community', communityController.getCommunity);
+app.post('/community/create', communityController.postCreateCommunity);
+
 module.exports = app;

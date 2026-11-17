@@ -74,233 +74,120 @@
 
                 <!-- left - chat selector -->
                 <aside class="left-panel">
-
-                    <!-- messages/community toggle + search tong naka comment out -->
-                    <!--
                     <div class="messages-community-switch">
-                        <a href="messages.html" class="switch-btn active">Messages</a>
-                        <a href="community.html" class="switch-btn">Community</a>
+                        {{#if isRequestsTab}}
+                        <a href="/messages?uname={{currentUser.uname}}" class="switch-btn" >Messages</a>
+                        <a href="/messages?uname={{currentUser.uname}}&tab=requests" class="switch-btn active">Requests</a>
+                        {{else}}
+                        <a href="/messages?uname={{currentUser.uname}}" class="switch-btn active">Messages</a>
+                        <a href="/messages?uname={{currentUser.uname}}&tab=requests" class="switch-btn">Requests</a>
+                        {{/if}}
                     </div>
-
-                    <div class="search-messages">
-                        <input type="text" placeholder="Search messages..." />
-                    </div>
-                    -->
 
                     <div class="messages-list">
-
-                        <a href="#" class="messages-item active">
+                        {{#if isRequestsTab}}
+                        {{#if requestList.length}}
+                        {{#each requestList}}
+                        <a href="/messages?uname={{../currentUser.uname}}&to={{uname}}&tab=requests" class="messages-item {{#if isActiveChat}}active{{/if}}">
                             <div class="messages-pfp">
-                                <img src="img/pfps/jmat.jpg" alt="Jmat Chung" />
+                                <img src="{{pfp}}" alt="{{fname}} {{lname}}" />
                             </div>
                             <div class="messages-info">
                                 <div class="messages-header-row">
-                                    <span class="messages-name">Jmat Chung</span>
-                                    <span class="messages-time">10:42 AM</span>
+                                    <span class="messages-name">{{fname}} {{lname}}</span>
                                 </div>
-                                <p class="messages-preview">oki bery naysh</p>
+                                <p class="messages-preview">{{lastMessage}}</p>
                             </div>
                         </a>
-
-                        <a href="#" class="messages-item">
+                        {{/each}}
+                        {{else}}
+                        <p class="no-something">No message requests.</p>
+                        {{/if}}
+                        {{else}}
+                        {{#if chatList.length}}
+                        {{#each chatList}}
+                        <a href="/messages?uname={{../currentUser.uname}}&to={{uname}}" class="messages-item {{#if isActiveChat}}active{{/if}}">
                             <div class="messages-pfp">
-                                <img src="./img/pfps/victor.jpg" alt="Victor Vasco" />
+                                <img src="{{pfp}}" alt="{{fname}} {{lname}}" />
                             </div>
                             <div class="messages-info">
                                 <div class="messages-header-row">
-                                    <span class="messages-name">Victor Vasco</span>
-                                    <span class="messages-time">9:05 AM</span>
+                                    <span class="messages-name">{{fname}} {{lname}}</span>
                                 </div>
-                                <p class="messages-preview">i reserved the court here in my village wanna play on saturday?</p>
+                                <p class="messages-preview">{{lastMessage}}</p>
                             </div>
                         </a>
-
-                        <a href="#" class="messages-item">
-                            <div class="messages-pfp">
-                                <img src="./img/pfps/jhobert.jpg" alt="Jhobert Ricalde" />
-                            </div>
-                            <div class="messages-info">
-                                <div class="messages-header-row">
-                                    <span class="messages-name">Jhobert Ricalde</span>
-                                    <span class="messages-time">8:57 AM</span>
-                                </div>
-                                <p class="messages-preview">I BROKE MY MONITOR</p>
-                            </div>
-                        </a>
-
-                        <a href="#" class="messages-item">
-                            <div class="messages-pfp">
-                                <img src="./img/pfps/zach.jpg" alt="Zachary Cruz" />
-                            </div>
-                            <div class="messages-info">
-                                <div class="messages-header-row">
-                                    <span class="messages-name">Zachary Cruz</span>
-                                    <span class="messages-time">8:38 AM</span>
-                                </div>
-                                <p class="messages-preview">pre laro kila victor g?</p>
-                            </div>
-                        </a>
-
-                        <a href="#" class="messages-item">
-                            <div class="messages-pfp">
-                                <img src="./img/pfps/shin.jpg" alt="Shintaroh Nomoto" />
-                            </div>
-                            <div class="messages-info">
-                                <div class="messages-header-row">
-                                    <span class="messages-name">Shintaroh Nomoto</span>
-                                    <span class="messages-time">Yesterday</span>
-                                </div>
-                                <p class="messages-preview">yes</p>
-                            </div>
-                        </a>
-
-                        <a href="#" class="messages-item">
-                            <div class="messages-pfp">
-                                <img src="./img/pfps/erin.jpg" alt="Erin Evangelio" />
-                            </div>
-                            <div class="messages-info">
-                                <div class="messages-header-row">
-                                    <span class="messages-name">Erin Evangelio</span>
-                                    <span class="messages-time">Yesterday</span>
-                                </div>
-                                <p class="messages-preview">do you want to buy this paddle?</p>
-                            </div>
-                        </a>
-
-                        <a href="#" class="messages-item">
-                            <div class="messages-pfp">
-                                <img src="./img/pfps/louis.jpg" alt="Louis Adornado" />
-                            </div>
-                            <div class="messages-info">
-                                <div class="messages-header-row">
-                                    <span class="messages-name">Louis Adornado</span>
-                                    <span class="messages-time">Yesterday</span>
-                                </div>
-                                <p class="messages-preview">bruh i got hacked again</p>
-                            </div>
-                        </a>
-
-                        <a href="#" class="messages-item">
-                            <div class="messages-pfp">
-                                <img src="./img/pfps/renee.jpg" alt="Renee Guerra" />
-                            </div>
-                            <div class="messages-info">
-                                <div class="messages-header-row">
-                                    <span class="messages-name">Renee Guerra</span>
-                                    <span class="messages-time">Oct 20</span>
-                                </div>
-                                <p class="messages-preview">sorry i cant go :(</p>
-                            </div>
-                        </a>
-
-                        <a href="#" class="messages-item">
-                            <div class="messages-pfp">
-                                <img src="./img/pfps/joax.jpg" alt="Joax Eugenio" />
-                            </div>
-                            <div class="messages-info">
-                                <div class="messages-header-row">
-                                    <span class="messages-name">Joax Eugenio</span>
-                                    <span class="messages-time">Oct 20</span>
-                                </div>
-                                <p class="messages-preview">pautang...</p>
-                            </div>
-                        </a>
-
-                        <a href="#" class="messages-item">
-                            <div class="messages-pfp">
-                                <img src="./img/pfps/alaine.jpg" alt="Alaine Magdaluyo" />
-                            </div>
-                            <div class="messages-info">
-                                <div class="messages-header-row">
-                                    <span class="messages-name">Alaine Magdaluyo</span>
-                                    <span class="messages-time">Oct 21</span>
-                                </div>
-                                <p class="messages-preview">oh whats happening?</p>
-                            </div>
-                        </a>
-
+                        {{/each}}
+                        {{else}}
+                        <p class="no-something">No conversations yet. Follow some people!</p>
+                        {{/if}}
+                        {{/if}}
                     </div>
                 </aside>
 
-                <!-- middle - main chat part -->
+                <!-- middle  -->
+                {{#if hasActiveChat}}
                 <main class="middle-panel">
                     <header class="chat-header">
                         <div class="chat-user-info">
-                            <img src="./img/pfps/jmat.jpg" alt="Jmat Chung" class="header-pfp" />
+                            <img src="{{activeTargetUser.pfp}}" alt="{{activeTargetUser.fname}}" class="header-pfp" />
                             <div>
-                                <h2>Jmat Chung</h2>
-                                <span class="user-status">Active 5m ago</span>
+                                <h2>{{activeTargetUser.fname}} {{activeTargetUser.lname}}</h2>
+                                <span class="user-status">@{{activeTargetUser.uname}}</span>
                             </div>
                         </div>
                     </header>
 
-                    <div class="chat-messages-scroll">
-                        <div class="message-row received">
-                            <img src="./img/pfps/jmat.jpg" alt="Jmat Chung" class="msg-avatar" />
+                    <div class="chat-messages-scroll" id="chatMessagesScroll">
+                        {{#if messages.length}}
+                        {{#each messages}}
+                        <div class="message-row {{#if isSent}}sent{{else}}received{{/if}}">
+                            {{#unless isSent}}
+                            <img src="{{../activeTargetUser.pfp}}" alt="Avatar" class="msg-avatar" />
+                            {{/unless}}
                             <div class="message-bubble">
-                                <p>helo do u want to plei picklebol ?</p>
-                                <span class="msg-timestamp">10:30 AM</span>
+                                <p>{{messageContent}}</p>
+                                <span class="msg-timestamp">{{formattedTime}}</span>
                             </div>
                         </div>
-
-                        <div class="message-row sent">
-                            <div class="message-bubble">
-                                <p>yeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeees please tara pickleball</p>
-                                <span class="msg-timestamp">10:35 AM</span>
-                            </div>
-                        </div>
-
-                        <div class="message-row received">
-                            <img src="./img/pfps/jmat.jpg" alt="Jmat Chung" class="msg-avatar" />
-                            <div class="message-bubble">
-                                <p>oki bery naysh</p>
-                                <span class="msg-timestamp">10:42 AM</span>
-                            </div>
-                        </div>
-
-                        <div class="message-row received">
-                            <img src="./img/pfps/jmat.jpg" alt="Jmat Chung" class="msg-avatar" />
-                            <div class="message-bubble">
-                                <p>See u later !!!</p>
-                                <span class="msg-timestamp">10:42 AM</span>
-                            </div>
-                        </div>
-
-                        <div class="message-row sent">
-                            <div class="message-bubble">
-                                <p>yessirski</p>
-                                <span class="msg-timestamp">10:35 AM</span>
-                            </div>
-                        </div>
-
+                        {{/each}}
+                        {{/if}}
                     </div>
 
-
-
                     <footer class="chat-input-footer">
-                        <form class="chat-form" id="chatForm">
-                            <input type="text" placeholder="Aa" class="chat-input" id="messageInput" autocomplete="off" />
+                        <form class="chat-form" id="chatForm" data-target="{{activeTargetUser.uname}}">
+                            <input type="text" placeholder="Aa" class="chat-input" id="messageInput" autocomplete="off" required />
                             <button type="submit" class="send-btn">Send</button>
                         </form>
                     </footer>
                 </main>
 
+                <!-- right side -->
 
-                <!-- right - info part -->
                 <aside class="right-panel">
                     <div class="profile-card">
-                        <img src="./img/pfps/jmat.jpg" alt="Jmat Chung" class="profile-big-avatar" />
-                        <h2>Jmat Chung</h2>
-                        <span class="profile-handle">@jmat_chung</span>
-                        <p class="profile-bio">the one and only jejechung</p>
-                        <button class="action-btn text-muted" id="msgViewProfile">View Profile</button>
+                        <img src="{{activeTargetUser.pfp}}" alt="{{activeTargetUser.fname}}" class="profile-big-avatar" />
+                        <h2>{{activeTargetUser.fname}} {{activeTargetUser.lname}}</h2>
+                        <span class="profile-handle">@{{activeTargetUser.uname}}</span>
+                        <p class="profile-bio">{{#if activeTargetUser.bio}}{{activeTargetUser.bio}}{{else}}Ready to rally!{{/if}}</p>
+                        <a href="/profile/view?uname={{activeTargetUser.uname}}&current={{currentUser.uname}}">
+                            <button class="action-btn text-muted" type="button">View Profile</button>
+                        </a>
                     </div>
-
                 </aside>
+                {{else}}
+                <!-- no chat selected, right panel disappears -->
+                <main class="middle-panel-noselect">
+                    <div class="middle-panel-noselect-box">
+                        <h2>Check your messages</h2>
+                        <p class="middle-panel-liltext">Start a conversation with your friends from the left panel.</p>
+                    </div>
+                </main>
+                {{/if}}
 
             </div>
         </main>
-
     </div>
+
 </body>
 </html>

@@ -138,6 +138,7 @@
     padding: 0 20px;
     border-bottom: 1px solid var(--color-border);
     margin-bottom: 20px;
+    padding-left: 40px;
 }
 
     .profile-tabs a {
@@ -159,6 +160,9 @@
     display: flex;
     align-items: flex-start;
     gap: 24px;
+    padding-left: 30px;
+    padding-right: 30px;
+    padding-bottom: 24px;
 }
 
 .profile-left {

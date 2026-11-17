@@ -1,4 +1,6 @@
 const db = require('../models/db.js');
+const Convo = require('../models/convoModel.js');
+const Message = require('../models/messageModel.js');
 
 const searchController = {
 
@@ -41,6 +43,9 @@ const searchController = {
 		}
 	},
 
+	// comment out muna jic i break it i just revert to this one
+
+	/**
 	postConnect: async function (request, response) {
 		var currentUname = request.query.uname;
 		var targetUname = request.body.targetUname;
@@ -65,6 +70,132 @@ const searchController = {
 		} catch (err) {
 			console.error('Error accepting friend request:', err);
 			response.status(500),json({ success: false, error: 'Internal server error' });
+		}
+	},
+	**/
+
+	postConnect: async function (request, response) {
+		// when someone follows someone
+		var currentUname = request.query.uname;
+		var targetUname = request.body.targetUname;
+		try {
+			await db.updateOne('users', { uname: currentUname}, { $addToSet: {requestSent: targetUname} });
+			await db.updateOne('users', { uname: targetUname}, { $addToSet: {requestReceived: currentUname} });
+
+			// i just made it so that when person 1 follows person 2, they already have a convo
+			let convo = await Convo.findOne({ users: { $all: [currentUname, targetUname] } });
+			let convoID;
+			if (!convo) {
+				convoID = 'convo_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
+				convo = new Convo({ convoID: convoID, users: [currentUname, targetUname], messages: [] });
+				await convo.save();
+			} else {
+				convoID = convo.convoID;
+			}
+
+			const currentUser = await db.findOne('users', { uname: currentUname });
+			const targetUser = await db.findOne('users', { uname: targetUname });
+
+			const msgID = 'msg_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
+			const followMsg = new Message({
+				messageID: msgID,
+				convoID: convoID,
+				senderID: currentUname,
+				// default message when Person 1 follows Person 2 is "Person 1 followed Person 2!"
+				messageContent: `${currentUser.fname} ${currentUser.lname} followed ${targetUser.fname} ${targetUser.lname}!`,
+				messageTime: new Date()
+			});
+
+			await followMsg.save();
+			convo.messages.push(msgID);
+			await convo.save();
+
+			response.status(200).json({ success: true });
+		} catch (err) {
+			console.error('Error sending friend request:', err);
+			response.status(500).json({ success: false, error: 'Internal server error' });
+		}
+	},
+
+	postAcceptRequest: async function (request, response) {
+		var currentUname = request.query.uname;
+		var requesterUname = request.body.requesterUname;
+
+		try {
+			await db.updateOne('users', { uname: currentUname  }, { $pull: { requestReceived: requesterUname }, $addToSet: { friends: requesterUname } } );
+			await db.updateOne('users', { uname: requesterUname  }, { $pull: { requestSent: currentUname }, $addToSet: { friends: currentUname } } );
+
+			let convo = await Convo.findOne({ users: { $all: [currentUname, requesterUname] } });
+			if (convo) {
+				const currentUser = await db.findOne('users', { uname: currentUname });
+				const requesterUser = await db.findOne('users', { uname: requesterUname });
+				const msgID = 'msg_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
+				const mutualMsg = new Message({
+					messageID: msgID,
+					convoID: convo.convoID,
+					senderID: currentUname,
+					// eto naman when Person 2 follow back kay Person 1 "Person 2 followed 
+					messageContent: `${currentUser.fname} ${currentUser.lname} followed ${requesterUser.fname} ${requesterUser.lname} back!`,
+					messageTime: new Date()
+				});
+				await mutualMsg.save();
+				convo.messages.push(msgID);
+				await convo.save();
+			}
+
+			response.status(200).json({ success: true });
+		} catch (err) {
+			console.error('Error accepting friend request:', err);
+			response.status(500).json({ success: false, error: 'Internal server error' });
+		}
+	},
+
+
+
+	// starting here old code not part of shin's experiment
+
+	getViewProfile: async function (request, response){
+		var currentUname = request.query.current;
+		var targetUname = request.query.uname;
+
+		if(!targetUname || !currentUname){
+			return response.redirect('/login');
+		}
+		try {
+
+			const currentUser = await db.findOne('users', { uname: currentUname }); 
+			const targetUser = await db.findOne('users', { uname: targetUname });
+
+			if(!targetUser || !currentUser){
+				return response.redirect('/index');
+			}
+
+			const targetProfile = targetUser.toObject ? targetUser.toObject() : targetUser;
+			const friendsCount = targetUser.friends ? targetUser.friends.length : 0;
+			const requestReceivedCount = targetUser.requestReceived ? targetUser.requestReceived.length : 0;
+			const requestSentCount = targetUser.requestSent ? targetUser.requestSent.length : 0;
+			const targetPosts = await db.findMany('posts', { uname:targetUname }) || [];
+
+			targetProfile.postCount = targetPosts.length;
+			targetProfile.followerCount = friendsCount + requestReceivedCount;
+			targetProfile.followingCount = friendsCount + requestSentCount;
+			targetProfile.posts = targetPosts;
+
+			targetProfile.isFriend = currentUser.friends && currentUser.friends.includes(targetUser.uname);
+			targetProfile.isRequested = currentUser.requestSent && currentUser.requestSent.includes(targetUser.uname);
+
+			targetProfile.currentUser = {
+				uname: currentUser.uname,
+				fname: currentUser.fname,
+				lname: currentUser.lname, 
+				pfp: currentUser.pfp || 'img/pfps/jmat.jpg'
+			};
+
+			response.render('viewProfile', targetProfile)
+
+		} catch (err) {
+			console.error('Error viewing profile:', err);
+			response.redirect('/index');
 		}
 	}
 

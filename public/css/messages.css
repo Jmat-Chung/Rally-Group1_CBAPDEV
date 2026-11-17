@@ -26,7 +26,7 @@
 
 /* messages / community toggle + search commented out */
 
-/*
+
 
 .messages-community-switch {
     display: flex;
@@ -67,7 +67,7 @@
         outline: none;
     }
 
-*/
+
 
 .messages-list {
     flex: 1;
@@ -403,3 +403,44 @@
 .text-muted {
     color: var(--color-text-muted);
 }
+
+
+.middle-panel-noselect {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    border-right: 1px solid var(--color-border);
+    align-items: center;
+    justify-content: center;
+}
+
+.middle-panel-noselect-box {
+    text-align: center;
+    padding: 40px;
+}
+
+.middle-panel-liltext {
+    color: var(--color-text-muted);
+    margin-top: 8px;
+}
+
+
+.no-something {
+    padding: 20px;
+    text-align: center;
+    color: var(--color-text-muted)
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

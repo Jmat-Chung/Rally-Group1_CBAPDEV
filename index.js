@@ -53,9 +53,14 @@ $(document).ready(function() {
     }
 
     // Apply saved pfp across navbar, sidebar, post box, and profile header
+    // edited stuff here coz its causing issues sa viewprofiel
     if (currentUser && currentUser.pfp) {
-        $(".header-buttons img[alt='Profile'], .sidebar-profile img, .post-input img, .profile-picture")
+        $(".header-buttons img[alt='Profile'], .sidebar-profile img, .post-input img")
             .attr("src", currentUser.pfp);
+            
+        if (!window.location.pathname.startsWith("/profile/view")) {
+            $(".profile-picture").attr("src", currentUser.pfp);
+        }
     }
 
     // Trigger hidden file input when "Change Photo" is clicked
@@ -975,4 +980,10 @@ $(document).on("click", ".accept-btn", function() {
     });
 
 
+});
+
+$(document).on("click", ".profile-btn", function() {
+    const button = $(this);
+    const viewProfileUname = button.attr("data-uname");
+    
 });

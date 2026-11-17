@@ -83,7 +83,6 @@
 
                         <div class="profile-details">
                             <h1>{{fname}} {{lname}}</h1>
-                            <p class="profile-bio">{{bio}}</p>
 
                             <div class="profile-meta">
                                 <span>@{{uname}}</span>
@@ -125,14 +124,14 @@
                             <h3>About me</h3>
 
                             <p class="about-text">
-                                {{bio}}
+                                {{#if bio}}{{bio}}{{else}}Ready to rally!{{/if}}
                             </p>
 
                             <div class="about-details">
-                                <p><strong>Playing Level:</strong> {{playingLevel}}</p>
-                                <p><strong>Playing Style:</strong> {{playingStyle}}</p>
-                                <p><strong>Favorite Shot:</strong> {{favoriteShot}}</p>
-                                <p><strong>Location:</strong> {{location}}</p>
+                                <p><strong>Playing Level:</strong> {{#if playingLevel}}{{playingLevel}}{{else}} Not set{{/if}}</p>
+                                <p><strong>Playing Style:</strong> {{#if playingStyle}}{{playingStyle}}{{else}} Not set{{/if}}</p>
+                                <p><strong>Favorite Shot:</strong> {{#if favoriteShot}}{{favoriteShot}}{{else}} Not set{{/if}}</p>
+                                <p><strong>Location:</strong> {{#if location}}{{location}}{{else}} Not set{{/if}}</p>
                             </div>
                         </section>
 
@@ -144,7 +143,7 @@
                             <div class="statistics-grid">
 
                                 <div class="stat-card">
-                                    <h2>{{rating}}</h2>
+                                    <h2>{{# if rating}}{{rating}}{{else}}Unrated{{/if}}</h2>
                                     <p>DUPR Rating</p>
                                 </div>
 

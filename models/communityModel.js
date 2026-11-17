@@ -1,26 +1,35 @@
-var mongoose = require('mongoose');
+const mongoose = require('mongoose');
 
-var communitySchema = new mongoose.Schema({
+const communitySchema = new mongoose.Schema({
+    communityID: { 
+        type: String, 
+        required: true, 
+        unique: true
+    },
 
-	communityID: {
-		type: String,
-		required: true
-	},
+    communityName: {
+        type: String,
+        required: true
+    },
 
-	owner: {
-		type: String,
-		required: true
-	}, 
+    admin: {
+        type: String,
+        required: true
+    },
 
-	admin: [{
-		type: String,
-	}],
+    description: {
+        type: String,
+        default: ""
+    },
 
-	communityName: {
-		type: String,
-		required: true
-	}
-
+    members: [{
+        uname: String,
+        joinedAt: Date
+    }],
+    posts: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Post'
+    }]
 });
 
 module.exports = mongoose.model('Community', communitySchema);

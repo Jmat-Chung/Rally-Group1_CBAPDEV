@@ -18,7 +18,8 @@ var messageSchema = new mongoose.Schema({
 		required: true
 	},
 	messageTime:{
-		type: time,
+		type: Date,
+		detault: Date.now,
 		required: true
 	}
 });

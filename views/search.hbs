@@ -110,6 +110,7 @@
                                         </div>
                                         <div class="result-actions">
                                             <button class="btn-primary accept-btn" data-uname="{{uname}}">Accept</button>
+                                            <a href="/profile/view?uname={{uname}}&current={{../uname}}"><button class="btn-secondary">Profile</button></a>
                                         </div>
                                     </article>
                                     {{/each}}
@@ -146,13 +147,13 @@
                                                     <button class="btn-secondary" disabled>Following</button>
                                                 {{else}}
                                                     {{#if hasReceivedRequest}}
-                                                        <button class="btn-primary accept-btn" data-uname="{{uname}}">Follow</button>
+                                                        <button class="btn-primary accept-btn" data-uname="{{uname}}">Accept</button>
                                                     {{else}}
-                                                        <button class="btn-primary connect-btn" data-uname="{{uname}}">Connect</button>
+                                                        <button class="btn-primary connect-btn" data-uname="{{uname}}">Follow</button>
                                                     {{/if}}
                                                 {{/if}}
                                             {{/if}}
-                                            <button class="btn-secondary">Message</button>
+                                        <a href="/profile/view?uname={{uname}}&current={{../uname}}"><button class="btn-secondary">Profile</button></a>
                                         </div>
                                     </article>
                                     {{/each}}
