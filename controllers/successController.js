@@ -20,7 +20,7 @@ const successController = {
             const lname = request.query.lname || user.lname || user.lName;
             let userPosts = [];
             try {
-                userPosts = await Post.find({ uname: uname }).sort({ postTime: -1 }).lean();
+                userPosts = await Post.find().sort({ postTime: -1 }).lean();
             } catch (postErr) {
                 console.error("Could not fetch posts for this user:", postErr);
             }
