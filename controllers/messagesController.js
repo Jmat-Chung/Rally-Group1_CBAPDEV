@@ -82,6 +82,10 @@ const messagesController = {
             if (targetUname) {
                 activeTargetUser = await db.findOne('users', { uname: targetUname });
                 if (activeTargetUser) {
+                    activeTargetUser = {
+                        ...activeTargetUser.toObject ? activeTargetUser.toObject() : activeTargetUser,
+                        pfp: activeTargetUser.pfp || '/img/pfps/jmat.jpg'
+                    };
                     let convo = conversations.find(c => c.users.includes(targetUname));
                     if (convo && convo.messages && convo.messages.length > 0) {
                         let rawMessages = await Message.find({ 
@@ -108,7 +112,6 @@ const messagesController = {
                 lname: currentUser.lname,
                 pfp: currentUser.pfp || '/img/pfps/jmat.jpg'
             };
-
             response.render('messages', {
                 currentUser: currentUserObj,
                 chatList: chatList,

@@ -124,6 +124,7 @@ $(document).ready(function() {
     });
 
     //create msg
+    /*
     $("#chatForm").on("submit", function(event) {
 
         event.preventDefault(); //stop refresh
@@ -171,6 +172,7 @@ $(document).ready(function() {
         $("#messageInput").val("");
 
     });
+    */
 
     //edit msg
     $(".chat-messages-scroll").on("click", ".edit-btn", function() {
@@ -991,3 +993,32 @@ $(document).on("click", ".profile-btn", function() {
     const viewProfileUname = button.attr("data-uname");
     
 });
+
+    
+$(document).on("submit", "#chatForm", function(e) {
+    e.preventDefault();
+    const input = $('#messageInput');
+    const content = input.val().trim();
+    const targetUname = $(this).attr('data-target');
+    const urlParams = new URLSearchParams(window.location.search);
+    const currentUname = urlParams.get('uname');
+
+    if (!content) return;
+        $.ajax({
+            url: `/messages/send?uname=${currentUname}`,
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                targetUname: targetUname,
+                content: content
+            }),
+            success: function(res) {
+                if (res.success) {
+                    location.reload();
+                }
+            },
+            error: function() {
+                alert('Failed to send message.');
+            }
+        });
+    });
