@@ -222,12 +222,40 @@ $(document).ready(function() {
 
     //delete msg  
     $(".chat-messages-scroll").on("click", ".delete-btn", function() {
-        $(this).closest(".message-row").remove(); //remove msg bubble
+        //$(this).closest(".message-row").remove(); //remove msg bubble
 
-        const lastRow = $(".chat-messages-scroll .message-row:last"); //look for last msg
-        const latestMessage = lastRow.find("p").text();
+        const messageRow = $(this).closest(".message-row"); //look for last msg
+        const messageID = messageRow.attr("data-message-id");
+        //const latestMessage = lastRow.find("p").text();
 
-        $(".messages-item.active .messages-preview").text(latestMessage);
+        //$(".messages-item.active .messages-preview").text(latestMessage);
+
+        if (!messageID) {
+            alert("Message ID is missing.");
+            return;
+           }
+
+        if (!confirm("Are you sure you want to delete this message?")) {
+            return;
+        }
+
+        const uname = new URLSearchParams(window.location.search).get("uname");
+
+        $.ajax({
+            url: "/messages/" + encodeURIComponent(messageID) +
+                 "?uname=" + encodeURIComponent(uname || ""),
+            type: "DELETE",
+
+            success: function(response) {
+                if (response.success) {
+                    location.reload();
+                }
+            },
+
+            error: function(xhr) {
+                alert(xhr.responseJSON?.message || "Failed to delete message.");
+            }
+        });
     });
 
     $("#login-form").on("click", "#login-btn", function (event) {

@@ -203,8 +203,31 @@ const messagesController = {
             console.error(err);
             res.status(500).json({success: false});
         }
-    }
+    },
+    
+    //recycle editMessage and just change the mongoose func
+    deleteMessage: async function(req, res) {
+        try {
+            const message = await Message.findOneAndDelete({
+                messageID: req.params.messageID,
+                senderID: req.query.uname
+            });
 
+            if(!message)
+                return res.status(404).json({ success: false });
+
+            await Convo.updateOne(
+                { convoID: message.convoID },
+                { $pull: { messages: message.messageID } }
+                
+            );
+
+            res.json({ success: true });
+        } catch (err) {
+            console.error(err);
+            res.status(500).json({success: false});
+        }
+    }
 };
 
 module.exports = messagesController;
