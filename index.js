@@ -997,28 +997,67 @@ $(document).on("click", ".profile-btn", function() {
     
 $(document).on("submit", "#chatForm", function(e) {
     e.preventDefault();
+    
     const input = $('#messageInput');
     const content = input.val().trim();
     const targetUname = $(this).attr('data-target');
     const urlParams = new URLSearchParams(window.location.search);
     const currentUname = urlParams.get('uname');
 
-    if (!content) return;
-        $.ajax({
-            url: `/messages/send?uname=${currentUname}`,
-            type: 'POST',
-            contentType: 'application/json',
-            data: JSON.stringify({
-                targetUname: targetUname,
-                content: content
-            }),
-            success: function(res) {
-                if (res.success) {
-                    location.reload();
-                }
-            },
-            error: function() {
-                alert('Failed to send message.');
-            }
-        });
+    if (content === "") {
+        return;
+    }
+
+    //date and time stuffies
+    const now = new Date();
+    const timestamp = now.toLocaleTimeString([], {
+        hour: "numeric",
+        minute: "2-digit"
     });
+    
+    //new chat elements
+    const messageRow = $("<div>").addClass("message-row sent");
+    const messageBubble = $("<div>").addClass("message-bubble");
+    const messageText = $("<p>").text(content);
+    const messageTime = $("<span>").addClass("msg-timestamp").text(timestamp);
+    
+    //le edit button
+    const editButton = $("<button>").addClass("edit-btn").text("Edit").attr("type", "button");
+
+    //le delete button
+    const deleteButton = $("<button>").addClass("delete-btn").text("Delete").attr("type", "button");
+    
+    //put em together
+    messageBubble.append(messageText, messageTime, editButton, deleteButton);
+    messageRow.append(messageBubble);
+
+    const chatContainer = $(".chat-messages-scroll");
+    chatContainer.append(messageRow);
+    
+    if (chatContainer.length) {
+        chatContainer[0].scrollTop = chatContainer[0].scrollHeight;
+    }
+    
+    //change preview sa html
+    $(".messages-item.active .messages-preview").text(content);
+
+    input.val("");
+    
+    $.ajax({
+        url: `/messages/send?uname=${currentUname}`,
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            targetUname: targetUname,
+            content: content
+        }),
+        success: function(res) {
+            if (res.success) {
+                location.reload();
+            }
+        },
+        error: function() {
+            alert('Failed to send message.');
+        }
+    });
+});
