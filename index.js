@@ -177,24 +177,47 @@ $(document).ready(function() {
     //edit msg
     $(".chat-messages-scroll").on("click", ".edit-btn", function() {
         
-        const messageBubble = $(this).closest(".message-bubble"); //get the msg bubble to edit
-        const messageText = messageBubble.find("p").text(); //get msg
+
+        const messageRow = $(this).closest(".message-row");
+        const messageID = messageRow.attr("data-message-id");
+        const messageText = messageRow.find(".message-bubble p").first().text();
+        //const messageBubble = $(this).closest(".message-bubble"); //get the msg bubble to edit
+        //const messageText = messageBubble.find("p").text(); //get msg
         const editedMessage = prompt("Edit:", messageText); //prompt for new msg
+
+        const uname = new URLSearchParams(window.location.search).get("uname") || currentUser.uname;
+
         
         //no empty or cancelled edits
         if (editedMessage === null || editedMessage.trim() === "") { 
             return;
         }
-        
-        messageBubble.find("p").text(editedMessage.trim()); //update msg
-        
-        const latestMessage = $(".chat-messages-scroll .message-row.sent:last p").text(); //get latest msg
-        
-        if(messageBubble.closest(".message-row").is($(".chat-messages-scroll .message-row.sent:last"))) { //if it's the latest msg
-            $(".messages-item.active .messages-preview").text(latestMessage); //update preview
+
+        if (!messageID) { //le error handling
+            alert("MessageID is missing.");
+            return;
         }
 
-        messageBubble.find(".msg-timestamp").text(messageBubble.find(".msg-timestamp").text() + " (edited)"); //update timestamp
+        $.ajax({
+            url: "/messages/" + encodeURIComponent(messageID) +
+             "?uname=" + encodeURIComponent(uname || ""),
+            type: "PUT",
+            contentType: "application/json",
+
+            data: JSON.stringify({
+                content: editedMessage.trim()
+            }),
+
+            success: function(response) {
+                if (response.success) {
+                    location.reload();
+                }
+            },
+
+            error: function(xhr) {
+                alert(xhr.responseJSON?.message || "Failed to edit message.");
+            }
+        });
     });
 
     //delete msg  

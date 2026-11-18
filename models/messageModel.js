@@ -19,7 +19,7 @@ var messageSchema = new mongoose.Schema({
 	},
 	messageTime:{
 		type: Date,
-		detault: Date.now,
+		default: Date.now,
 		required: true
 	}
 });

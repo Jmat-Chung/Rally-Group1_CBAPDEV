@@ -141,7 +141,7 @@
                     <div class="chat-messages-scroll" id="chatMessagesScroll">
                         {{#if messages.length}}
                         {{#each messages}}
-                        <div class="message-row {{#if isSent}}sent{{else}}received{{/if}}">
+                        <div class="message-row {{#if isSent}}sent{{else}}received{{/if}}" data-message-id="{{messageID}}">
                             {{#unless isSent}}
                             <img src="{{../activeTargetUser.pfp}}" alt="Avatar" class="msg-avatar" />
                             {{/unless}}

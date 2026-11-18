@@ -60,6 +60,7 @@ app.get('/profile/view', searchController.getViewProfile);
 
 app.get('/messages', messagesController.getMessages);
 app.post('/messages/send', messagesController.postSendMessage);
+app.put('/messages/:messageID', messagesController.editMessage);
 
 app.get('/community', communityController.getCommunity);
 app.post('/community/create', communityController.postCreateCommunity);

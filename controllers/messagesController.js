@@ -178,6 +178,31 @@ const messagesController = {
             console.error('Error sending message:', err);
             response.status(500).json({ success: false, error: 'Server error' });
         }
+    },
+
+    editMessage: async function(req, res) {
+        try {
+            const message = await Message.findOneAndUpdate({
+                messageID: req.params.messageID,
+                senderID: req.query.uname
+            },
+            {
+                messageContent: req.body.content
+            },
+            {
+                new: true,
+                runValidators: true
+            }
+            );
+
+            if(!message)
+                return res.status(404).json({ success: false });
+
+            res.json({ success: true, message: message});
+        } catch (err) {
+            console.error(err);
+            res.status(500).json({success: false});
+        }
     }
 
 };
