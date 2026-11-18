@@ -931,6 +931,10 @@ $(document).ready(function() {
         });
     });
 
+    $("#toggleEditCommBtn").click(function() {
+        $(".edit-community-form").slidetoggle();
+    });
+
 });
 
 // dis when adding fren

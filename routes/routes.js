@@ -63,5 +63,10 @@ app.post('/messages/send', messagesController.postSendMessage);
 
 app.get('/community', communityController.getCommunity);
 app.post('/community/create', communityController.postCreateCommunity);
+app.post('/community/join', communityController.postJoinCommunity);
+app.post('/community/leave', communityController.postLeaveCommunity);
+app.post('/community/edit', communityController.postEditCommunity);
+app.post('/community/post', communityController.postCreateCommunityPost);
+
 
 module.exports = app;

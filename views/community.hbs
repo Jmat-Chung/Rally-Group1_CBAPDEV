@@ -100,9 +100,7 @@
                             </div>
                         </a>
                         {{else}}
-                        <p>
-                            No new communities to discover.
-                        </p>
+                        <p class="middle-panel-liltext">No new communities to discover.</p>
                         {{/each}}
                         {{else}}
                         <!-- communities user is part of -->
@@ -117,9 +115,7 @@
                             </div>
                         </a>
                         {{else}}
-                        <p>
-                            You haven't joined any communities yet.
-                        </p>
+                        <p class="middle-panel-liltext">You haven't joined any communities yet.</p>
                         {{/each}}
                         {{/if}}
                     </div>
@@ -198,6 +194,13 @@
                         </div>
                     </div>
 
+                    <div class="community-actions">
+                        <form action="/community/join?uname={{currentUser.uname}}" method="POST">
+                            <input type="hidden" name="communityID" value="{{activeCommunity.communityID}}">
+                            <button type="submit" class="btn-primary btn-full">Join Community</button>
+                        </form>
+                    </div>
+
                     <div class="community-guidelines">
                         <h3>Community Guidelines</h3>
                         <ol class="community-guidelines-list">
@@ -212,21 +215,20 @@
                 <main class="middle-panel-noselect">
                     <div class="middle-panel-noselect-box">
                         <h2>Create a Community</h2>
-                        <p class="middle-panel-liltext">PLEASE ADD CSS HERE HAHAHA AYOKO GAWIN</p>
 
                         <form action="/community/create?uname={{currentUser.uname}}" method="POST">
-                            <div>
-                                <label>Community Name</label>
+                            <div class="form-group">
+                                <label for="communityName">Community Name</label>
                                 <input type="text" name="communityName" placeholder="e.g. DLSU Laguna Pickleball" required />
                             </div>
 
-                            <div>
-                                <label>Community Handle (Unique ID)</label>
+                            <div class="form-group">
+                                <label for="communityID">Community Handle (Unique ID)</label>
                                 <input type="text" name="communityID" placeholder="e.g. dlsu_pickles (no spaces)" required />
                             </div>
 
-                            <div>
-                                <label>Short Description</label>
+                            <div class="form-group">
+                                <label for="description">Short Description</label>
                                 <textarea name="description" placeholder="DLSU Laguna Pickle Community" rows="3"></textarea>
                             </div>
 
@@ -238,64 +240,108 @@
                 {{else}}
                 {{#if hasActiveCommunity}}
                 <!-- community + community selected -->
-                <main class="main-feed">
-                    <header class="community-feed">
-                        <div>
-                            <h2>{{activeCommunity.communityName}}</h2>
-                            <span class="community-description">{{activeCommunity.description}}</span>
-                        </div>
-                    </header>
-                    <div class="posts-scroll-feed">
-                        <article class="post">
-                            <div class="post-info">
-                                <span class="post-author">@jmat_chung</span>
-                                <span class="post-time">15 minutes ago</span>
-                            </div>
-                            <h3 class="post-title">SAMPLE POST, HARDCODED</h3>
-                            <p>jejemats</p>
-                            <div class="post-actions">
-                                <span>1 Comment</span>
-                                <span>2 Likes</span>
-                                <span>Share</span>
-                            </div>
-                            <div class="post-top-comment">
-                                <div class="top-comment-header">
-                                    <span class="top-comment-author">@zechiengpagkain</span>
-                                    <span class="top-comment-time">3 min ago</span>
-                                </div>
-                                <p class="top-comment-body">omsim</p>
-                            </div>
-                        </article>
-                    </div>
-                </main>
-
-                <aside class="right-panel">
-                    <div class="community-profile">
+            <main class="main-feed">
+                <header class="community-feed">
+                    <div>
                         <h2>{{activeCommunity.communityName}}</h2>
-                        <span class="community-category">Community Hub</span>
-                        <p class="community-description">{{activeCommunity.description}}</p>
+                        <span class="community-description">{{activeCommunity.description}}</span>
                     </div>
+                </header>
 
-                    <div class="community-details">
-                        <div class="community-detail-members">
-                            <strong>{{activeCommunity.memberCount}}</strong>
-                            <span>Members</span>
-                        </div>
-                        <div class="community-detail-admin">
-                            <strong>@{{activeCommunity.admin}}</strong>
-                            <span>Community Admin</span>
-                        </div>
-                    </div>
+                <!-- community post form for members-->
+                {{#if activeCommunity.isMember}}
+                <div class="create-post-box">
+                    <h3>Post to {{activeCommunity.communityName}}</h3>
+                    <form action="/community/post?uname={{currentUser.uname}}" method="POST" class="create-post-form">
+                        <input type="hidden" name="communityID" value="{{activeCommunity.communityID}}">
+                        <input type="text" name="postTitle" placeholder="Title" required>
+                        <textarea name="postCaption" placeholder="Share something with the group..." rows="2" required></textarea>
+                        <button type="submit" class="btn-primary">Publish Post</button>
+                    </form>
+                </div>
+                {{/if}}
 
-                    <div class="community-guidelines">
-                        <h3>Community Guidelines</h3>
-                        <ol class="community-guidelines-list">
-                            <li>Be chill</li>
-                            <li>Be cool</li>
-                            <li>Dont be trash</li>
-                        </ol>
+                <div class="posts-scroll-feed">
+                    <article class="post">
+                        <div class="post-info">
+                            <span class="post-author">@jmat_chung</span>
+                            <span class="post-time">15 minutes ago</span>
+                        </div>
+                        <h3 class="post-title">SAMPLE POST, HARDCODED</h3>
+                        <p>jejemats</p>
+                        <div class="post-actions">
+                            <span>1 Comment</span>
+                            <span>2 Likes</span>
+                            <span>Share</span>
+                        </div>
+                        <div class="post-top-comment">
+                            <div class="top-comment-header">
+                                <span class="top-comment-author">@zechiengpagkain</span>
+                                <span class="top-comment-time">3 min ago</span>
+                            </div>
+                            <p class="top-comment-body">omsim</p>
+                        </div>
+                    </article>
+                </div>
+            </main>
+
+            <aside class="right-panel">
+                <div class="community-profile">
+                    <h2>{{activeCommunity.communityName}}</h2>
+                    <span class="community-category">Community Hub</span>
+                    <p class="community-description">{{activeCommunity.description}}</p>
+                </div>
+
+                <div class="community-details">
+                    <div class="community-detail-members">
+                        <strong>{{activeCommunity.memberCount}}</strong>
+                        <span>Members</span>
                     </div>
-                </aside>
+                    <div class="community-detail-admin">
+                        <strong>@{{activeCommunity.admin}}</strong>
+                        <span>Community Admin</span>
+                    </div>
+                </div>
+
+                <!-- community actions (join, leave, edit) -->
+                <div class="community-actions">
+                    {{#if activeCommunity.isMember}}
+                    <form action="/community/leave?uname={{currentUser.uname}}" method="POST">
+                        <input type="hidden" name="communityID" value="{{activeCommunity.communityID}}">
+                        <button type="submit" class="btn-danger btn-full">Leave Community</button>
+                    </form>
+                    {{else}}
+                    <form action="/community/join?uname={{currentUser.uname}}" method="POST">
+                        <input type="hidden" name="communityID" value="{{activeCommunity.communityID}}">
+                        <button type="submit" class="btn-primary btn-full">Join Community</button>
+                    </form>
+                    {{/if}}
+
+                    {{#if activeCommunity.isAdmin}}
+                    <button id="toggleEditCommBtn" class="btn-secondary btn-full">Edit Details</button>
+
+                    <form id="editCommForm" action="/community/edit?uname={{currentUser.uname}}" method="POST" class="edit-community-form" style="display:none;">
+                        <input type="hidden" name="communityID" value="{{activeCommunity.communityID}}">
+                        <div class="form-group">
+                            <input type="text" name="communityName" value="{{activeCommunity.communityName}}" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="description" rows="2">{{activeCommunity.description}}</textarea>
+                        </div>
+                        <button type="submit" class="btn-primary btn-full">Save Changes</button>
+                    </form>
+                    {{/if}}
+                </div>
+
+                <div class="community-guidelines">
+                    <h3>Community Guidelines</h3>
+                    <ol class="community-guidelines-list">
+                        <li>Be chill</li>
+                        <li>Be cool</li>
+                        <li>Dont be trash</li>
+                    </ol>
+                </div>
+            </aside>
                 {{else}}
                 <!-- community + no community selected -->
                 <main class="middle-panel-noselect">

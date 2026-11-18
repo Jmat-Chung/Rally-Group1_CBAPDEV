@@ -59,15 +59,19 @@ const communityController = {
 
             // get info of community when selected
             if (targetCommunityID) {
-                let foundComm = allCommunities.find(c => c.communityID === targetCommunityID);
+                let foundComm = await Community.findOne({ communityID: targetCommunityID }).populate('posts');
                 if (foundComm) {
+                    let memberEntry = (foundComm.members || []).find(m => m.uname === currentUname);
+                    let isMember = !!memberEntry || (foundComm.admin === currentUname);
+
                     activeCommunity = {
                         communityID: foundComm.communityID,
                         communityName: foundComm.communityName,
                         admin: foundComm.admin,
                         description: foundComm.description,
                         memberCount: (foundComm.members || []).length,
-                        isAdmin: foundComm.admin === currentUname
+                        isAdmin: foundComm.admin === currentUname,
+                        isMember: isMember,
                     };
                     communityPosts = foundComm.posts || [];
                 }
@@ -133,11 +137,97 @@ const communityController = {
             await newCommunity.save();
             console.log("Community added to the database"); // confirm gets added
 
-            return response.redirect('/community?uname=' + currentUname + '&id=' + newCommunity.communityID);
+            return response.redirect('/community?uname=' + currentUname + '&id=' + newCommunity.communityID + '&tab=communities');
 
         } catch (err) {
             console.error('DETAILED ERROR creating community:', err); // <--- Look at this in your terminal
             return response.redirect('/community?uname=' + currentUname + '&tab=options');
+        }
+    },
+
+    // joining a community
+    postJoinCommunity: async function (request, response) {
+        var currentUname = request.query.uname;
+        var communityID = request.body.communityID;
+
+        if (!currentUname || !communityID) return response.redirect('/login');
+
+        try {
+            await Community.updateOne(
+                { communityID: communityID },
+                { $push: { members: { uname: currentUname, joinedAt: new Date() } } }
+            );
+            return response.redirect('/community?uname=' + currentUname + '&id=' + communityID + '&tab=communities');
+        } catch (err) {
+            console.error('Error joining community:', err);
+            return response.redirect('/community?uname=' + currentUname);
+        }
+    },
+
+    // 2. leaving the community (removing from members list)
+    postLeaveCommunity: async function (request, response) {
+        var currentUname = request.query.uname;
+        var communityID = request.body.communityID;
+
+        if (!currentUname || !communityID) return response.redirect('/login');
+
+        try {
+            await Community.updateOne(
+                { communityID: communityID },
+                { $pull: { members: { uname: currentUname } } }
+            );
+            return response.redirect('/community?uname=' + currentUname + '&tab=communities');
+        } catch (err) {
+            console.error('Error leaving community:', err);
+            return response.redirect('/community?uname=' + currentUname);
+        }
+    },
+
+    // 3. for admin to edit the community stuff
+    postEditCommunity: async function (request, response) {
+        var currentUname = request.query.uname;
+        var { communityID, communityName, description } = request.body;
+
+        try {
+            const comm = await Community.findOne({ communityID: communityID });
+            if (comm && comm.admin === currentUname) {
+                await Community.updateOne(
+                    { communityID: communityID },
+                    { $set: { communityName: communityName, description: description } }
+                );
+            }
+            return response.redirect('/community?uname=' + currentUname + '&id=' + communityID);
+        } catch (err) {
+            console.error('Error editing community:', err);
+            return response.redirect('/community?uname=' + currentUname);
+        }
+    },
+
+    // creating a post in the community
+    postCreateCommunityPost: async function (request, response) {
+        var currentUname = request.query.uname;
+        var { communityID, postTitle, postCaption } = request.body;
+
+        try {
+            const newPost = new Post({
+                uname: currentUname,
+                community: communityID,
+                postTitle: postTitle,
+                postCaption: postCaption,
+                postTime: new Date()
+            });
+            await newPost.save();
+
+            // links the post to the community document
+            await Community.updateOne(
+                { communityID: communityID },
+                { $push: { posts: newPost._id } }
+            );
+
+            return response.redirect('/community?uname=' + currentUname + '&id=' + communityID);
+        } catch (err) {
+            console.error('Error posting in community:', err);
+            return response.redirect('/community?uname=' + currentUname);
         }
     }
 };

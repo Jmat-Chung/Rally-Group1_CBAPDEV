@@ -301,3 +301,94 @@
     margin-top: 8px;
 }
 
+.create-community-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+    margin-top: 16px;
+    width: 100%;
+    max-width: 360px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .form-group label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--color-text-main);
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid var(--color-border);
+        background-color: #f9fafb;
+        font-size: 13px;
+        outline: none;
+        font-family: inherit;
+    }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--color-primary);
+            background-color: #ffffff;
+        }
+
+.community-actions {
+    margin: 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-full {
+    width: 100%;
+    text-align: center;
+}
+
+.btn-danger {
+    padding: 8px 14px;
+    background-color: #ef4444;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+    .btn-danger:hover {
+        background-color: #dc2626;
+    }
+
+.edit-community-form {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.create-post-box {
+    padding: 16px 24px;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--color-border);
+}
+
+    .create-post-box h3 {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+.create-post-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
