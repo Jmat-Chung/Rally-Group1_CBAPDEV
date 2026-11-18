@@ -106,39 +106,53 @@
 
                         </div>
 
-                        <section class="post-create">
+                        <section class="post-create" data-editing-post-id="">
                             <input type="text"
                                    id="postTitle"
                                    class="post-title-input"
                                    placeholder="Enter post title..." />
 
-
                             <div class="post-input">
-                                <img src="./img/pfps/jmat.jpg" alt="Profile">
-
-                                <textarea id="postContent"
-                                          placeholder="Write a post..."></textarea>
+                                <img src="{{pfp}}" alt="Profile">
+                                <textarea id="postContent" placeholder="Write a post..."></textarea>
                             </div>
 
                             <div id="postPreview"></div>
 
-                            <input type="file"
-                                   id="postPhotoFile"
-                                   accept="image/*"
-                                   hidden>
-
-                            <input type="file"
-                                   id="postVideoFile"
-                                   accept="video/*"
-                                   hidden>
+                            <input type="file" id="postPhotoFile" accept="image/*" hidden>
+                            <input type="file" id="postVideoFile" accept="video/*" hidden>
 
                             <div class="post-actions">
                                 <button type="button" id="addPhotoBtn">Add Photo</button>
                                 <button type="button" id="addVideoBtn">Add Video</button>
-                                <button type="button">Attach Stats</button>
+                                <button type="button" id="saveDraftBtn" data-uname="{{uname}}">Save Draft</button>
                                 <button type="button" id="postRallyBtn" data-uname="{{uname}}">Post Rally</button>
                             </div>
 
+                            {{#if drafts.length}}
+                            <div class="drafts-box" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;">
+                                <h4 style="margin-bottom: 8px; font-size: 14px;">Saved Drafts ({{drafts.length}})</h4>
+                                {{#each drafts}}
+                                <div class="draft-item"
+                                     data-post-id="{{postID}}"
+                                     data-title="{{postTitle}}"
+                                     data-caption="{{postCaption}}"
+                                     data-photo="{{photo}}"
+                                     data-video="{{video}}"
+                                     style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9;">
+                                    <div>
+                                        <strong>{{#if postTitle}}{{postTitle}}{{else}}(Untitled Draft){{/if}}</strong>
+                                        <p style="font-size: 13px; color: #64748b;">{{postCaption}}</p>
+                                    </div>
+                                    <div style="display: flex; gap: 6px;">
+                                        <button type="button" class="load-draft-btn">Edit</button>
+                                        <button type="button" class="publish-draft-btn">Publish</button>
+                                        <button type="button" class="delete-draft-btn">Delete</button>
+                                    </div>
+                                </div>
+                                {{/each}}
+                            </div>
+                            {{/if}}
                         </section>
 
                         <nav class="feed-filters">
@@ -146,25 +160,35 @@
                         </nav>
 
                         {{#each posts}}
-
-                        <article class="post" data-post-id="{{postID}}">
+                        <article class="post" data-post-id="{{postID}}" data-photo="{{photo}}" data-video="{{video}}">
                             <div class="post-info">
                                 <span class="post-author">@{{uname}}</span>
                                 <span class="post-time">{{postTime}}</span>
 
-
                                 {{#if isOwner}}
                                 <div class="post-controls">
-                                    <button class="edit-post-btn">Edit</button>
-                                    <button class="delete-post-btn">Delete</button>
+                                    <button type="button" class="edit-post-btn">Edit</button>
+                                    <button type="button" class="delete-post-btn">Delete</button>
                                 </div>
                                 {{/if}}
-
                             </div>
 
+                            {{#if postTitle}}
                             <h3 class="post-title">{{postTitle}}</h3>
+                            {{else}}
+                            <h3 class="post-title" style="display:none;"></h3>
+                            {{/if}}
 
                             <p class="post-description">{{postCaption}}</p>
+
+                            <div class="post-media-container">
+                                {{#if photo}}
+                                <img src="{{photo}}" alt="Post photo" class="post-media-img" style="max-width: 100%; border-radius: 10px; margin-top: 10px;" />
+                                {{/if}}
+                                {{#if video}}
+                                <video src="{{video}}" controls class="post-media-video" style="max-width: 100%; border-radius: 10px; margin-top: 10px;"></video>
+                                {{/if}}
+                            </div>
 
                             <div class="post-actions">
                                 <span>0 Comments</span>
@@ -172,7 +196,6 @@
                                 <span>Share</span>
                             </div>
                         </article>
-
                         {{/each}}
 
                         <!--

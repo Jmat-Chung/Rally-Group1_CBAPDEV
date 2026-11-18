@@ -44,14 +44,6 @@ app.post('/statistics/delete-practice', statisticsController.deletePractice);
 app.post('/connect', searchController.postConnect);
 app.post('/accept-request', searchController.postAcceptRequest);
 
-//posting stuffies
-app.post('/index', postController.createPost);
-app.get('/index', successController.getIndex);
-app.get('/posts', postController.getPosts);
-
-//edit and delete posts
-app.put('/index/:postID', postController.editPost);
-app.delete('/index/:postID', postController.deletePost);
 
 app.get('/edit-profile', editProfileController.getEditProfile);
 app.post('/edit-profile', editProfileController.postEditProfile);
@@ -69,6 +61,16 @@ app.post('/community/join', communityController.postJoinCommunity);
 app.post('/community/leave', communityController.postLeaveCommunity);
 app.post('/community/edit', communityController.postEditCommunity);
 app.post('/community/post', communityController.postCreateCommunityPost);
+
+//posting stuffies
+app.post('/index', postController.createPost);
+app.get('/index', successController.getIndex);
+app.get('/posts', postController.getPosts);
+
+//edit, restore, and delete posts
+app.put('/index/:postID', postController.editPost);
+app.put('/index/:postID/restore', postController.restorePost);
+app.delete('/index/:postID', postController.deletePost);
 
 
 module.exports = app;

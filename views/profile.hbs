@@ -168,20 +168,53 @@
 
                     <div class="profile-right">
 
-                        <section class="post-create">
+                        <section class="post-create" data-editing-post-id="">
+                            <input type="text"
+                                   id="postTitle"
+                                   class="post-title-input"
+                                   placeholder="Enter post title..." />
 
                             <div class="post-input">
-                                <img src="./img/pfps/jmat.jpg" alt="Profile">
-                                <textarea placeholder="Share your latest rally..."></textarea>
+                                <img src="{{pfp}}" alt="Profile">
+                                <textarea id="postContent" placeholder="Share your latest rally..."></textarea>
                             </div>
+
+                            <div id="postPreview"></div>
+
+                            <input type="file" id="postPhotoFile" accept="image/*" hidden>
+                            <input type="file" id="postVideoFile" accept="video/*" hidden>
 
                             <div class="post-actions">
-                                <button>Add Photo</button>
-                                <button>Add Video</button>
-                                <button>Attach Stats</button>
-                                <button>Post Rally</button>
+                                <button type="button" id="addPhotoBtn">Add Photo</button>
+                                <button type="button" id="addVideoBtn">Add Video</button>
+                                <button type="button" id="saveDraftBtn" data-uname="{{uname}}">Save Draft</button>
+                                <button type="button" id="postRallyBtn" data-uname="{{uname}}">Post Rally</button>
                             </div>
 
+                            {{#if drafts.length}}
+                            <div class="drafts-box" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;">
+                                <h4 style="margin-bottom: 8px; font-size: 14px;">Saved Drafts ({{drafts.length}})</h4>
+                                {{#each drafts}}
+                                <div class="draft-item"
+                                     data-post-id="{{postID}}"
+                                     data-title="{{postTitle}}"
+                                     data-caption="{{postCaption}}"
+                                     data-photo="{{photo}}"
+                                     data-video="{{video}}"
+                                     style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9;">
+                                    <div>
+                                        <strong>{{#if postTitle}}{{postTitle}}{{else}}(Untitled Draft){{/if}}</strong>
+                                        <p style="font-size: 13px; color: #64748b;">{{postCaption}}</p>
+                                    </div>
+                                    <div style="display: flex; gap: 6px;">
+                                        <button type="button" class="load-draft-btn">Edit</button>
+                                        <button type="button" class="publish-draft-btn">Publish</button>
+                                        <button type="button" class="delete-draft-btn">Delete</button>
+                                    </div>
+                                </div>
+                                {{/each}}
+                            </div>
+                            {{/if}}
                         </section>
 
                         <section class="widget">
@@ -199,46 +232,78 @@
                         </section>
 
                         <section class="posts-section">
-
                             <div class="posts-heading">
                                 <h3>Recent Posts</h3>
-                                <button>Filter</button>
                             </div>
 
                             {{#if posts.length}}
                             {{#each posts}}
-                            <article class="post-card">
+                            <article class="post post-card" data-post-id="{{postID}}" data-photo="{{photo}}" data-video="{{video}}">
+                                <div class="post-author" style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <img src="{{../pfp}}" alt="Profile">
+                                        <div>
+                                            <h4>{{../fname}} {{../lname}}</h4>
+                                            <p>{{postTime}}</p>
+                                        </div>
+                                    </div>
 
-                                <div class="post-author">
-                                    <img src="{{../pfp}}" alt="Profile">
-
-                                    <div>
-                                        <h4>{{../fname}} {{../lname}}</h4>
-                                        <p>{{postTime}}</p>
+                                    <div class="post-controls">
+                                        <button type="button" class="edit-post-btn">Edit</button>
+                                        <button type="button" class="delete-post-btn">Delete</button>
                                     </div>
                                 </div>
 
                                 {{#if postTitle}}
-                                <h4 style="margin-bottom: 6px; font-size: 15px;">{{postTitle}}</h4>
+                                <h4 class="post-title" style="margin: 8px 0 6px; font-size: 15px;">{{postTitle}}</h4>
+                                {{else}}
+                                <h4 class="post-title" style="display:none;"></h4>
                                 {{/if}}
 
-                                <p class="post-content">
-                                    {{postCaption}}
-                                </p>
+                                <p class="post-content post-description">{{postCaption}}</p>
 
-                                <div class="post-interactions">
-                                    <button>Like</button>
-                                    <button>Comment</button>
-                                    <button>Share</button>
+                                <div class="post-media-container">
+                                    {{#if photo}}
+                                    <img src="{{photo}}" alt="Post photo" class="post-media-img" style="max-width: 100%; border-radius: 10px; margin-top: 10px;" />
+                                    {{/if}}
+                                    {{#if video}}
+                                    <video src="{{video}}" controls class="post-media-video" style="max-width: 100%; border-radius: 10px; margin-top: 10px;"></video>
+                                    {{/if}}
                                 </div>
 
+                                <div class="post-interactions">
+                                    <button type="button">Like</button>
+                                    <button type="button">Comment</button>
+                                    <button type="button">Share</button>
+                                </div>
                             </article>
                             {{/each}}
                             {{else}}
                             <p style="text-align: center; color: var(--color-text-muted); padding: 20px;">No posts yet. Share your latest rally above!</p>
                             {{/if}}
-
                         </section>
+
+                        {{#if deletedPosts.length}}
+                        <section class="widget" style="margin-top: 20px;">
+                            <h3>Temporarily Deleted Posts (Trash)</h3>
+                            <p style="font-size: 13px; color: var(--color-text-muted); margin-bottom: 12px;">
+                                Restore these posts to your profile or permanently delete them.
+                            </p>
+
+                            {{#each deletedPosts}}
+                            <div class="deleted-post-item" data-post-id="{{postID}}" style="padding: 10px 0; border-bottom: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+                                <div>
+                                    <strong>{{#if postTitle}}{{postTitle}}{{else}}(Untitled Post){{/if}}</strong>
+                                    <p style="font-size: 13px; color: #64748b;">{{postCaption}}</p>
+                                </div>
+                                <div style="display: flex; gap: 8px;">
+                                    <button type="button" class="restore-post-btn">Restore</button>
+                                    <button type="button" class="perm-delete-post-btn">Delete Permanently</button>
+                                </div>
+                            </div>
+                            {{/each}}
+                        </section>
+                        {{/if}}
 
                     </div>
                 </div>

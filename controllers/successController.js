@@ -18,29 +18,29 @@ const successController = {
 
             const fname = request.query.fname || user.fname || user.fName;
             const lname = request.query.lname || user.lname || user.lName;
-            let userPosts = [];
 
-            /**
-            try {
-                userPosts = await Post.find().sort({ postTime: -1 }).lean();
-            } catch (postErr) {
-                console.error("Could not fetch posts for this user:", postErr);
-            }
-            **/
-
+            let posts = [];
+            let drafts = [];
             let postCount = 0;
 
             try {
-                posts = await Post.find()
-                    .sort({ postTime: -1 })
-                    .lean();
+                const rawPosts = await Post.find({
+                    isDraft: { $ne: true },
+                    isDeleted: { $ne: true }
+                }).sort({ postTime: -1 }).lean();
 
-                postCount = posts.filter(post => post.uname === uname).length;
+                postCount = rawPosts.filter(post => post.uname === uname).length;
 
-                posts = posts.map(post => ({
+                posts = rawPosts.map(post => ({
                     ...post,
                     isOwner: post.uname === uname
                 }));
+
+                drafts = await Post.find({
+                    uname: uname,
+                    isDraft: true,
+                    isDeleted: { $ne: true }
+                }).sort({ postTime: -1 }).lean();
 
             } catch (err) {
                 console.error("Error retrieving posts:", err);
@@ -60,6 +60,7 @@ const successController = {
                 matchWin: user.matchWin || 0,
                 matchLose: user.matchLose || 0,
                 posts: posts,
+                drafts: drafts,
                 postCount: postCount,
                 followingCount: friends.length + requestSent.length,
                 followerCount: friends.length + requestReceived.length

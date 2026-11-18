@@ -18,8 +18,18 @@ const profileController = {
             }
 
             let userPosts = [];
+            let userDrafts = [];
+            let deletedPosts = [];
+
             try {
-                userPosts = await Post.find({ uname: username }).sort({ postTime: -1 }).lean();
+                const allUserDocs = await Post.find({ uname: username }).sort({ postTime: -1 }).lean();
+
+                userPosts = allUserDocs
+                    .filter(p => !p.isDraft && !p.isDeleted)
+                    .map(p => ({ ...p, isOwner: true }));
+
+                userDrafts = allUserDocs.filter(p => p.isDraft && !p.isDeleted);
+                deletedPosts = allUserDocs.filter(p => p.isDeleted);
             } catch (postErr) {
                 console.error("Could not fetch posts for this user:", postErr);
             }
@@ -55,6 +65,9 @@ const profileController = {
                 playingLevel: user.playingLevel,
                 playingStyle: user.playingStyle,
                 favoriteShot: user.favoriteShot,
+                drafts: userDrafts,
+                deletedPosts: deletedPosts,
+                
 
                 matchCount: matches.length,
                 matchWin: matches.filter(match => match.result === 'Win').length,

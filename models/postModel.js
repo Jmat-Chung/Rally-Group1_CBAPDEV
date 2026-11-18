@@ -45,6 +45,21 @@ var postSchema = new mongoose.Schema({
 	video: {
 		type: String,
 		default: null
+	},
+
+	isDraft: {
+		type: Boolean,
+		default: false
+	},
+
+	isDeleted: {
+		type: Boolean,
+		default: false
+	},
+
+	deletedAt: {
+		type: Date,
+		default: null
 	}
 });
 

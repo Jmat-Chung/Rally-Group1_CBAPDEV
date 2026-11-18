@@ -14,8 +14,8 @@ const db = require('./models/db.js');
 db.createDatabase();
 
 const app = express();
-app.use(bodyParser.urlencoded({ extended: false, limit: '5mb' }));
-app.use(express.json({ limit: '5mb' }));
+app.use(bodyParser.urlencoded({ extended: false, limit: '50mb' }));
+app.use(express.json({ limit: '50mb' }));
 app.use(express.static('public'));
 
 app.set('view engine', 'hbs');
@@ -75,5 +75,3 @@ app.listen(port, hostname, function() {
 	console.log('http://' + hostname + ':' + port);
 });
 
-app.use(bodyParser.urlencoded({ extended: false, limit: '5mb' }));
-app.use(express.json({ limit: '5mb' }));
