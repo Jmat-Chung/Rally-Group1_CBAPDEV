@@ -316,20 +316,6 @@
     border-top: 1px solid var(--color-border);
 }
 
-    .post-actions button {
-        padding: 10px 12px;
-        background-color: transparent;
-        color: var(--color-text-muted);
-        font-size: 13px;
-        font-weight: 600;
-        border-radius: 8px;
-    }
-
-        .post-actions button:hover {
-            background-color: var(--color-primary-light);
-            color: var(--color-primary);
-        }
-
 .highlight-card {
     display: flex;
     align-items: center;
@@ -502,30 +488,30 @@
     gap: 10px;
 }
 
-    .share-link-box input {
-        flex: 1;
-        min-width: 0;
-        padding: 12px;
-        border: 1px solid var(--color-border);
-        border-radius: 8px;
-        background-color: var(--color-input-bg);
-        font-size: 12px;
-    }
+.share-link-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background-color: var(--color-input-bg);
+    font-size: 12px;
+}
 
-    .share-link-box button {
-        padding: 12px 15px;
-        background-color: var(--color-primary);
-        color: white;
-        border-radius: 8px;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-        white-space: nowrap;
-    }
+.share-link-box button {
+    padding: 12px 15px;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
 
-        .share-link-box button:hover {
-            background-color: var(--color-primary-hover);
-        }
+.share-link-box button:hover {
+    background-color: var(--color-primary-hover);
+}
 
 /* Profile Tab Sections */
 .profile-tab-content {
@@ -590,20 +576,20 @@
     border-bottom: 1px solid #e5e7eb;
 }
 
-    .history-card h4 {
-        margin: 0 0 6px;
-        font-size: 15px;
-    }
+.history-card h4 {
+    margin: 0 0 6px;
+    font-size: 15px;
+}
 
-    .history-card p {
-        margin: 4px 0;
-        font-size: 13px;
-        color: var(--color-text-muted);
-    }
+.history-card p {
+    margin: 4px 0;
+    font-size: 13px;
+    color: var(--color-text-muted);
+}
 
-    .history-card span {
-        font-weight: 600;
-    }
+.history-card span {
+    font-weight: 600;
+}
 
 /* Delete Record Buttons */
 .delete-match,
@@ -617,7 +603,30 @@
     font-weight: 600;
 }
 
-    .delete-match:hover,
-    .delete-practice:hover {
-        background-color: #fecaca;
-    }
+.delete-match:hover,
+.delete-practice:hover {
+    background-color: #fecaca;
+}
+
+.post-controls {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+
+.draft-actions {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+
+.edit-post-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 12px;
+}

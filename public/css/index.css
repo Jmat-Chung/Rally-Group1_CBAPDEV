@@ -279,83 +279,11 @@
     gap: 12px;
 }
 
-.delete-post-btn {
-    margin-left: auto;
-    padding: 6px 12px;
-    background-color: transparent;
-    color: #dc2626;
-    border: 1px solid #dc2626;
-    border-radius: 8px;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.delete-post-btn:hover {
-   background-color: #fee2e2;
-}
-
-
-.edit-post-btn {
-    padding: 6px 12px;
-    background-color: transparent;
-    color: var(--color-primary);
-    border: 1px solid var(--color-primary);
-    border-radius: 8px;
-    font-size: 12px;
-    cursor: pointer;
-    margin-left: auto;
-}
-
-.edit-post-btn:hover {
-    background-color: var(--color-primary-light);
-}
-
-.post-info .delete-post-btn {
-    margin-left: 0;
-}
-
-.edit-post-textarea {
-    width: 100%;
-    min-height: 100px;
-    padding: 12px;
-    margin-top: 12px;
-    border: 1.5px solid var(--color-border);
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 14px;
-    resize: vertical;
-    box-sizing: border-box;
-}
-
-.edit-post-textarea:focus {
-    outline: none;
-    border-color: var(--color-primary);
-}
-
 .edit-post-actions {
     display: flex;
     gap: 10px;
     margin-top: 10px;
     margin-bottom: 12px;
-}
-
-.save-post-btn,
-.cancel-post-btn {
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.save-post-btn {
-    background-color: var(--color-primary);
-    color: white;
-}
-
-.cancel-post-btn {
-    background-color: #f3f4f6;
-    color: var(--color-text-main);
 }
 
 .post-photo-container {
@@ -369,22 +297,6 @@
     max-height: 450px;
     object-fit: contain;
     border-radius: 12px;
-}
-
-.remove-post-photo-btn {
-    align-self: flex-end;
-    padding: 8px 12px;
-    background-color: transparent;
-    color: #dc2626;
-    border: 1px solid #dc2626;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.remove-post-photo-btn:hover {
-    background-color: #fee2e2;
 }
 
 /* Player Statistics */
@@ -402,45 +314,16 @@
     text-align: center;
 }
 
-    .stat-card h2 {
-        color: var(--color-primary);
-        font-size: 24px;
-        margin: 0 0 5px;
-    }
-
-    .stat-card p {
-        color: var(--color-text-muted);
-        font-size: 12px;
-        margin: 0;
-    }
-
-#postRallyBtn {
-    background-color: #14532D;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
+.stat-card h2 {
+    color: var(--color-primary);
+    font-size: 24px;
+    margin: 0 0 5px;
 }
 
-#postRallyBtn:hover {
-    background-color: #0F4224;
-}
-
-.post-title-input {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1.5px solid var(--color-border);
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 600;
-    outline: none;
-}
-
-.post-title-input:focus {
-    border-color: var(--color-primary);
+.stat-card p {
+    color: var(--color-text-muted);
+    font-size: 12px;
+    margin: 0;
 }
 
 .post-title {
@@ -460,31 +343,4 @@
     display: flex;
     gap: 8px;
     margin-left: auto;
-}
-
-.post-controls .edit-post-btn,
-.post-controls .delete-post-btn {
-    margin-left: 0;
-}
-
-.edit-post-title {
-    width: 100%;
-    padding: 12px 14px;
-    margin-top: 12px;
-    margin-bottom: 8px;
-    background-color: var(--color-input-bg);
-    color: var(--color-text-main);
-    border: 1.5px solid var(--color-border);
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 18px;
-    font-weight: 700;
-    outline: none;
-    box-sizing: border-box;
-}
-
-.edit-post-title:focus {
-    border-color: var(--color-primary);
-    background-color: white;
-    box-shadow: 0 0 0 4px rgba(15, 82, 51, 0.08);
 }

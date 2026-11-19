@@ -797,7 +797,7 @@ $(document).ready(function() {
         const titleInput = $("<input>").attr({ type: "text", placeholder: "Post title (leave blank to remove)" }).addClass("edit-post-title").val(originalTitle).css({ width: "100%", marginBottom: "8px" });
         const editTextarea = $("<textarea>").attr({ placeholder: "Post caption..." }).addClass("edit-post-textarea").val(originalCaption).css({ width: "100%", marginBottom: "8px" });
 
-        const mediaControls = $("<div>").css({ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "10px" });
+        const mediaControls = $("<div>").addClass("post-actions edit-media-actions").css({ display: "flex", justifyContent: "flex-start" , flexWrap: "wrap", gap: "8px", marginBottom: "10px" });
         const photoInput = $("<input>").attr({ type: "file", accept: "image/*", hidden: true });
         const videoInput = $("<input>").attr({ type: "file", accept: "video/*", hidden: true });
         const mediaStatus = $("<p>").css({ fontSize: "12px", color: "#475569", width: "100%" });
