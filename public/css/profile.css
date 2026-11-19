@@ -341,13 +341,6 @@
         color: var(--color-text-muted);
     }
 
-.post-content {
-    font-size: 13px;
-    color: var(--color-text-main);
-    line-height: 1.7;
-    margin-bottom: 18px;
-}
-
 .post-interactions {
     display: flex;
     gap: 10px;

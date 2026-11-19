@@ -262,8 +262,8 @@
                     <h3>Post to {{activeCommunity.communityName}}</h3>
                     <form action="/community/post?uname={{currentUser.uname}}" method="POST" class="create-post-form">
                         <input type="hidden" name="communityID" value="{{activeCommunity.communityID}}">
-                        <input type="text" name="postTitle" placeholder="Title" required>
-                        <textarea name="postCaption" placeholder="Share something with the group..." rows="2" required></textarea>
+                        <input type="text" name="postTitle" class="post-title-input" placeholder="Title" required>
+                        <textarea name="postCaption" class="edit-post-textarea" placeholder="Share something with the group..." rows="2" required></textarea>
                         <button type="submit" class="btn-primary">Publish Post</button>
                     </form>
                 </div>

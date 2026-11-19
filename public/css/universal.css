@@ -392,6 +392,13 @@ img {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
+.post-content {
+    font-size: 13px;
+    color: var(--color-text-main);
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
 .post-input {
     display: flex;
     align-items: flex-start;
