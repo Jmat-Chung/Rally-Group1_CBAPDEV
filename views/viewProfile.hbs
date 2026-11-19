@@ -152,6 +152,25 @@
                     </div>
 
                     <div class="profile-right">
+                        <section class="widget">
+                            <h3>Match Highlights</h3>
+
+                            {{#if latestMatch}}
+                            <div class="highlight-card">
+                                <img src="/img/match.jpg" alt="Match Highlight">
+
+                                <div class="highlight-info">
+                                    <h4>Latest Match vs. {{latestMatch.opponent}}</h4>
+                                    <p>{{latestMatch.formattedDate}}</p>
+                                    <span>{{latestMatch.result}} • {{latestMatch.score}}</span>
+                                </div>
+                            </div>
+                            {{else}}
+                            <p style="color: var(--color-text-muted); font-size: 13px; padding: 8px 0;">
+                                No matches recorded yet.
+                            </p>
+                            {{/if}}
+                        </section>
                         <section class="posts-section">
                             <div class="posts-heading">
                                 <h3>Recent Posts</h3>
@@ -159,7 +178,7 @@
 
                             {{#if posts.length}}
                             {{#each posts}}
-                            <article class="post-card">
+                            <article class="post post-card" data-post-id="{{postID}}" data-photo="{{photo}}" data-video="{{video}}">
                                 <div class="post-author">
                                     <img src="{{../pfp}}" alt="Profile">
                                     <div>
@@ -169,18 +188,97 @@
                                 </div>
 
                                 {{#if postTitle}}
-                                <h4 style="margin-bottom: 6px; font-size: 15px;">{{postTitle}}</h4>
+                                <h4 class="post-title" style="margin: 8px 0 6px; font-size: 15px;">{{postTitle}}</h4>
                                 {{/if}}
 
-                                <p class="post-content">
-                                    {{postCaption}}
-                                </p>
+                                <p class="post-content post-description">{{postCaption}}</p>
+
+                                <div class="post-media-container">
+                                    {{#if photo}}
+                                    <img src="{{photo}}" alt="Post photo" class="post-media-img" style="max-width: 100%; border-radius: 10px; margin-top: 10px;" />
+                                    {{/if}}
+                                    {{#if video}}
+                                    <video src="{{video}}" controls class="post-media-video" style="max-width: 100%; border-radius: 10px; margin-top: 10px;"></video>
+                                    {{/if}}
+                                </div>
+
+                                <div class="post-interactions">
+                                    <button type="button">Like</button>
+                                    <button type="button">Comment</button>
+                                    <button type="button">Share</button>
+                                </div>
                             </article>
                             {{/each}}
                             {{else}}
                             <p style="text-align: center; color: var(--color-text-muted); padding: 20px;">No posts yet from this user.</p>
                             {{/if}}
                         </section>
+                    </div>
+                </div>
+            </section>
+
+            <section class="profile-tab-content" id="statistics-tab">
+                <div class="content-layout">
+                    <div class="profile-left">
+                        <div class="widget">
+                            <h3 class="widget-heading">Player Statistics</h3>
+                            <div class="statistics-grid">
+                                <div class="stat-card">
+                                    <h2>{{#if rating}}{{rating}}{{else}}Unrated{{/if}}</h2>
+                                    <p>DUPR Rating</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h2>{{#if matchCount}}{{matchCount}}{{else}}0{{/if}}</h2>
+                                    <p>Total Matches</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h2>{{#if matchWin}}{{matchWin}}{{else}}0{{/if}}</h2>
+                                    <p>Wins</p>
+                                </div>
+                                <div class="stat-card">
+                                    <h2>{{#if matchLose}}{{matchLose}}{{else}}0{{/if}}</h2>
+                                    <p>Losses</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="widget">
+                            <h3 class="widget-heading">Match History</h3>
+                            {{#if matches.length}}
+                            {{#each matches}}
+                            <div class="history-card">
+                                <div>
+                                    <h4>vs. {{opponent}}</h4>
+                                    <p>Score: {{score}}</p>
+                                    <p>Date: {{date}}</p>
+                                </div>
+                                <span>{{result}}</span>
+                            </div>
+                            {{/each}}
+                            {{else}}
+                            <p>No matches recorded yet.</p>
+                            {{/if}}
+                        </div>
+                    </div>
+
+                    <div class="profile-right">
+                        <div class="widget">
+                            <h3 class="widget-heading">Practice History</h3>
+                            {{#if practices.length}}
+                            {{#each practices}}
+                            <div class="history-card">
+                                <div>
+                                    <h4>{{drill}}</h4>
+                                    <p>Duration: {{duration}} minutes</p>
+                                    <p>Accuracy: {{accuracy}}%</p>
+                                    <p>Date: {{date}}</p>
+                                </div>
+                            </div>
+                            {{/each}}
+                            {{else}}
+                            <p>No practice sessions recorded yet.</p>
+                            {{/if}}
+                        </div>
                     </div>
                 </div>
             </section>

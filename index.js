@@ -269,6 +269,22 @@ $(document).ready(function() {
         }
     });
 
+    $("#password-form").on("click", "#reset-pw-btn", function (event) {
+        const email = $("#email").val().trim();
+        const password = $("#password").val().trim();
+        const cpassword = $("#cpassword").val().trim();
+
+        if (email === "" || password === "" || cpassword === "") {
+            event.preventDefault();
+            alert("Please fill in all fields.");
+            return;
+        } else if (password !== cpassword) {
+            event.preventDefault();
+            alert("Passwords do not match.");
+            return;
+        }
+    });
+
     $("#reg-form").on("click", "#reg-btn", function (event) {
         const email = $("#email").val().trim();
         const password = $("#password").val().trim();
@@ -331,14 +347,40 @@ $(document).ready(function() {
     });
 
     //confirm delete
-    $("#confirmDeleteBtn").click(function() {
+    //confirm delete
+    $("#confirmDeleteBtn").click(function () {
 
         if ($("#deleteConfirmInput").val().trim() !== "CONFIRM") {
             return;
         }
 
-        //placeholder
-        window.location.href ="/register";
+        const uname = new URLSearchParams(window.location.search).get("uname") || (currentUser && currentUser.uname);
+        if (!uname) {
+            alert("Unable to identify logged-in user.");
+            return;
+        }
+
+        const deleteBtn = $(this);
+        deleteBtn.prop("disabled", true).text("Deleting...");
+
+        $.ajax({
+            url: "/settings/delete-account?uname=" + encodeURIComponent(uname),
+            type: "DELETE",
+            success: function (res) {
+                if (res.success) {
+                    localStorage.removeItem("rallyUser");
+                    alert("Your account has been permanently deleted.");
+                    window.location.href = "/register";
+                } else {
+                    alert(res.message || "Failed to delete account.");
+                    deleteBtn.prop("disabled", false).text("Delete Account");
+                }
+            },
+            error: function (xhr) {
+                alert(xhr.responseJSON?.message || "Failed to delete account.");
+                deleteBtn.prop("disabled", false).text("Delete Account");
+            }
+        });
     });
 
     //close when outside is clicked

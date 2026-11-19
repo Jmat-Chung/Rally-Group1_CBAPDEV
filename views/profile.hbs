@@ -220,15 +220,21 @@
                         <section class="widget">
                             <h3>Match Highlights</h3>
 
+                            {{#if latestMatch}}
                             <div class="highlight-card">
                                 <img src="./img/match.jpg" alt="Match Highlight">
 
                                 <div class="highlight-info">
-                                    <h4>Latest Match</h4>
-                                    <p>Friendly Match</p>
-                                    <span>Win • 11 - 7</span>
+                                    <h4>Latest Match vs. {{latestMatch.opponent}}</h4>
+                                    <p>{{latestMatch.formattedDate}}</p>
+                                    <span>{{latestMatch.result}} • {{latestMatch.score}}</span>
                                 </div>
                             </div>
+                            {{else}}
+                            <p style="color: var(--color-text-muted); font-size: 13px; padding: 8px 0;">
+                                No matches recorded yet. Log a match in the Statistics tab to see your latest highlight!
+                            </p>
+                            {{/if}}
                         </section>
 
                         <section class="posts-section">

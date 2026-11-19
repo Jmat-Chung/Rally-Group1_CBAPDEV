@@ -58,6 +58,10 @@
                 <p style="color: #e63946; font-weight: 600; margin-bottom: 12px;">{{error}}</p>
                 {{/if}}
 
+                {{#if success}}
+                <p style="color: #16a34a; font-weight: 600; margin-bottom: 12px;">{{success}}</p>
+                {{/if}}
+
                 <form id="login-form" class="login-register-form" action="/login" method="POST">
                     <div class="form-group">
                         <label for="email" class="input-label">Email Address</label>

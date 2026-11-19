@@ -20,6 +20,9 @@ const app = express();
 app.get('/login', loginController.getLogin);
 app.post('/login', loginController.postLogin);
 
+app.get('/password', loginController.getPassword);
+app.post('/password', loginController.postPassword);
+
 app.get('/register', registerController.getRegister);
 app.post('/register', registerController.postRegister);
 
@@ -31,6 +34,7 @@ app.get('/community', communityController.getCommunity);
 app.get('/lessons', lessonsController.getLessons);
 
 app.get('/settings', settingsController.getSettings);
+app.delete('/settings/delete-account', settingsController.deleteAccount);
 app.get('/profile', profileController.getProfile);
 app.post('/update-pfp', profileController.updatePfp);
 

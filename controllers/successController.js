@@ -46,6 +46,12 @@ const successController = {
                 console.error("Error retrieving posts:", err);
             }
 
+            const matches = await db.findMany(
+                'matches',
+                { uname: uname },
+                { date: -1 }
+            ) || [];
+
             const friends = Array.isArray(user.friends) ? user.friends : [];
             const requestSent = Array.isArray(user.requestSent) ? user.requestSent : [];
             const requestReceived = Array.isArray(user.requestReceived) ? user.requestReceived : [];
@@ -56,9 +62,9 @@ const successController = {
                 uname: uname,
                 pfp: user.pfp || '/img/pfps/jmat.jpg',
                 rating: user.rating,
-                matchCount: user.matchCount || 0,
-                matchWin: user.matchWin || 0,
-                matchLose: user.matchLose || 0,
+                matchCount: matches.length,
+                matchWin: matches.filter(match => match.result === 'Win').length,
+                matchLose: matches.filter(match => match.result === 'Loss').length,
                 posts: posts,
                 drafts: drafts,
                 postCount: postCount,

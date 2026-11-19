@@ -154,44 +154,100 @@ const searchController = {
 
 	// starting here old code not part of shin's experiment
 
-	getViewProfile: async function (request, response){
+	getViewProfile: async function (request, response) {
 		var currentUname = request.query.current;
 		var targetUname = request.query.uname;
 
-		if(!targetUname || !currentUname){
+		if (!targetUname || !currentUname) {
 			return response.redirect('/login');
 		}
-		try {
 
-			const currentUser = await db.findOne('users', { uname: currentUname }); 
+		if (targetUname === currentUname) {
+			return response.redirect('/profile?uname=' + encodeURIComponent(currentUname));
+		}
+
+		try {
+			const currentUser = await db.findOne('users', { uname: currentUname });
 			const targetUser = await db.findOne('users', { uname: targetUname });
 
-			if(!targetUser || !currentUser){
+			if (!targetUser || !currentUser) {
 				return response.redirect('/index');
 			}
 
-			const targetProfile = targetUser.toObject ? targetUser.toObject() : targetUser;
+			const normalizePath = (p, fallback) => {
+				if (!p) return fallback;
+				if (p.startsWith('/') || p.startsWith('data:') || p.startsWith('http')) return p;
+				return '/' + p;
+			};
+
+			const targetProfile = targetUser.toObject ? targetUser.toObject() : { ...targetUser };
+			targetProfile.fname = targetUser.fname || targetUser.fName || '';
+			targetProfile.lname = targetUser.lname || targetUser.lName || '';
+			targetProfile.pfp = normalizePath(targetUser.pfp, '/img/pfps/jmat.jpg');
+
 			const friendsCount = targetUser.friends ? targetUser.friends.length : 0;
 			const requestReceivedCount = targetUser.requestReceived ? targetUser.requestReceived.length : 0;
 			const requestSentCount = targetUser.requestSent ? targetUser.requestSent.length : 0;
-			const targetPosts = await db.findMany('posts', { uname:targetUname }) || [];
+
+			const targetPosts = await db.findMany(
+				'posts',
+				{
+					uname: targetUname,
+					isDraft: { $ne: true },
+					isDeleted: { $ne: true }
+				},
+				{ postTime: -1 }
+			) || [];
+
+			const matches = await db.findMany(
+				'matches',
+				{ uname: targetUname },
+				{ date: -1, _id: -1 }
+			) || [];
+
+			const practices = await db.findMany(
+				'practices',
+				{ uname: targetUname },
+				{ date: -1 }
+			) || [];
+
+			const latestMatch = matches.length > 0
+				? {
+					...matches[0],
+					formattedDate: matches[0].date
+						? new Date(matches[0].date).toLocaleDateString('en-US', {
+							month: 'short',
+							day: 'numeric',
+							year: 'numeric'
+						})
+						: ''
+				}
+				: null;
 
 			targetProfile.postCount = targetPosts.length;
 			targetProfile.followerCount = friendsCount + requestReceivedCount;
 			targetProfile.followingCount = friendsCount + requestSentCount;
 			targetProfile.posts = targetPosts;
 
+			targetProfile.matches = matches;
+			targetProfile.practices = practices;
+			targetProfile.matchCount = matches.length;
+			targetProfile.matchWin = matches.filter(m => m.result === 'Win').length;
+			targetProfile.matchLose = matches.filter(m => m.result === 'Loss').length;
+			targetProfile.latestMatch = latestMatch;
+
 			targetProfile.isFriend = currentUser.friends && currentUser.friends.includes(targetUser.uname);
 			targetProfile.isRequested = currentUser.requestSent && currentUser.requestSent.includes(targetUser.uname);
+			targetProfile.hasReceivedRequest = currentUser.requestReceived && currentUser.requestReceived.includes(targetUser.uname);
 
 			targetProfile.currentUser = {
 				uname: currentUser.uname,
-				fname: currentUser.fname,
-				lname: currentUser.lname, 
-				pfp: currentUser.pfp || 'img/pfps/jmat.jpg'
+				fname: currentUser.fname || currentUser.fName || '',
+				lname: currentUser.lname || currentUser.lName || '',
+				pfp: normalizePath(currentUser.pfp, '/img/pfps/jmat.jpg')
 			};
 
-			response.render('viewProfile', targetProfile)
+			response.render('viewProfile', targetProfile);
 
 		} catch (err) {
 			console.error('Error viewing profile:', err);

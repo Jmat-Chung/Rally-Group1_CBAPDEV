@@ -42,8 +42,21 @@ const profileController = {
             const matches = await db.findMany(
                 'matches',
                 { uname: username },
-                { date: -1 }
-            );
+                { date: -1, _id: -1 }
+            ) || [];
+
+            const latestMatch = matches.length > 0
+                ? {
+                    ...matches[0],
+                    formattedDate: matches[0].date
+                        ? new Date(matches[0].date).toLocaleDateString('en-US', {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric'
+                        })
+                        : ''
+                }
+                : null;
 
             // Retrieve user's practice records
             const practices = await db.findMany(
@@ -72,6 +85,7 @@ const profileController = {
                 matchCount: matches.length,
                 matchWin: matches.filter(match => match.result === 'Win').length,
                 matchLose: matches.filter(match => match.result === 'Loss').length,
+                latestMatch: latestMatch,
 
                 matches: matches,
                 practices: practices,

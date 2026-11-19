@@ -148,5 +148,20 @@
             </main>
         </div>
     </div>
+    <!-- Delete Account Confirmation Modal -->
+    <div id="deleteConfirmModal" class="settings-confirm-overlay">
+        <div class="settings-confirm-box">
+            <h3>Delete Account</h3>
+            <p>
+                This action is permanent and will remove your profile, posts, match history, and messages.
+                Type <strong>CONFIRM</strong> below to proceed.
+            </p>
+            <input type="text" id="deleteConfirmInput" placeholder="Type CONFIRM" autocomplete="off" />
+            <div class="settings-confirm-actions">
+                <button type="button" id="cancelDeleteBtn" class="confirm-cancel-btn">Cancel</button>
+                <button type="button" id="confirmDeleteBtn" class="confirm-delete-btn" disabled>Delete Account</button>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
