@@ -160,19 +160,27 @@
                         </div>
                     </header>
                     <div class="posts-scroll-feed">
+                        {{#each communityPosts}}
                         <article class="post">
                             <div class="post-info">
-                                <span class="post-author">@jmat_chung</span>
-                                <span class="post-time">15 minutes ago</span>
+                                <span class="post-author">@{{this.uname}}</span>
+                                <div class="community-post-label">
+                                    <i class="icon-groups"></i>
+                                    Posted in {{this.communityName}}
+                                </div>
+                                <span class="post-time">{{this.postTime}}</span>
                             </div>
-                            <h3 class="post-title">SAMPLE POST, HARDCODED</h3>
-                            <p>jejemats</p>
+                            <h3 class="post-title">{{this.postTitle}}</h3>
+                            <p class="post-description">{{this.postCaption}}</p>
                             <div class="post-actions">
-                                <span>1 Comment</span>
-                                <span>2 Likes</span>
+                                <span>{{#if this.comments}}{{this.comments.length}}{{else}}0{{/if}} Comments</span>
+                                <span>{{#if this.likes}}{{this.likes.length}}{{else}}0{{/if}} Likes</span>
                                 <span>Share</span>
                             </div>
                         </article>
+                        {{else}}
+                        <p class="middle-panel-liltext">No posts in this community yet.</p>
+                        {{/each}}
                     </div>
                 </main>
 
@@ -261,28 +269,32 @@
                 </div>
                 {{/if}}
 
-                <div class="posts-scroll-feed">
-                    <article class="post">
-                        <div class="post-info">
-                            <span class="post-author">@jmat_chung</span>
-                            <span class="post-time">15 minutes ago</span>
+            <div class="posts-scroll-feed">
+                {{#each communityPosts}}
+                <article class="post">
+                    <div class="post-info">
+                        <span class="post-author">@{{this.uname}}</span>
+                        <span class="post-time">{{this.postTime}}</span>
+                    </div>
+                    <h3 class="post-title">{{this.postTitle}}</h3>
+                    <p class="post-description">{{this.postCaption}}</p>
+                    <div class="post-actions">
+                        <span>{{#if this.comments}}{{this.comments.length}}{{else}}0{{/if}} Comments</span>
+                        <span>{{#if this.likes}}{{this.likes.length}}{{else}}0{{/if}} Likes</span>
+                        <span>Share</span>
+                    </div>
+                    <div class="post-top-comment">
+                        <div class="top-comment-header">
+                            <span class="top-comment-author">@zechiengpagkain</span>
+                            <span class="top-comment-time">3 min ago</span>
                         </div>
-                        <h3 class="post-title">SAMPLE POST, HARDCODED</h3>
-                        <p>jejemats</p>
-                        <div class="post-actions">
-                            <span>1 Comment</span>
-                            <span>2 Likes</span>
-                            <span>Share</span>
-                        </div>
-                        <div class="post-top-comment">
-                            <div class="top-comment-header">
-                                <span class="top-comment-author">@zechiengpagkain</span>
-                                <span class="top-comment-time">3 min ago</span>
-                            </div>
-                            <p class="top-comment-body">omsim</p>
-                        </div>
-                    </article>
-                </div>
+                        <p class="top-comment-body">omsim</p>
+                    </div>
+                </article>
+                {{else}}
+                <p class="middle-panel-liltext">No posts in this community yet.</p>
+                {{/each}}
+            </div>
             </main>
 
             <aside class="right-panel">

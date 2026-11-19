@@ -165,6 +165,13 @@
                                 <span class="post-author">@{{uname}}</span>
                                 <span class="post-time">{{postTime}}</span>
 
+                                {{#if communityName}}
+                                <div class="community-post-label">
+                                    <i class="icon-groups"></i>
+                                    Posted in {{communityName}}
+                                </div>
+                                {{/if}}
+
                                 {{#if isOwner}}
                                 <div class="post-controls">
                                     <button type="button" class="edit-post-btn">Edit</button>

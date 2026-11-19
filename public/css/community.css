@@ -392,3 +392,16 @@
     flex-direction: column;
     gap: 10px;
 }
+
+.community-post-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #0f5233;
+    background-color: #e6f4ed;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 5px;
+}

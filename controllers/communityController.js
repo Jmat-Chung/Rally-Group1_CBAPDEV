@@ -1,5 +1,6 @@
 const db = require('../models/db.js');
 const Community = require('../models/communityModel.js');
+const Post = require('../models/postModel.js');
 
 const communityController = {
 
@@ -73,7 +74,9 @@ const communityController = {
                         isAdmin: foundComm.admin === currentUname,
                         isMember: isMember,
                     };
-                    communityPosts = foundComm.posts || [];
+                    communityPosts = (foundComm.posts || []).map(post => ({...post.toObject(),
+                        communityName: foundComm.communityName
+                    }));
                 }
             }
 
