@@ -26,7 +26,8 @@ const successController = {
             try {
                 const rawPosts = await Post.find({
                     isDraft: { $ne: true },
-                    isDeleted: { $ne: true }
+                    isDeleted: { $ne: true },
+                    $or: [{ community: { $exists: false } }, { community: null }, { community: "" }]
                 }).sort({ postTime: -1 }).lean();
 
                 postCount = rawPosts.filter(post => post.uname === uname).length;
@@ -52,6 +53,43 @@ const successController = {
                 { date: -1 }
             ) || [];
 
+            // 1. Average Drill Accuracy from practices collection
+            const practices = await db.findMany(
+                'practices',
+                { uname: uname },
+                { date: -1 }
+            ) || [];
+
+            const practiceCount = practices.length;
+            let avgDrillAccuracy = 0;
+            if (practiceCount > 0) {
+                const totalAccuracy = practices.reduce((sum, p) => sum + (Number(p.accuracy) || 0), 0);
+                avgDrillAccuracy = Math.round(totalAccuracy / practiceCount);
+            }
+
+            let drillAccuracyMessage = 'Log a practice session in your Profile to start tracking drill accuracy!';
+            if (practiceCount > 0) {
+                if (avgDrillAccuracy >= 85) {
+                    drillAccuracyMessage = `Sharpshooter! Averaging ${avgDrillAccuracy}% across ${practiceCount} drill session${practiceCount > 1 ? 's' : ''}.`;
+                } else if (avgDrillAccuracy >= 65) {
+                    drillAccuracyMessage = `Solid consistency across ${practiceCount} drill session${practiceCount > 1 ? 's' : ''}. Push toward 85%!`;
+                } else {
+                    drillAccuracyMessage = `Keep drilling! Recorded ${practiceCount} session${practiceCount > 1 ? 's' : ''} so far—focus on control.`;
+                }
+            }
+
+            // 2. Lessons Finished from user.lessonProgress
+            const lessonKeys = ['lesson1', 'lesson2', 'lesson3', 'lesson4', 'lesson5'];
+            const lessonProgress = user.lessonProgress || {};
+            const lessonsCompleted = lessonKeys.filter(k => (Number(lessonProgress[k]) || 0) >= 4).length;
+            const totalLessons = lessonKeys.length;
+            const lessonsPercent = Math.round((lessonsCompleted / totalLessons) * 100);
+
+            const matchCount = matches.length;
+            const matchWin = matches.filter(match => match.result === 'Win').length;
+            const matchLose = matches.filter(match => match.result === 'Loss').length;
+            const winRate = matchCount > 0 ? Math.round((matchWin / matchCount) * 100) : 0;
+
             const friends = Array.isArray(user.friends) ? user.friends : [];
             const requestSent = Array.isArray(user.requestSent) ? user.requestSent : [];
             const requestReceived = Array.isArray(user.requestReceived) ? user.requestReceived : [];
@@ -62,9 +100,19 @@ const successController = {
                 uname: uname,
                 pfp: user.pfp || '/img/pfps/jmat.jpg',
                 rating: user.rating,
-                matchCount: matches.length,
-                matchWin: matches.filter(match => match.result === 'Win').length,
-                matchLose: matches.filter(match => match.result === 'Loss').length,
+                matchCount: matchCount,
+                matchWin: matchWin,
+                matchLose: matchLose,
+                winRate: winRate,
+
+                // Dynamic Journey & Progress metrics
+                avgDrillAccuracy: avgDrillAccuracy,
+                practiceCount: practiceCount,
+                drillAccuracyMessage: drillAccuracyMessage,
+                lessonsCompleted: lessonsCompleted,
+                totalLessons: totalLessons,
+                lessonsPercent: lessonsPercent,
+
                 posts: posts,
                 drafts: drafts,
                 postCount: postCount,

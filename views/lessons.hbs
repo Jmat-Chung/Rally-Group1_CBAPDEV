@@ -91,10 +91,9 @@
                         </div>
                         <div class="mastery-score-row">
                             <div class="score-display">
-                                <span class="score-large">1</span>
+                                <span class="score-large" id="overallMasteryCount">{{#if completedCount}}{{completedCount}}{{else}}0{{/if}}</span>
                                 <span class="score-total">/5 completed</span>
                             </div>
-
                         </div>
 
                     </div>
@@ -113,140 +112,146 @@
                     <div class="curriculum-card-grid">
 
                         <!-- Lesson 1: Introduction to Pickleball -->
-                        <article class="curriculum-card">
+                        <article class="curriculum-card" data-lesson="lesson1" data-max-chapter="{{lessons.lesson1.maxChapter}}">
                             <div class="curriculum-media-wrapper">
                                 <img src="./img/lesson_pics/Intro.png" alt="Introduction to Pickleball" class="curriculum-card-img">
+                                {{#if lessons.lesson1.isCompleted}}
                                 <span class="status-badge completed-badge">✓ COMPLETED</span>
-
+                                {{else if lessons.lesson1.isInProgress}}
+                                <span class="status-badge progress-badge">IN PROGRESS</span>
+                                {{else}}
+                                <span class="status-badge progress-badge">NOT STARTED</span>
+                                {{/if}}
                             </div>
                             <div class="curriculum-card-content">
-
                                 <h3 class="curriculum-title">Introduction to Pickleball</h3>
                                 <p class="curriculum-desc">Learn the basics of pickleball, including non-volley zone rules, equipment, and fundamental scoring techniques.</p>
                                 <div class="curriculum-progress-block">
                                     <div class="progress-info-row">
-                                        <span class="progress-text-highlight">100% Mastered</span>
+                                        <span class="progress-text-highlight">{{lessons.lesson1.percent}}% Completed</span>
                                     </div>
                                     <div class="curriculum-progress-track">
-                                        <div class="curriculum-progress-fill" style="width: 100%;"></div>
+                                        <div class="curriculum-progress-fill" style="width: {{lessons.lesson1.percent}}%;"></div>
                                     </div>
                                 </div>
-                                <!-- Lesson 1 Card Button -->
-                                <button class="card-btn secondary-card-btn open-modal-btn" data-target="#modal-lesson-1">
-                                    ▶ Review Lesson
+                                <button class="card-btn {{#if lessons.lesson1.isCompleted}}secondary-card-btn{{else}}outline-card-btn{{/if}} open-modal-btn" data-target="#modal-lesson-1" data-lesson="lesson1">
+                                    {{#if lessons.lesson1.isCompleted}}▶ Review Lesson{{else if lessons.lesson1.isInProgress}}▶ Continue Lesson{{else}}▶ Start Lesson{{/if}}
                                 </button>
                             </div>
                         </article>
 
-
-
-
-
                         <!-- Lesson 2: Serving Techniques -->
-                        <article class="curriculum-card">
+                        <article class="curriculum-card" data-lesson="lesson2" data-max-chapter="{{lessons.lesson2.maxChapter}}">
                             <div class="curriculum-media-wrapper">
                                 <img src="./img/lesson_pics/Serving.png" alt="Serving Techniques" class="curriculum-card-img">
+                                {{#if lessons.lesson2.isCompleted}}
+                                <span class="status-badge completed-badge">✓ COMPLETED</span>
+                                {{else if lessons.lesson2.isInProgress}}
                                 <span class="status-badge progress-badge">IN PROGRESS</span>
-
+                                {{else}}
+                                <span class="status-badge progress-badge">NOT STARTED</span>
+                                {{/if}}
                             </div>
                             <div class="curriculum-card-content">
-
                                 <h3 class="curriculum-title">Serving Techniques</h3>
                                 <p class="curriculum-desc">Learn the proper techniques for serving in pickleball, including underhand mechanics and deep serves.</p>
                                 <div class="curriculum-progress-block">
                                     <div class="progress-info-row">
-                                        <span class="progress-text-highlight">40% Completed</span>
-
+                                        <span class="progress-text-highlight">{{lessons.lesson2.percent}}% Completed</span>
                                     </div>
                                     <div class="curriculum-progress-track">
-                                        <div class="curriculum-progress-fill" style="width: 40%;"></div>
+                                        <div class="curriculum-progress-fill" style="width: {{lessons.lesson2.percent}}%;"></div>
                                     </div>
                                 </div>
-
-                                <!-- Lesson 2 Card Button -->
-                                <button class="card-btn outline-card-btn open-modal-btn" data-target="#modal-lesson-2">
-                                    ▶ Start Lesson
+                                <button class="card-btn {{#if lessons.lesson2.isCompleted}}secondary-card-btn{{else}}outline-card-btn{{/if}} open-modal-btn" data-target="#modal-lesson-2" data-lesson="lesson2">
+                                    {{#if lessons.lesson2.isCompleted}}▶ Review Lesson{{else if lessons.lesson2.isInProgress}}▶ Continue Lesson{{else}}▶ Start Lesson{{/if}}
                                 </button>
                             </div>
                         </article>
 
                         <!-- Lesson 3: Returning the Ball -->
-                        <article class="curriculum-card">
+                        <article class="curriculum-card" data-lesson="lesson3" data-max-chapter="{{lessons.lesson3.maxChapter}}">
                             <div class="curriculum-media-wrapper">
                                 <img src="./img/lesson_pics/Return.png" alt="Returning the Ball" class="curriculum-card-img">
-                                <span class="status-badge progress-badge">NOT FINISHED</span>
-
+                                {{#if lessons.lesson3.isCompleted}}
+                                <span class="status-badge completed-badge">✓ COMPLETED</span>
+                                {{else if lessons.lesson3.isInProgress}}
+                                <span class="status-badge progress-badge">IN PROGRESS</span>
+                                {{else}}
+                                <span class="status-badge progress-badge">NOT STARTED</span>
+                                {{/if}}
                             </div>
                             <div class="curriculum-card-content">
-
                                 <h3 class="curriculum-title">Returning the Ball</h3>
                                 <p class="curriculum-desc">Learn the proper techniques for returning the ball, court positioning after serve, and deep baseline placement.</p>
                                 <div class="curriculum-progress-block">
                                     <div class="progress-info-row">
-                                        <span>Not Started</span>
-
+                                        <span class="progress-text-highlight">{{lessons.lesson3.percent}}% Completed</span>
                                     </div>
                                     <div class="curriculum-progress-track">
-                                        <div class="curriculum-progress-fill" style="width: 0%;"></div>
+                                        <div class="curriculum-progress-fill" style="width: {{lessons.lesson3.percent}}%;"></div>
                                     </div>
                                 </div>
-                                <!-- Lesson 3 Card Button -->
-                                <button class="card-btn outline-card-btn open-modal-btn" data-target="#modal-lesson-3">
-                                    ▶ Start Lesson
+                                <button class="card-btn {{#if lessons.lesson3.isCompleted}}secondary-card-btn{{else}}outline-card-btn{{/if}} open-modal-btn" data-target="#modal-lesson-3" data-lesson="lesson3">
+                                    {{#if lessons.lesson3.isCompleted}}▶ Review Lesson{{else if lessons.lesson3.isInProgress}}▶ Continue Lesson{{else}}▶ Start Lesson{{/if}}
                                 </button>
                             </div>
                         </article>
 
                         <!-- Lesson 4: Forehand Shots -->
-                        <article class="curriculum-card">
+                        <article class="curriculum-card" data-lesson="lesson4" data-max-chapter="{{lessons.lesson4.maxChapter}}">
                             <div class="curriculum-media-wrapper">
                                 <img src="./img/lesson_pics/ForehandsDinks.png" alt="Forehand Shots" class="curriculum-card-img">
-                                <span class="status-badge progress-badge">NOT FINISHED</span>
-
+                                {{#if lessons.lesson4.isCompleted}}
+                                <span class="status-badge completed-badge">✓ COMPLETED</span>
+                                {{else if lessons.lesson4.isInProgress}}
+                                <span class="status-badge progress-badge">IN PROGRESS</span>
+                                {{else}}
+                                <span class="status-badge progress-badge">NOT STARTED</span>
+                                {{/if}}
                             </div>
                             <div class="curriculum-card-content">
-
                                 <h3 class="curriculum-title">Forehand Shots</h3>
                                 <p class="curriculum-desc">Learn the proper techniques for executing forehand shots, top-spin drives, and kitchen-line control.</p>
                                 <div class="curriculum-progress-block">
                                     <div class="progress-info-row">
-                                        <span>Not Started</span>
-
+                                        <span class="progress-text-highlight">{{lessons.lesson4.percent}}% Completed</span>
                                     </div>
                                     <div class="curriculum-progress-track">
-                                        <div class="curriculum-progress-fill" style="width: 0%;"></div>
+                                        <div class="curriculum-progress-fill" style="width: {{lessons.lesson4.percent}}%;"></div>
                                     </div>
                                 </div>
-                                <!-- Lesson 4 Card Button -->
-                                <button class="card-btn outline-card-btn open-modal-btn" data-target="#modal-lesson-4">
-                                    ▶ Start Lesson
+                                <button class="card-btn {{#if lessons.lesson4.isCompleted}}secondary-card-btn{{else}}outline-card-btn{{/if}} open-modal-btn" data-target="#modal-lesson-4" data-lesson="lesson4">
+                                    {{#if lessons.lesson4.isCompleted}}▶ Review Lesson{{else if lessons.lesson4.isInProgress}}▶ Continue Lesson{{else}}▶ Start Lesson{{/if}}
                                 </button>
                             </div>
                         </article>
 
                         <!-- Lesson 5: Backhand Shots -->
-                        <article class="curriculum-card">
+                        <article class="curriculum-card" data-lesson="lesson5" data-max-chapter="{{lessons.lesson5.maxChapter}}">
                             <div class="curriculum-media-wrapper">
                                 <img src="./img/lesson_pics/BackhandReset.png" alt="Backhand Shots" class="curriculum-card-img">
-                                <span class="status-badge progress-badge">NOT FINISHED</span>
-
+                                {{#if lessons.lesson5.isCompleted}}
+                                <span class="status-badge completed-badge">✓ COMPLETED</span>
+                                {{else if lessons.lesson5.isInProgress}}
+                                <span class="status-badge progress-badge">IN PROGRESS</span>
+                                {{else}}
+                                <span class="status-badge progress-badge">NOT STARTED</span>
+                                {{/if}}
                             </div>
                             <div class="curriculum-card-content">
-
                                 <h3 class="curriculum-title">Backhand Shots</h3>
                                 <p class="curriculum-desc">Learn the proper techniques for executing backhand shots, two-handed resets, and soft kitchen drops.</p>
                                 <div class="curriculum-progress-block">
                                     <div class="progress-info-row">
-                                        <span>Not Started</span>
-
+                                        <span class="progress-text-highlight">{{lessons.lesson5.percent}}% Completed</span>
                                     </div>
                                     <div class="curriculum-progress-track">
-                                        <div class="curriculum-progress-fill" style="width: 0%;"></div>
+                                        <div class="curriculum-progress-fill" style="width: {{lessons.lesson5.percent}}%;"></div>
                                     </div>
                                 </div>
-                                <!-- Lesson 5 Card Button -->
-                                <button class="card-btn outline-card-btn open-modal-btn" data-target="#modal-lesson-5">
-                                    ▶ Start Lesson
+                                <button class="card-btn {{#if lessons.lesson5.isCompleted}}secondary-card-btn{{else}}outline-card-btn{{/if}} open-modal-btn" data-target="#modal-lesson-5" data-lesson="lesson5">
+                                    {{#if lessons.lesson5.isCompleted}}▶ Review Lesson{{else if lessons.lesson5.isInProgress}}▶ Continue Lesson{{else}}▶ Start Lesson{{/if}}
                                 </button>
                             </div>
                         </article>
@@ -258,175 +263,364 @@
 
     </div>
     <!-- Lesson Modal Popup -->
-    <!-- Lesson 1 Popup: Introduction -->
-    <div id="modal-lesson-1" class="share-modal">
+    <!-- Lesson 1 Popup: Introduction to Pickleball -->
+    <div id="modal-lesson-1" class="share-modal lesson-chapter-modal" data-lesson="lesson1" data-current-chapter="1">
         <div class="share-modal-content lesson-modal-content">
             <button class="share-close">&times;</button>
-
-            
-
+            <div class="lesson-chapter-indicator" style="font-size: 12px; font-weight: 700; color: #16a34a; margin-bottom: 4px;">CHAPTER 1 OF 4</div>
             <h2 class="lesson-modal-title">Lesson 1: Introduction to Pickleball</h2>
 
-            <div class="lesson-section">
-                <h3>Overview &amp; Rules</h3>
-                <p>Pickleball combines elements of tennis, badminton, and ping-pong. Key fundamentals include the Non-Volley Zone (the "Kitchen") rules, the two-bounce rule, and basic underhand serving mechanics.</p>
+            <!-- Chapter 1: Intro & What to Expect -->
+            <div class="lesson-chapter-pane" data-chapter="1">
+                <div class="lesson-section">
+                    <h3>Chapter 1: Introduction &amp; What You Will Learn</h3>
+                    <p>Welcome to Pickleball! Combining elements of tennis, badminton, and ping-pong, pickleball is fast-paced, strategic, and easy to pick up.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>What to Expect in This Lesson</h3>
+                    <ul class="lesson-tips-list">
+                        <li>Court layout and Non-Volley Zone ("The Kitchen") boundaries.</li>
+                        <li>The two-bounce rule and official rally scoring flow.</li>
+                        <li>Ready-position fundamentals to build consistency from day one.</li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="lesson-section">
-                <h3>Pro Tips</h3>
-                <ul class="lesson-tips-list">
-                    <li>Keep your paddle high in a neutral ready position at all times.</li>
-                    <li>Focus on control over raw power when starting out.</li>
-                    <li>Get comfortable moving up toward the kitchen line quickly.</li>
-                </ul>
+            <!-- Chapter 2: Video -->
+            <div class="lesson-chapter-pane" data-chapter="2" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 2: Video Walkthrough</h3>
+                    <video controls style="width: 100%; height: 220px; border-radius: 10px; object-fit: cover; margin-top: 8px;">
+                        <source src="./mp4/Introduction.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <p style="margin-top: 8px; font-size: 13px; color: #64748b;">Watch how rallies begin, how players respect the two-bounce rule, and how court positioning shifts toward the kitchen line.</p>
+                </div>
             </div>
 
-            <div class="lesson-section">
-                <h3>When to Apply</h3>
-                <p>Apply these core fundamentals continuously during every rally to maintain court awareness and proper scoring flow.</p>
+            <!-- Chapter 3: How to Perform & Things to Remember -->
+            <div class="lesson-chapter-pane" data-chapter="3" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 3: Core Rules &amp; How to Perform</h3>
+                    <p>Every point begins with an underhand serve diagonally across the court. Both the return of serve and the serving team's third shot must bounce once before either side can volley out of the air.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>Things to Remember</h3>
+                    <ul class="lesson-tips-list">
+                        <li>Keep your paddle up in front of your chest in a neutral ready position.</li>
+                        <li>Never step on or inside the 7-foot Non-Volley Zone line when hitting a volley.</li>
+                        <li>Call out the three-number score (Your Score – Opponent Score – Server #) before serving.</li>
+                    </ul>
+                </div>
             </div>
 
-            
+            <!-- Chapter 4: When to Apply & Skill Variations -->
+            <div class="lesson-chapter-pane" data-chapter="4" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 4: When to Apply &amp; Skill Levels</h3>
+                    <p>Apply court positioning and the two-bounce rule on every single point to prevent unforced faults and take control of the net.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>Beginner vs. Advanced Approach</h3>
+                    <ul class="lesson-tips-list">
+                        <li><strong>Beginner Focus:</strong> Prioritize keeping the ball in play deep down the middle and avoiding kitchen foot-faults.</li>
+                        <li><strong>Advanced Focus:</strong> Transition to the kitchen line immediately after the return to lock opponents at the baseline.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lesson-chapter-nav" style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+                <button type="button" class="card-btn outline-card-btn prev-chapter-btn" style="width: auto; padding: 8px 16px;" disabled>← Previous Chapter</button>
+                <button type="button" class="card-btn secondary-card-btn next-chapter-btn" style="width: auto; padding: 8px 16px;">Next Chapter →</button>
+            </div>
         </div>
     </div>
 
     <!-- Lesson 2 Popup: Serving Techniques -->
-    <div id="modal-lesson-2" class="share-modal">
+    <div id="modal-lesson-2" class="share-modal lesson-chapter-modal" data-lesson="lesson2" data-current-chapter="1">
         <div class="share-modal-content lesson-modal-content">
             <button class="share-close">&times;</button>
-
-            <video controls style="width: 100%; height: 200px; border-radius: 10px; object-fit: cover;">
-                <source src="./mp4/ServeLesson.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-
+            <div class="lesson-chapter-indicator" style="font-size: 12px; font-weight: 700; color: #16a34a; margin-bottom: 4px;">CHAPTER 1 OF 4</div>
             <h2 class="lesson-modal-title">Lesson 2: Serving Techniques</h2>
 
-            <div class="lesson-section">
-                <h3>Technique Execution</h3>
-                <p>Perform an underhand stroke with an upward arc, making contact below the waist. Keep your stroke smooth and finish with a full follow-through past your opposite shoulder.</p>
+            <!-- Chapter 1: Intro & What to Expect -->
+            <div class="lesson-chapter-pane" data-chapter="1">
+                <div class="lesson-section">
+                    <h3>Chapter 1: Introduction &amp; What You Will Learn</h3>
+                    <p>A reliable, deep serve sets the tone for the entire rally. Since you can only score points while serving, mastering legal underhand mechanics is essential.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>What to Expect in This Lesson</h3>
+                    <ul class="lesson-tips-list">
+                        <li>Official underhand serve rules (waist height and upward paddle arc).</li>
+                        <li>POV video breakdown of proper weight transfer and follow-through.</li>
+                        <li>Depth placement strategies and beginner-to-advanced serve variations.</li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="lesson-section">
-                <h3>Pro Tips</h3>
-                <ul class="lesson-tips-list">
-                    <li>Aim deep into the opponent’s court to push them back behind the baseline.</li>
-                    <li>Prioritize serve consistency and depth over maximum speed or heavy spin.</li>
-                    <li>Keep your feet set firmly behind the baseline before initiating movement.</li>
-                </ul>
+            <!-- Chapter 2: Video -->
+            <div class="lesson-chapter-pane" data-chapter="2" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 2: Video Demonstration</h3>
+                    <video controls style="width: 100%; height: 220px; border-radius: 10px; object-fit: cover; margin-top: 8px;">
+                        <source src="./mp4/ServeLesson.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
             </div>
 
-            <div class="lesson-section">
-                <h3>When to Use</h3>
-                <p>Use deep serves to open every point you serve, giving your side the strategic positioning advantage early in the point.</p>
+            <!-- Chapter 3: How to Perform & Things to Remember -->
+            <div class="lesson-chapter-pane" data-chapter="3" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 3: How to Perform the Serve</h3>
+                    <p>Stand behind the baseline with feet shoulder-width apart. Drop the ball cleanly, swing your paddle in a smooth low-to-high arc below your waist, and finish past your opposite shoulder.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>Things to Remember</h3>
+                    <ul class="lesson-tips-list">
+                        <li>Aim deep into the back third of the opponent’s service box.</li>
+                        <li>Keep at least one foot behind the baseline until after paddle contact.</li>
+                        <li>Prioritize 95%+ serve consistency over maximum power.</li>
+                    </ul>
+                </div>
             </div>
 
-           
+            <!-- Chapter 4: When to Apply & Skill Variations -->
+            <div class="lesson-chapter-pane" data-chapter="4" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 4: When to Apply &amp; Skill Variations</h3>
+                    <p>Use deep serves on every service turn to push returners behind their baseline, making their third-shot transition harder.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>Beginner vs. Advanced Versions</h3>
+                    <ul class="lesson-tips-list">
+                        <li><strong>Beginner Version:</strong> Flat, high-clearance underhand push aimed safely at the center of the service box.</li>
+                        <li><strong>Advanced Version:</strong> Heavy topspin drive serve aimed at the opponent's backhand corner to force a weak short return.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="lesson-chapter-nav" style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+                <button type="button" class="card-btn outline-card-btn prev-chapter-btn" style="width: auto; padding: 8px 16px;" disabled>← Previous Chapter</button>
+                <button type="button" class="card-btn secondary-card-btn next-chapter-btn" style="width: auto; padding: 8px 16px;">Next Chapter →</button>
+            </div>
         </div>
     </div>
 
     <!-- Lesson 3 Popup: Returning the Ball -->
-    <div id="modal-lesson-3" class="share-modal">
+    <div id="modal-lesson-3" class="share-modal lesson-chapter-modal" data-lesson="lesson3" data-current-chapter="1">
         <div class="share-modal-content lesson-modal-content">
             <button class="share-close">&times;</button>
-
-            <video controls style="width: 100%; height: 200px; border-radius: 10px; object-fit: cover;">
-                <source src="./mp4/ReturnLesson.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-
+            <div class="lesson-chapter-indicator" style="font-size: 12px; font-weight: 700; color: #16a34a; margin-bottom: 4px;">CHAPTER 1 OF 4</div>
             <h2 class="lesson-modal-title">Lesson 3: Returning the Ball</h2>
 
-            <div class="lesson-section">
-                <h3>Technique Execution</h3>
-                <p>Stand slightly behind the baseline to receive. Strike the ball with a compact stroke, aiming deep toward the opponent's baseline, and immediately advance toward the kitchen line.</p>
+            <!-- Chapter 1: Intro & What to Expect -->
+            <div class="lesson-chapter-pane" data-chapter="1">
+                <div class="lesson-section">
+                    <h3>Chapter 1: Introduction &amp; What You Will Learn</h3>
+                    <p>The return of serve is the second most important shot in pickleball. A deep return gives your team first claim to the kitchen line.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>What to Expect in This Lesson</h3>
+                    <ul class="lesson-tips-list">
+                        <li>Starting position behind the baseline to handle deep serves.</li>
+                        <li>POV video guide on compact swing mechanics and split-stepping.</li>
+                        <li>How to transition forward immediately after striking the return.</li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="lesson-section">
-                <h3>Pro Tips</h3>
-                <ul class="lesson-tips-list">
-                    <li>Hit deep returns to buy yourself time to run up to the non-volley zone.</li>
-                    <li>Target the opponent's weaker foot or the deeper central space.</li>
-                    <li>Do not rush the swing; use the momentum of the incoming ball.</li>
-                </ul>
+            <!-- Chapter 2: Video -->
+            <div class="lesson-chapter-pane" data-chapter="2" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 2: Video Demonstration</h3>
+                    <video controls style="width: 100%; height: 220px; border-radius: 10px; object-fit: cover; margin-top: 8px;">
+                        <source src="./mp4/ReturnLesson.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
             </div>
 
-            <div class="lesson-section">
-                <h3>When to Use</h3>
-                <p>Use high-depth return strategy on shot #2 of every rally to establish strong net dominance before the serving team can move up.</p>
+            <!-- Chapter 3: How to Perform & Things to Remember -->
+            <div class="lesson-chapter-pane" data-chapter="3" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 3: How to Perform the Return</h3>
+                    <p>Start 2–3 feet behind the baseline. Step forward into the bounce with a compact backswing, lift the ball deep toward the opponent's baseline, and follow your shot to the kitchen line.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>Things to Remember</h3>
+                    <ul class="lesson-tips-list">
+                        <li>Hit with high net clearance so you have plenty of time to run forward.</li>
+                        <li>Stop and perform a split-step right before the opponent hits their 3rd shot.</li>
+                        <li>Use the pace of the incoming serve instead of over-swinging.</li>
+                    </ul>
+                </div>
             </div>
 
+            <!-- Chapter 4: When to Apply & Skill Variations -->
+            <div class="lesson-chapter-pane" data-chapter="4" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 4: When to Apply &amp; Skill Variations</h3>
+                    <p>Use the deep return-and-rush tactic on every receiving point to establish net dominance before the serving team can advance.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>Beginner vs. Advanced Versions</h3>
+                    <ul class="lesson-tips-list">
+                        <li><strong>Beginner Version:</strong> High, looping defensive return aimed down the center to eliminate sharp angles.</li>
+                        <li><strong>Advanced Version:</strong> Low, skidding slice return targeted at the weaker player's backhand side.</li>
+                    </ul>
+                </div>
+            </div>
 
+            <div class="lesson-chapter-nav" style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+                <button type="button" class="card-btn outline-card-btn prev-chapter-btn" style="width: auto; padding: 8px 16px;" disabled>← Previous Chapter</button>
+                <button type="button" class="card-btn secondary-card-btn next-chapter-btn" style="width: auto; padding: 8px 16px;">Next Chapter →</button>
+            </div>
         </div>
     </div>
 
     <!-- Lesson 4 Popup: Forehand Shots -->
-    <div id="modal-lesson-4" class="share-modal">
+    <div id="modal-lesson-4" class="share-modal lesson-chapter-modal" data-lesson="lesson4" data-current-chapter="1">
         <div class="share-modal-content lesson-modal-content">
             <button class="share-close">&times;</button>
-
-            <video controls style="width: 100%; height: 200px; border-radius: 10px; object-fit: cover;">
-                <source src="./mp4/ForehandLesson.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-
+            <div class="lesson-chapter-indicator" style="font-size: 12px; font-weight: 700; color: #16a34a; margin-bottom: 4px;">CHAPTER 1 OF 4</div>
             <h2 class="lesson-modal-title">Lesson 4: Forehand Shots</h2>
 
-            <div class="lesson-section">
-                <h3>Technique Execution</h3>
-                <p>Rotate your hips, keep a low-to-high stroke path, and make contact out in front of your body with a stable paddle face.</p>
+            <!-- Chapter 1: Intro & What to Expect -->
+            <div class="lesson-chapter-pane" data-chapter="1">
+                <div class="lesson-section">
+                    <h3>Chapter 1: Introduction &amp; What You Will Learn</h3>
+                    <p>Your forehand is your primary offensive weapon—used for baseline drives, mid-court drops, and soft kitchen dinks.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>What to Expect in This Lesson</h3>
+                    <ul class="lesson-tips-list">
+                        <li>Core kinetic chain: hip and shoulder rotation vs. wrist flicking.</li>
+                        <li>POV video breakdown of contact point and follow-through.</li>
+                        <li>Adapting your forehand from baseline drives to soft kitchen dinks.</li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="lesson-section">
-                <h3>Pro Tips</h3>
-                <ul class="lesson-tips-list">
-                    <li>Use shoulder rotation for power rather than relying solely on wrist flicking.</li>
-                    <li>Keep backswings short for fast-paced kitchen exchanges.</li>
-                    <li>Watch the ball make contact directly with the center of your paddle face.</li>
-                </ul>
+            <!-- Chapter 2: Video -->
+            <div class="lesson-chapter-pane" data-chapter="2" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 2: Video Demonstration</h3>
+                    <video controls style="width: 100%; height: 220px; border-radius: 10px; object-fit: cover; margin-top: 8px;">
+                        <source src="./mp4/ForehandLesson.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
             </div>
 
-            <div class="lesson-section">
-                <h3>When to Use</h3>
-                <p>Use for third-shot drives, kitchen dinking battles, and putting away high pop-ups on your dominant side.</p>
+            <!-- Chapter 3: How to Perform & Things to Remember -->
+            <div class="lesson-chapter-pane" data-chapter="3" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 3: How to Perform Forehand Shots</h3>
+                    <p>Turn your shoulders early, keep a low-to-high swing path, and strike the ball out in front of your lead hip with a firm wrist.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>Things to Remember</h3>
+                    <ul class="lesson-tips-list">
+                        <li>Generate power from shoulder rotation rather than whipping your wrist.</li>
+                        <li>Keep backswings compact during fast volley exchanges at the net.</li>
+                        <li>Watch the ball meet the sweet spot in the center of your paddle.</li>
+                    </ul>
+                </div>
             </div>
 
+            <!-- Chapter 4: When to Apply & Skill Variations -->
+            <div class="lesson-chapter-pane" data-chapter="4" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 4: When to Apply &amp; Skill Variations</h3>
+                    <p>Use forehand drives to pressure deep opponents, and switch to soft forehand dinks once both teams reach the kitchen line.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>Beginner vs. Advanced Versions</h3>
+                    <ul class="lesson-tips-list">
+                        <li><strong>Beginner Version:</strong> Controlled flat forehand push with a Continental grip for reliable placement.</li>
+                        <li><strong>Advanced Version:</strong> Heavy topspin third-shot drive and cross-court roll dinks that dip sharply at opponents' feet.</li>
+                    </ul>
+                </div>
+            </div>
 
+            <div class="lesson-chapter-nav" style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+                <button type="button" class="card-btn outline-card-btn prev-chapter-btn" style="width: auto; padding: 8px 16px;" disabled>← Previous Chapter</button>
+                <button type="button" class="card-btn secondary-card-btn next-chapter-btn" style="width: auto; padding: 8px 16px;">Next Chapter →</button>
+            </div>
         </div>
     </div>
 
     <!-- Lesson 5 Popup: Backhand Shots -->
-    <div id="modal-lesson-5" class="share-modal">
+    <div id="modal-lesson-5" class="share-modal lesson-chapter-modal" data-lesson="lesson5" data-current-chapter="1">
         <div class="share-modal-content lesson-modal-content">
             <button class="share-close">&times;</button>
-
-            <video controls style="width: 100%; height: 200px; border-radius: 10px; object-fit: cover;">
-                <source src="./mp4/BackhandLesson.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-
+            <div class="lesson-chapter-indicator" style="font-size: 12px; font-weight: 700; color: #16a34a; margin-bottom: 4px;">CHAPTER 1 OF 4</div>
             <h2 class="lesson-modal-title">Lesson 5: Backhand Shots</h2>
 
-            <div class="lesson-section">
-                <h3>Technique Execution</h3>
-                <p>Turn your non-dominant shoulder toward the net early. Push through the ball with a steady wrist and firm paddle face, maintaining balance through impact.</p>
+            <!-- Chapter 1: Intro & What to Expect -->
+            <div class="lesson-chapter-pane" data-chapter="1">
+                <div class="lesson-section">
+                    <h3>Chapter 1: Introduction &amp; What You Will Learn</h3>
+                    <p>Because opponents frequently target your non-dominant side, a dependable backhand turns your biggest defensive target into a strength.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>What to Expect in This Lesson</h3>
+                    <ul class="lesson-tips-list">
+                        <li>Footwork and shoulder turn mechanics for clean backhand contact.</li>
+                        <li>POV video guide on backhand resets and soft kitchen drops.</li>
+                        <li>Choosing between one-handed punch volleys and two-handed stability.</li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="lesson-section">
-                <h3>Pro Tips</h3>
-                <ul class="lesson-tips-list">
-                    <li>Try a two-handed backhand grip if you need extra stability or control.</li>
-                    <li>Avoid reaching across your body—step into the path of the ball.</li>
-                    <li>Focus on soft-touch resets when under aggressive pressure.</li>
-                </ul>
+            <!-- Chapter 2: Video -->
+            <div class="lesson-chapter-pane" data-chapter="2" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 2: Video Demonstration</h3>
+                    <video controls style="width: 100%; height: 220px; border-radius: 10px; object-fit: cover; margin-top: 8px;">
+                        <source src="./mp4/BackhandLesson.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
             </div>
 
-            <div class="lesson-section">
-                <h3>When to Use</h3>
-                <p>Use to defend your non-dominant side during fast rallies, execute cross-court backhand dinks, or drop soft shots into the kitchen.</p>
+            <!-- Chapter 3: How to Perform & Things to Remember -->
+            <div class="lesson-chapter-pane" data-chapter="3" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 3: How to Perform Backhand Shots</h3>
+                    <p>Turn your non-dominant shoulder toward the net early, keep your elbow tucked, and push smoothly through the ball with a steady paddle angle.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>Things to Remember</h3>
+                    <ul class="lesson-tips-list">
+                        <li>Step into the ball's path rather than reaching across your body.</li>
+                        <li>Loosen your grip pressure (4/10) when absorbing hard drives for a soft reset.</li>
+                        <li>Keep the paddle head above your wrist on low kitchen dinks.</li>
+                    </ul>
+                </div>
             </div>
 
+            <!-- Chapter 4: When to Apply & Skill Variations -->
+            <div class="lesson-chapter-pane" data-chapter="4" style="display: none;">
+                <div class="lesson-section">
+                    <h3>Chapter 4: When to Apply &amp; Skill Variations</h3>
+                    <p>Use backhand resets when pinned in the transition zone, and cross-court backhand dinks to move opponents wide off the court.</p>
+                </div>
+                <div class="lesson-section">
+                    <h3>Beginner vs. Advanced Versions</h3>
+                    <ul class="lesson-tips-list">
+                        <li><strong>Beginner Version:</strong> Compact one-handed block/push focused on returning balls safely over the net.</li>
+                        <li><strong>Advanced Version:</strong> Two-handed backhand topspin drive and flick counter-attacks at the kitchen line.</li>
+                    </ul>
+                </div>
+            </div>
 
+            <div class="lesson-chapter-nav" style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+                <button type="button" class="card-btn outline-card-btn prev-chapter-btn" style="width: auto; padding: 8px 16px;" disabled>← Previous Chapter</button>
+                <button type="button" class="card-btn secondary-card-btn next-chapter-btn" style="width: auto; padding: 8px 16px;">Next Chapter →</button>
+            </div>
         </div>
     </div>
 

@@ -92,16 +92,16 @@
                             </p>
 
                             <div class="progress-info">
-                                <span>Weekly practice goal</span>
-                                <span>3 / 4 sessions</span>
+                                <span>Average drill accuracy</span>
+                                <span>{{avgDrillAccuracy}}% ({{practiceCount}} logged)</span>
                             </div>
 
                             <div class="progress-bar">
-                                <div class="progress"></div>
+                                <div class="progress" style="width: {{avgDrillAccuracy}}%;"></div>
                             </div>
 
                             <p class="progress-message">
-                                One more session to reach your weekly goal!
+                                {{drillAccuracyMessage}}
                             </p>
 
                         </div>
@@ -325,16 +325,22 @@
                             <h3>Your Progress</h3>
 
                             <div class="progress-section">
-                                <p>Weekly Practice Goal</p>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <p>Match Win Rate</p>
+                                    <span style="font-size: 13px; font-weight: 600;">{{winRate}}% ({{matchWin}}W - {{matchLose}}L)</span>
+                                </div>
                                 <div class="progress-bar">
-                                    <div class="progress"></div>
+                                    <div class="progress" style="width: {{winRate}}%;"></div>
                                 </div>
                             </div>
 
                             <div class="progress-section">
-                                <p>Lessons Finished</p>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <p>Lessons Finished</p>
+                                    <span style="font-size: 13px; font-weight: 600;">{{lessonsCompleted}} / {{totalLessons}}</span>
+                                </div>
                                 <div class="progress-bar">
-                                    <div class="progress"></div>
+                                    <div class="progress" style="width: {{lessonsPercent}}%;"></div>
                                 </div>
                             </div>
                         </section>

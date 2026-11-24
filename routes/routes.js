@@ -32,6 +32,8 @@ app.get('/search', searchController.getSearch);
 app.get('/messages', messagesController.getMessages);
 app.get('/community', communityController.getCommunity);
 app.get('/lessons', lessonsController.getLessons);
+app.post('/lessons/progress', lessonsController.updateLessonProgress);
+
 
 app.get('/settings', settingsController.getSettings);
 app.delete('/settings/delete-account', settingsController.deleteAccount);
@@ -64,7 +66,13 @@ app.post('/community/create', communityController.postCreateCommunity);
 app.post('/community/join', communityController.postJoinCommunity);
 app.post('/community/leave', communityController.postLeaveCommunity);
 app.post('/community/edit', communityController.postEditCommunity);
-app.post('/community/post', communityController.postCreateCommunityPost);
+app.post('/community/update-pfp', communityController.postUpdateCommunityPfp);
+
+app.post('/community/accept', communityController.postAcceptMember);
+app.post('/community/reject', communityController.postRejectMember);
+app.post('/community/kick', communityController.postKickMember);
+app.post('/community/delete', communityController.postDeleteCommunity);
+app.delete('/community/post/:postID', communityController.deleteCommunityPost);
 
 //posting stuffies
 app.post('/index', postController.createPost);

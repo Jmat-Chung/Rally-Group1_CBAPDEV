@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const Post = require('../models/postModel.js');
+const Community = require('../models/communityModel.js');
 
 const uploadsDir = path.join(__dirname, '..', 'public', 'uploads');
 if (!fs.existsSync(uploadsDir)) {
@@ -55,7 +56,7 @@ const postController = {
 
     createPost: async function (req, res) {
         try {
-            const { uname, postTitle, postCaption, photoData, videoData, isDraft } = req.body;
+            const { uname, postTitle, postCaption, photoData, videoData, isDraft, communityID } = req.body;
 
             const cleanTitle = (postTitle || '').trim();
             const cleanCaption = (postCaption || '').trim();
@@ -76,14 +77,22 @@ const postController = {
 
             const newPost = await Post.create({
                 uname: uname,
+                community: communityID || null,
                 postTitle: cleanTitle,
                 postCaption: cleanCaption,
                 photo: photoPath,
                 video: videoPath,
-                isDraft: Boolean(isDraft),
+                isDraft: communityID ? false : Boolean(isDraft),
                 isDeleted: false,
                 postTime: new Date()
             });
+
+            if (communityID) {
+                await Community.updateOne(
+                    { communityID: communityID },
+                    { $push: { posts: newPost._id } }
+                );
+            }
 
             res.status(201).json({
                 success: true,
@@ -99,7 +108,8 @@ const postController = {
         try {
             const posts = await Post.find({
                 isDraft: { $ne: true },
-                isDeleted: { $ne: true }
+                isDeleted: { $ne: true },
+                $or: [{ community: { $exists: false } }, { community: null }, { community: "" }]
             }).sort({ postTime: -1 }).lean();
 
             res.json(posts);

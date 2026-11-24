@@ -110,3 +110,34 @@
     font-weight: 600;
     margin-top: 5px;
 }
+
+.preview-media-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 8px;
+}
+
+.preview-media-item {
+    max-height: 220px;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.remove-media-btn {
+    margin-top: 6px;
+    margin-bottom: 8px;
+    padding: 6px 12px;
+    background-color: transparent;
+    color: #dc2626;
+    border: 1px solid #dc2626;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .remove-media-btn:hover {
+        background-color: #fee2e2;
+    }

@@ -70,6 +70,16 @@ var userSchema = new mongoose.Schema({
 	},
 	favoriteShot: {
 		type:String
+	},
+	lessonProgress: {
+		type: Object,
+		default: {
+			lesson1: 0,
+			lesson2: 0,
+			lesson3: 0,
+			lesson4: 0,
+			lesson5: 0
+		}
 	}
 });
 

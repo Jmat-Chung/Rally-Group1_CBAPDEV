@@ -454,6 +454,145 @@ $(document).ready(function() {
         }
     });
 
+   
+    // Interactive 4 Chapter Lesson Flow and Progress
+    
+    function pauseModalVideos($modal) {
+        $modal.find("video").each(function () {
+            this.pause();
+        });
+    }
+
+    function updateLessonCardUI(lessonKey, maxChapter, percent, completedCount) {
+        const $card = $(`.curriculum-card[data-lesson="${lessonKey}"]`);
+        if (!$card.length) return;
+
+        $card.attr("data-max-chapter", maxChapter);
+        $card.find(".progress-text-highlight").text(percent + "% Completed");
+        $card.find(".curriculum-progress-fill").css("width", percent + "%");
+
+        const $badge = $card.find(".status-badge");
+        const $btn = $card.find(".open-modal-btn");
+
+        if (percent === 100) {
+            $badge.removeClass("progress-badge").addClass("completed-badge").text("✓ COMPLETED");
+            $btn.removeClass("outline-card-btn").addClass("secondary-card-btn").text("▶ Review Lesson");
+        } else if (percent > 0) {
+            $badge.removeClass("completed-badge").addClass("progress-badge").text("IN PROGRESS");
+            $btn.removeClass("secondary-card-btn").addClass("outline-card-btn").text("▶ Continue Lesson");
+        }
+
+        if (typeof completedCount === "number") {
+            $("#overallMasteryCount").text(completedCount);
+        }
+    }
+
+    function recordLessonChapterProgress(lessonKey, chapterNum) {
+        const uname = getActiveUname();
+        const $card = $(`.curriculum-card[data-lesson="${lessonKey}"]`);
+        const currentMax = Number($card.attr("data-max-chapter")) || 0;
+
+        // Only send update if this chapter exceeds the highest chapter already reached
+        if (chapterNum <= currentMax) return;
+
+        // Optimistically update UI right away
+        const optimisticPercent = chapterNum * 25;
+        updateLessonCardUI(lessonKey, chapterNum, optimisticPercent);
+
+        if (!uname) return;
+
+        $.ajax({
+            url: "/lessons/progress",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify({
+                uname: uname,
+                lessonKey: lessonKey,
+                chapter: chapterNum
+            }),
+            success: function (res) {
+                if (res.success) {
+                    updateLessonCardUI(res.lessonKey, res.maxChapter, res.percent, res.completedCount);
+                }
+            },
+            error: function (err) {
+                console.error("Failed to save lesson progress:", err);
+            }
+        });
+    }
+
+    function renderLessonChapter($modal, chapterNum) {
+        const totalChapters = 4;
+        const safeChapter = Math.min(totalChapters, Math.max(1, chapterNum));
+        const lessonKey = $modal.attr("data-lesson");
+
+        pauseModalVideos($modal);
+
+        $modal.attr("data-current-chapter", safeChapter);
+        $modal.find(".lesson-chapter-indicator").text(`CHAPTER ${safeChapter} OF ${totalChapters}`);
+
+        // Swap visible chapter pane
+        $modal.find(".lesson-chapter-pane").hide();
+        $modal.find(`.lesson-chapter-pane[data-chapter="${safeChapter}"]`).fadeIn(150);
+
+        // Update Previous / Next button states
+        const $prevBtn = $modal.find(".prev-chapter-btn");
+        const $nextBtn = $modal.find(".next-chapter-btn");
+
+        $prevBtn.prop("disabled", safeChapter === 1);
+
+        if (safeChapter === totalChapters) {
+            $nextBtn.text("Finish Lesson ✓");
+        } else {
+            $nextBtn.text("Next Chapter →");
+        }
+
+        // Count progress if opening this chapter for the first time
+        if (lessonKey) {
+            recordLessonChapterProgress(lessonKey, safeChapter);
+        }
+    }
+
+    // When opening a lesson modal, initialize at Chapter 1
+    $(document).on("click", ".open-modal-btn[data-lesson]", function () {
+        const targetSelector = $(this).attr("data-target");
+        const $modal = $(targetSelector);
+        if ($modal.length) {
+            renderLessonChapter($modal, 1);
+        }
+    });
+
+    // Previous Chapter button
+    $(document).on("click", ".prev-chapter-btn", function () {
+        const $modal = $(this).closest(".lesson-chapter-modal");
+        const currentChapter = Number($modal.attr("data-current-chapter")) || 1;
+        if (currentChapter > 1) {
+            renderLessonChapter($modal, currentChapter - 1);
+        }
+    });
+
+    // Next Chapter / Finish Lesson button
+    $(document).on("click", ".next-chapter-btn", function () {
+        const $modal = $(this).closest(".lesson-chapter-modal");
+        const currentChapter = Number($modal.attr("data-current-chapter")) || 1;
+        if (currentChapter < 4) {
+            renderLessonChapter($modal, currentChapter + 1);
+        } else {
+            pauseModalVideos($modal);
+            $modal.hide();
+        }
+    });
+
+    // Also pause videos if user closes modal via X or clicking outside overlay
+    $(document).on("click", ".lesson-chapter-modal .share-close", function () {
+        pauseModalVideos($(this).closest(".lesson-chapter-modal"));
+    });
+    $(document).on("click", ".lesson-chapter-modal", function (event) {
+        if (event.target === this) {
+            pauseModalVideos($(this));
+        }
+    });
+
     $("#msgViewProfile").click(function () {
         const u = currentUser ? "?uname=" + currentUser.uname : "";
         window.location.href = "/profile" + u;
@@ -579,36 +718,46 @@ $(document).ready(function() {
             const photoURL = selectedPhoto ? URL.createObjectURL(selectedPhoto) : existingDraftPhoto;
             if (selectedPhoto) previewUrls.push(photoURL);
 
-            const image = $("<img>").attr("src", photoURL).attr("alt", "Photo preview").css({ maxWidth: "100%", borderRadius: "8px", marginTop: "8px" });
-            const removeButton = $("<button>").attr("type", "button").text("Remove Photo").on("click", function () {
+            const wrapper = $("<div>").addClass("preview-media-wrapper");
+            const image = $("<img>").attr("src", photoURL).attr("alt", "Photo preview").addClass("preview-media-item");
+            const removeButton = $("<button>").attr("type", "button").addClass("remove-media-btn").text("Remove Photo").on("click", function () {
                 selectedPhoto = null;
                 existingDraftPhoto = null;
                 $("#postPhotoFile").val("");
                 showPostPreview();
             });
-            preview.append(image, removeButton);
+            wrapper.append(image, removeButton);
+            preview.append(wrapper);
         }
 
         if (selectedVideo || existingDraftVideo) {
             const videoURL = selectedVideo ? URL.createObjectURL(selectedVideo) : existingDraftVideo;
             if (selectedVideo) previewUrls.push(videoURL);
 
-            const video = $("<video>").attr("src", videoURL).prop("controls", true).css({ maxWidth: "100%", borderRadius: "8px", marginTop: "8px" });
-            const removeButton = $("<button>").attr("type", "button").text("Remove Video").on("click", function () {
+            const wrapper = $("<div>").addClass("preview-media-wrapper");
+            const video = $("<video>").attr("src", videoURL).prop("controls", true).addClass("preview-media-item");
+            const removeButton = $("<button>").attr("type", "button").addClass("remove-media-btn").text("Remove Video").on("click", function () {
                 selectedVideo = null;
                 existingDraftVideo = null;
                 $("#postVideoFile").val("");
                 showPostPreview();
             });
-            preview.append(video, removeButton);
+            wrapper.append(video, removeButton);
+            preview.append(wrapper);
         }
     }
 
     async function submitPostOrDraft(isDraft, triggerBtn) {
+        const uname = getActiveUname(triggerBtn);
         const postTitle = $("#postTitle").val().trim();
         const postCaption = $("#postContent").val().trim();
-        const uname = getActiveUname(triggerBtn);
         const editingDraftID = $(".post-create").attr("data-editing-post-id");
+        const communityID = $(".post-create").attr("data-community-id") || null;
+
+        if (!uname) {
+            alert("Unable to identify logged-in user.");
+            return;
+        }
 
         if (!postTitle && !postCaption && !selectedPhoto && !selectedVideo && !existingDraftPhoto && !existingDraftVideo) {
             alert("Please write something or attach a photo/video.");
@@ -629,9 +778,7 @@ $(document).ready(function() {
                         postCaption: postCaption,
                         photoData: photoData,
                         videoData: videoData,
-                        removePhoto: !selectedPhoto && !existingDraftPhoto,
-                        removeVideo: !selectedVideo && !existingDraftVideo,
-                        publishDraft: !isDraft
+                        isDraft: isDraft
                     }),
                     success: function (res) {
                         if (res.success) {
@@ -652,6 +799,7 @@ $(document).ready(function() {
                 contentType: "application/json",
                 data: JSON.stringify({
                     uname: uname,
+                    communityID: communityID,
                     postTitle: postTitle,
                     postCaption: postCaption,
                     photoData: photoData,
@@ -1081,11 +1229,88 @@ $(document).ready(function() {
         });
     });
 
-    $("#toggleEditCommBtn").click(function() {
-        $(".edit-community-form").slidetoggle();
+    // Fix typo (.slideToggle instead of .slidetoggle) for Admin Edit Details
+    $(document).on("click", "#toggleEditCommBtn", function () {
+        $("#editCommForm").slideToggle();
     });
 
-});
+    // Change Community Picture (Admin only)
+    $(document).on("click", "#changeCommPfpBtn", function () {
+        $("#commPfpInput").click();
+    });
+
+    $(document).on("change", "#commPfpInput", function () {
+        const file = this.files[0];
+        const communityID = $("#changeCommPfpBtn").attr("data-comm-id");
+        const uname = getActiveUname();
+        if (!file || !communityID || !uname) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const img = new Image();
+            img.onload = function () {
+                const maxSize = 300;
+                let width = img.width;
+                let height = img.height;
+
+                if (width > height && width > maxSize) {
+                    height = Math.round((height * maxSize) / width);
+                    width = maxSize;
+                } else if (height > maxSize) {
+                    width = Math.round((width * maxSize) / height);
+                    height = maxSize;
+                }
+
+                const canvas = document.createElement("canvas");
+                canvas.width = width;
+                canvas.height = height;
+                canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+
+                const compressedPfp = canvas.toDataURL("image/jpeg", 0.8);
+
+                $.ajax({
+                    url: "/community/update-pfp",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        uname: uname,
+                        communityID: communityID,
+                        pfp: compressedPfp
+                    }),
+                    success: function (res) {
+                        if (res.success) {
+                            alert("Community picture updated!");
+                            location.reload();
+                        }
+                    },
+                    error: function () {
+                        alert("Failed to update community picture.");
+                    }
+                });
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    });
+
+    // Delete Community Post
+    $(document).on("click", ".delete-comm-post-btn", function () {
+        const postID = $(this).closest(".post").attr("data-post-id");
+        const uname = getActiveUname();
+
+        if (!confirm("Delete this post?")) return;
+
+        $.ajax({
+            url: "/community/post/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname),
+            type: "DELETE",
+            success: function (res) {
+                if (res.success) location.reload();
+            },
+            error: function () {
+                alert("Failed to delete community post.");
+            }
+        });
+    });
 
 // dis when adding fren
 
@@ -1208,4 +1433,5 @@ $(document).on("submit", "#chatForm", function(e) {
             alert('Failed to send message.');
         }
     });
+});
 });
