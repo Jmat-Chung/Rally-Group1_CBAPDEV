@@ -310,11 +310,13 @@
                 </aside>
                 {{else}}
                 <!-- options + no community selected -->
-                <main class="middle-panel-noselect">
-                    <div class="middle-panel-noselect-box">
+
+                <main class="middle-panel-noselect create-community-panel" >
+                    <div class="middle-panel-noselect-box create-community-card">
                         <h2>Create a Community</h2>
 
-                        <form action="/community/create?uname={{currentUser.uname}}" method="POST">
+                        <form action="/community/create?uname={{currentUser.uname}}" method="POST" class="create-community-form">
+
                             <div class="form-group">
                                 <label for="communityName">Community Name</label>
                                 <input type="text" name="communityName" placeholder="e.g. DLSU Laguna Pickleball" required />
