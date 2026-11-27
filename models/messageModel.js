@@ -1,5 +1,11 @@
 var mongoose = require('mongoose');
 
+/*
+	Message template
+	each individual message, part of convo
+	primary key: messageID
+*/
+
 var messageSchema = new mongoose.Schema({
 	messageID: {
 		type: String,

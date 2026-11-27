@@ -1,5 +1,11 @@
 var mongoose = require('mongoose');
 
+/*
+	Post template
+	each post made by a user either in profile or community
+	primary key: postID
+*/
+
 var postSchema = new mongoose.Schema({
 	postID: {
 		type: String,

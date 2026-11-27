@@ -6,6 +6,11 @@ const postController = require('./postController.js');
 
 const communityController = {
 
+    /*
+        getCommunity
+            - loads the community page of the current user
+    */
+
     getCommunity: async function (request, response) {
         var currentUname = request.query.uname;
         var targetCommunityID = request.query.id;
@@ -129,6 +134,11 @@ const communityController = {
         }
     },
 
+    /*
+        postCreateCommunity
+            - creates a new community and added to the database
+    */
+
     postCreateCommunity: async function (request, response) {
         var currentUname = request.query.uname;
         var { communityName, communityID, description } = request.body;
@@ -167,12 +177,17 @@ const communityController = {
             return response.redirect('/community?uname=' + currentUname + '&id=' + newCommunity.communityID + '&tab=communities');
 
         } catch (err) {
-            console.error('DETAILED ERROR creating community:', err); // <--- Look at this in your terminal
+            console.error('DETAILED ERROR creating community:', err);
             return response.redirect('/community?uname=' + currentUname + '&tab=options');
         }
     },
 
-    // joining a community
+    /*
+        postJoinCommunity
+            - current user sends a request to join the community 
+            - adds the user to the join requests of community in the database
+    */
+
     postJoinCommunity: async function (request, response) {
         var currentUname = request.query.uname;
         var communityID = request.body.communityID;
@@ -198,7 +213,12 @@ const communityController = {
         }
     },
 
-    // 2. leaving the community (removing from members list)
+    /*
+        postLeaveCommunity
+            - current user leaves the community 
+            - removes the current user from the member list of the community
+    */
+
     postLeaveCommunity: async function (request, response) {
         var currentUname = request.query.uname;
         var communityID = request.body.communityID;
@@ -217,7 +237,12 @@ const communityController = {
         }
     },
 
-    // 3. for admin to edit the community stuff
+    /*
+        postEditCommunity
+            - allow community admin to edit details regarding the community
+            - updates the details of a community in the database
+    */
+
     postEditCommunity: async function (request, response) {
         var currentUname = request.query.uname;
         var { communityID, communityName, description, guidelines } = request.body;
@@ -248,7 +273,12 @@ const communityController = {
         }
     },
 
-    // updating the pfp of the community only admin can do it tho
+    /*
+        postUpdateCommunityPfp
+            - allows the community admin to change the display photo of the community
+            - updates the community's display photo in the database
+    */
+
     postUpdateCommunityPfp: async function (req, res) {
         try {
             const { uname, communityID, pfp } = req.body;
@@ -268,7 +298,12 @@ const communityController = {
         }
     },
 
-    // creating a post in the community
+    /*
+        postCreateCommunityPost
+            - allow community members to create posts within the Community
+            - creates a new post and added to the community database
+    */
+
     postCreateCommunityPost: async function (request, response) {
         var currentUname = request.query.uname;
         var { communityID, postTitle, postCaption } = request.body;
@@ -297,8 +332,13 @@ const communityController = {
     },
 
 
-// Accept a pending join request (Admin only)
-postAcceptMember: async function (request, response) {
+    /*
+        postAcceptMember
+            - allow admin to accept a join request from other users to the Community
+            - deletes the requesting user from the join request list and insert into the member list of the community
+    */
+
+    postAcceptMember: async function (request, response) {
         var currentUname = request.query.uname;
         var { communityID, targetUname } = request.body;
 
@@ -320,8 +360,13 @@ postAcceptMember: async function (request, response) {
         }
     },
 
-// Reject a pending join request (Admin only)
-postRejectMember: async function (request, response) {
+    /*
+        postRejectMember
+            - allow admin to reject a join request from other users to the community
+            - deletes the requesting user from the join request list
+    */
+
+    postRejectMember: async function (request, response) {
         var currentUname = request.query.uname;
         var { communityID, targetUname } = request.body;
 
@@ -340,7 +385,12 @@ postRejectMember: async function (request, response) {
         }
     },
 
-    // Remove/Kick a member from the group (Admin only)
+    /*
+        postKickMember
+            - allow admin to remove a user from their community
+            - deletes the chosen user from the member list
+    */
+
     postKickMember: async function (request, response) {
         var currentUname = request.query.uname;
         var { communityID, targetUname } = request.body;
@@ -360,7 +410,12 @@ postRejectMember: async function (request, response) {
         }
     },
 
-    // Delete the entire community and its posts (Admin only)
+    /*
+        postDeleteCommunity
+            - allow admin to delete a community entirely
+            - deletes the community from the database
+    */
+
     postDeleteCommunity: async function (request, response) {
         var currentUname = request.query.uname;
         var { communityID } = request.body;
@@ -380,7 +435,12 @@ postRejectMember: async function (request, response) {
         }
     },
 
-    // Edit a post inside a community
+    /*
+        editCommunityPost
+            - allow users to edit their own posts within the Community
+            - update the chosen post
+    */
+
     editCommunityPost: async function (req, res) {
         try {
             const uname = req.query.uname;
@@ -402,7 +462,12 @@ postRejectMember: async function (request, response) {
         }
     },
 
-    // Delete a post inside a community (Post author or Community Admin)
+    /*
+        deleteCommunityPost
+            - allow users to delete their own posts within the community
+            - delete the post from the community post list
+    */
+
     deleteCommunityPost: async function (req, res) {
         try {
             const uname = req.query.uname;

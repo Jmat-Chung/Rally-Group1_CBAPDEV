@@ -4,6 +4,12 @@ const Message = require('../models/messageModel.js');
 
 const messagesController = {
 
+    /*
+        getMessages
+            - what it does in simple terms
+			- what it does to the database
+    */
+
     getMessages: async function (request, response) {
         var currentUname = request.query.uname;
         var targetUname = request.query.to;
@@ -128,6 +134,12 @@ const messagesController = {
         }
     },
 
+    /*
+        postSendMessage
+            - what it does in simple terms
+			- what it does to the database
+    */
+
     postSendMessage: async function (request, response) {
         var currentUname = request.query.uname;
         var targetUname = request.body.targetUname;
@@ -180,6 +192,12 @@ const messagesController = {
         }
     },
 
+    /*
+        editMessage
+            - what it does in simple terms
+			- what it does to the database
+    */
+
     editMessage: async function(req, res) {
         try {
             const message = await Message.findOneAndUpdate({
@@ -204,6 +222,12 @@ const messagesController = {
             res.status(500).json({success: false});
         }
     },
+
+    /*
+        deleteMessage
+            - what it does in simple terms
+			- what it does to the database
+    */
     
     //recycle editMessage and just change the mongoose func
     deleteMessage: async function(req, res) {

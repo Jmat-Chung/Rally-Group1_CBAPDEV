@@ -1,5 +1,11 @@
 const mongoose = require('mongoose');
 
+/*
+	Community template
+	each unique community made by the users in the platform
+	primary key: communityID
+*/
+
 const communitySchema = new mongoose.Schema({
     communityID: {
         type: String,

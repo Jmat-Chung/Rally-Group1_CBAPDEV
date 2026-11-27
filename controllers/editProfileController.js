@@ -2,6 +2,12 @@ const db = require('../models/db.js');
 
 const editProfileController = {
 
+	/*
+        getEditProfile
+            - what it does in simple terms
+			- what it does to the database
+    */
+
 	getEditProfile: async function (request, response) {
 		var currentUname = request.query.uname;
 
@@ -33,6 +39,12 @@ const editProfileController = {
             response.redirect('/profile?uname=' + currentUname);
 		}
 	},
+
+	/*
+        postEditProfile
+            - what it does in simple terms
+			- what it does to the database
+    */
 
 	postEditProfile: async function (request, response) {
 		var currentUname = request.query.uname;

@@ -129,33 +129,6 @@
                     </div>
                 </aside>
 
-                <!--CTRL Z UNTIL HERE IF DI GUMANA-->
-
-                <!--
-                    middle part will change based on :
-                        which is selected in the slider Communities/Options
-                        is there a selected community
-
-                    case 1: Communities - no select
-                        middle: check your communities or something like that
-                        right: gone
-
-                    case 2: Communities - yes select
-                        middle: community feed
-                        right: community info
-
-                    case 3: Options - no select
-                        middle: create community
-                        right: gone
-
-                    case 4: Options - yes select
-                        middle: community feed
-                        right: community info
-                 
-                    
-                    -->
-
-
                 <!-- da middle - temporary toggle placeholder feed -->
                 {{#if isOptionsTab}}
                 {{#if hasActiveCommunity}}
@@ -349,9 +322,6 @@
                 </header>
 
                 <!-- community post form for members-->
-               
-               
-                
 
                 <div class="posts-scroll-feed">
                     {{#if activeCommunity.isMember}}
@@ -536,7 +506,6 @@
                 </div>
 
                 <!-- Pending Join Requests (Admin Only) -->
-                <!-- Pending Join Requests (Admin Only) -->
                 {{#if activeCommunity.isAdmin}}
                 <div class="community-guidelines" style="margin-top: 16px;">
                     <h3>Join Requests ({{activeCommunity.joinRequests.length}})</h3>
@@ -600,117 +569,6 @@
                 </main>
                 {{/if}}
                 {{/if}}
-
-                <!-- da middle - community feed -->
-                <!--
-    <main class="main-feed">
-        <header class="community-feed">
-            <div>
-                <h2>DLSU Laguna Pickleball</h2>
-                <span class="community-description">Everything Pickleball for DLSU Laguna Students</span>
-            </div>
-        </header>
-        <div class="posts-scroll-feed">
-
-            <article class="post">
-                <div class="post-info">
-                    <span class="post-author">@jmat_chung</span>
-                    <span class="post-time">15 minutes ago</span>
-                </div>
-                <h3 class="post-title">Lets play pickleball dito samin</h3>
-                <p class="post-description">reserved court ng 4-8pm bery naysh</p>
-                <div class="post-actions">
-                    <span>1 Comment</span>
-                    <span>2 Likes</span>
-                    <span>Share</span>
-                </div>
-                <div class="post-top-comment">
-                    <div class="top-comment-header">
-                        <span class="top-comment-author">@zechiengpagkain</span>
-                        <span class="top-comment-time">• 3 min ago</span>
-                    </div>
-                    <p class="top-comment-body">g preee</p>
-                </div>
-            </article>
-
-            <article class="post">
-                <div class="post-info">
-                    <span class="post-author">@alfnsrcld</span>
-                    <span class="post-time">1 hour ago</span>
-                </div>
-                <h3 class="post-title">I BROKE MY MONITOR PLAYING VR PICKLEBALL</h3>
-                <p class="post-description">i wasnt even hitting that hard T-T i barely tapped the edge and it cracked im so cooked</p>
-                <div class="post-actions">
-                    <span>24 Comments</span>
-                    <span>142 Likes</span>
-                    <span>Share</span>
-                </div>
-                <div class="post-top-comment">
-                    <div class="top-comment-header">
-                        <span class="top-comment-author">@vvictorvasco</span>
-                        <span class="top-comment-time">• 34 min ago</span>
-                    </div>
-                    <p class="top-comment-body">HAHAHAHHAHAHAHHAHAHAHAHAHAHAHHAHAH</p>
-                </div>
-            </article>
-
-            <article class="post">
-                <div class="post-info">
-                    <span class="post-author">@vvictorvasco</span>
-                    <span class="post-time">2 hours ago</span>
-                </div>
-                <h3 class="post-title">Looking for teammates/playmates</h3>
-                <p class="post-description">2.5-3.5 DUPR only lets play tomorrow at the covered court (if they allow us haha)</p>
-                <div class="post-actions">
-                    <span>0 Comments</span>
-                    <span>5 Likes</span>
-                    <span>Share</span>
-                </div>
-            </article>
-
-            <article class="post">
-                <div class="post-info">
-                    <span class="post-author">@shin_ing.shimmering</span>
-                    <span class="post-time">3 hours ago</span>
-                </div>
-                <h3 class="post-title">Alpha Omega court in Carmona</h3>
-                <p class="post-description">great court plus camera usage for only 550 per hour</p>
-                <div class="post-actions">
-                    <span>0 Comments</span>
-                    <span>540 Likes</span>
-                    <span>Share</span>
-                </div>
-            </article>
-
-            <article class="post">
-                <div class="post-info">
-                    <span class="post-author">@ki1r0cl0v3r</span>
-                    <span class="post-time">7 hours ago</span>
-                </div>
-                <h3 class="post-title">Pickleball Paddle for Sale</h3>
-                <p class="post-description">1k</p>
-                <div class="post-media-container">
-                    <img src="./img/sample-post-img.png" alt="Pickleball Court" />
-                </div>
-                <div class="post-actions">
-                    <span>3 Comments</span>
-                    <span>128 Likes</span>
-                    <span>Share</span>
-                </div>
-                <div class="post-top-comment">
-                    <div class="top-comment-header">
-                        <span class="top-comment-author">@a_person</span>
-                        <span class="top-comment-time">• 2h ago</span>
-                    </div>
-                    <p class="top-comment-body">OMG ITS PINK ILL BUY IT</p>
-                </div>
-            </article>
-
-        </div>
-    </main>
-        -->
-                <!-- community info -->
-
 
             </div>
         </main>

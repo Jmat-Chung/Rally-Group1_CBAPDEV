@@ -3,6 +3,12 @@ const User = require('../models/userModel.js');
 
 const loginController = {
 
+	/*
+        getLogin
+            - what it does in simple terms
+			- what it does to the database
+    */
+
 	getLogin: function (request, response) {
 		response.render('login');
 	},
@@ -29,9 +35,21 @@ const loginController = {
 		}
 	},
 
+	/*
+        getPassword
+            - what it does in simple terms
+			- what it does to the database
+    */
+
 	getPassword: function (request, response) {
 		response.render('password');
 	},
+
+	/*
+        postPassword
+            - what it does in simple terms
+			- what it does to the database
+    */
 
 	postPassword: async function (request, response) {
 		var email = (request.body.email || '').trim();

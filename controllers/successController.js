@@ -4,6 +4,12 @@ const postController = require('./postController.js');
 
 const successController = {
 
+    /*
+        getIndex
+            - what it does in simple terms
+			- what it does to the database
+    */
+
     getIndex: async function (request, response) {
         var uname = request.query.uname;
 

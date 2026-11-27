@@ -2,6 +2,12 @@ const db = require('../models/db.js');
 
 const lessonsController = {
 
+	/*
+        getLessons
+            - what it does in simple terms
+			- what it does to the database
+    */
+
 	getLessons: async function (request, response) {
 		const uname = request.query.uname;
 
@@ -58,6 +64,12 @@ const lessonsController = {
 			response.render('lessons');
 		}
 	},
+
+	/*
+        updateLessonProgress
+            - what it does in simple terms
+			- what it does to the database
+    */
 
 	updateLessonProgress: async function (request, response) {
 		const { uname, lessonKey, chapter } = request.body;

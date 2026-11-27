@@ -1,5 +1,11 @@
 var mongoose = require('mongoose');
 
+/*
+	User template
+	each unique user in the platform
+	primary key: uname
+*/
+
 var userSchema = new mongoose.Schema({
 	fName: {
 		type: String,

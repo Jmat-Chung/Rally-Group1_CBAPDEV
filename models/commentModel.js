@@ -1,5 +1,11 @@
 var mongoose = require('mongoose');
 
+/*
+	Comment template
+	a comment under a post
+	primary key: commentID
+*/
+
 var commentSchema = new mongoose.Schema({
 	commentID: {
 		type: String,

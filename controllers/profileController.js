@@ -4,6 +4,12 @@ const postController = require('./postController.js');
 
 const profileController = {
 
+    /*
+        getProfile
+            - what it does in simple terms
+			- what it does to the database
+    */
+
     getProfile: async function (request, response) {
         const username = request.query.uname;
 
@@ -108,6 +114,12 @@ const profileController = {
             response.status(500).send("Internal Server Error");
         }
     },
+
+    /*
+        updatePfp
+            - what it does in simple terms
+			- what it does to the database
+    */
 
     updatePfp: async function (request, response) {
         const { uname, pfp } = request.body;

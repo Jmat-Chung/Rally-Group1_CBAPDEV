@@ -3,6 +3,12 @@ const { ObjectId } = require('mongodb');
 
 const statisticsController = {
 
+    /*
+        getStatistics
+            - what it does in simple terms
+			- what it does to the database
+    */
+
     getStatistics: async function (request, response) {
         const username = request.query.uname;
 
@@ -51,6 +57,12 @@ const statisticsController = {
         }
     },
 
+    /*
+        createMatch
+            - what it does in simple terms
+			- what it does to the database
+    */
+
     createMatch: async function (request, response) {
         const { uname, opponent, score, result, date } = request.body;
 
@@ -93,6 +105,12 @@ const statisticsController = {
             });
         }
     },
+
+    /*
+        createPractice
+            - what it does in simple terms
+			- what it does to the database
+    */
 
     createPractice: async function (request, response) {
         const { uname, drill, duration, accuracy, date } = request.body;
@@ -137,6 +155,12 @@ const statisticsController = {
         }
     },
 
+    /*
+        deleteMatch
+            - what it does in simple terms
+			- what it does to the database
+    */
+
     deleteMatch: async function (request, response) {
         const { id, uname } = request.body;
 
@@ -173,6 +197,12 @@ const statisticsController = {
             });
         }
     },
+
+    /*
+        deletePractice
+            - what it does in simple terms
+			- what it does to the database
+    */
 
     deletePractice: async function (request, response) {
         const { id, uname } = request.body;

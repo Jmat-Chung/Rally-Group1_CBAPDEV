@@ -3,9 +3,21 @@ const User = require('../models/userModel.js');
 
 const registerController = {
 
+	/*
+        getRegister
+            - what it does in simple terms
+			- what it does to the database
+    */
+
 	getRegister: function (request, response) {
 		response.render('register');
 	},
+
+	/*
+        postRegister
+            - what it does in simple terms
+			- what it does to the database
+    */
 
 	postRegister: async function (request, response) {
 		var email = request.body.email.trim();
