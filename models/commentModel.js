@@ -3,12 +3,14 @@ var mongoose = require('mongoose');
 var commentSchema = new mongoose.Schema({
 	commentID: {
 		type: String,
-		required: true
+		required: true,
+		unique: true,
+		default: () => new mongoose.Types.ObjectId().toString()
 	},
 	postID: {
 		type: String,
 		required: true
-	}, 
+	},
 	uname: {
 		type: String,
 		required: true
@@ -19,11 +21,12 @@ var commentSchema = new mongoose.Schema({
 	},
 	commentTime: {
 		type: Date,
+		default: Date.now,
 		required: true
 	},
 	replyTo: {
 		type: String,
-		required: false
+		default: null
 	}
 });
 

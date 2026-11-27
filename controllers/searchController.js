@@ -1,6 +1,7 @@
 const db = require('../models/db.js');
 const Convo = require('../models/convoModel.js');
 const Message = require('../models/messageModel.js');
+const postController = require('./postController.js');
 
 const searchController = {
 
@@ -189,15 +190,22 @@ const searchController = {
 			const requestReceivedCount = targetUser.requestReceived ? targetUser.requestReceived.length : 0;
 			const requestSentCount = targetUser.requestSent ? targetUser.requestSent.length : 0;
 
-			const targetPosts = await db.findMany(
+			const rawTargetPosts = await db.findMany(
 				'posts',
 				{
 					uname: targetUname,
 					isDraft: { $ne: true },
-					isDeleted: { $ne: true }
+					isDeleted: { $ne: true },
+					$or: [
+						{ community: { $exists: false } },
+						{ community: null },
+						{ community: "" }
+					]
 				},
 				{ postTime: -1 }
 			) || [];
+
+			const targetPosts = await postController.enrichPostsWithInteractions(rawTargetPosts, currentUname);
 
 			const matches = await db.findMany(
 				'matches',

@@ -84,5 +84,12 @@ app.put('/index/:postID', postController.editPost);
 app.put('/index/:postID/restore', postController.restorePost);
 app.delete('/index/:postID', postController.deletePost);
 
+// likes, shares, and comments
+app.post('/posts/:postID/like', postController.toggleLike);
+app.post('/posts/:postID/share', postController.sharePost);
+app.post('/posts/:postID/comments', postController.addComment);
+app.put('/comments/:commentID', postController.editComment);
+app.delete('/comments/:commentID', postController.deleteComment);
+
 
 module.exports = app;

@@ -1,5 +1,6 @@
 const db = require('../models/db.js');
 const Post = require('../models/postModel.js');
+const postController = require('./postController.js');
 
 const profileController = {
 
@@ -22,18 +23,24 @@ const profileController = {
             let deletedPosts = [];
 
             try {
-                const allUserDocs = await Post.find({ uname: username }).sort({ postTime: -1 }).lean();
+                const allUserDocs = await Post.find({
+                    uname: username,
+                    $or: [
+                        { community: { $exists: false } },
+                        { community: null },
+                        { community: "" }
+                    ]
+                }).sort({ postTime: -1 }).lean();
 
-                userPosts = allUserDocs
-                    .filter(p => !p.isDraft && !p.isDeleted)
-                    .map(p => ({ ...p, isOwner: true }));
+                const activeUserPosts = allUserDocs.filter(p => !p.isDraft && !p.isDeleted);
+                userPosts = await postController.enrichPostsWithInteractions(activeUserPosts, username);
 
                 userDrafts = allUserDocs.filter(p => p.isDraft && !p.isDeleted);
                 deletedPosts = allUserDocs.filter(p => p.isDeleted);
             } catch (postErr) {
-                console.error("Could not fetch posts for this user:", postErr);
+                console.error('Error loading user posts:', postErr);
             }
-
+            
             const friends = Array.isArray(user.friends) ? user.friends : [];
             const requestSent = Array.isArray(user.requestSent) ? user.requestSent : [];
             const requestReceived = Array.isArray(user.requestReceived) ? user.requestReceived : [];

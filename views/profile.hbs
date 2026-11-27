@@ -9,8 +9,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="./css/universal.css">
-    <link rel="stylesheet" href="./css/profile.css">
+    <link rel="stylesheet" href="/css/universal.css">
+    <link rel="stylesheet" href="/css/profile.css">
+    <link rel="stylesheet" href="/css/post.css">
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" type="text/javascript"></script>
     <script src="/index.js"></script>
@@ -250,15 +251,25 @@
                                         <img src="{{../pfp}}" alt="Profile">
                                         <div>
                                             <h4>{{../fname}} {{../lname}}</h4>
-                                            <p>{{postTime}}</p>
+                                            <p>{{formattedTime}}</p>
                                         </div>
                                     </div>
 
+                                    {{#if isOwner}}
                                     <div class="post-controls">
+                                        {{#unless isShared}}
                                         <button type="button" class="edit-post-btn">Edit</button>
+                                        {{/unless}}
                                         <button type="button" class="delete-post-btn">Delete</button>
                                     </div>
+                                    {{/if}}
                                 </div>
+
+                                {{#if isShared}}
+                                <div class="shared-post-banner">
+                                    🔁 <strong>@{{uname}}</strong> shared <strong>@{{sharedFrom.originalAuthor}}</strong>'s post
+                                </div>
+                                {{/if}}
 
                                 {{#if postTitle}}
                                 <h4 class="post-title" style="margin: 8px 0 6px; font-size: 15px;">{{postTitle}}</h4>
@@ -266,7 +277,35 @@
                                 <h4 class="post-title" style="display:none;"></h4>
                                 {{/if}}
 
+                                {{#if postCaption}}
                                 <p class="post-content post-description">{{postCaption}}</p>
+                                {{/if}}
+
+                                {{#if isShared}}
+                                <div class="shared-post-embed">
+                                    <div class="shared-embed-header">
+                                        <span class="shared-embed-author">@{{sharedFrom.originalAuthor}}</span>
+                                        {{#if sharedFrom.formattedOriginalTime}}
+                                        <span class="shared-embed-time">• {{sharedFrom.formattedOriginalTime}}</span>
+                                        {{/if}}
+                                        {{#if sharedFrom.originalCommunity}}
+                                        <span class="shared-embed-comm">Posted in {{sharedFrom.originalCommunity}}</span>
+                                        {{/if}}
+                                    </div>
+                                    {{#if sharedFrom.originalTitle}}
+                                    <h4 class="shared-embed-title">{{sharedFrom.originalTitle}}</h4>
+                                    {{/if}}
+                                    {{#if sharedFrom.originalCaption}}
+                                    <p class="shared-embed-caption">{{sharedFrom.originalCaption}}</p>
+                                    {{/if}}
+                                    {{#if sharedFrom.originalPhoto}}
+                                    <img src="{{sharedFrom.originalPhoto}}" alt="Shared photo" style="max-width: 100%; border-radius: 8px; margin-top: 8px;" />
+                                    {{/if}}
+                                    {{#if sharedFrom.originalVideo}}
+                                    <video src="{{sharedFrom.originalVideo}}" controls style="max-width: 100%; border-radius: 8px; margin-top: 8px;"></video>
+                                    {{/if}}
+                                </div>
+                                {{/if}}
 
                                 <div class="post-media-container">
                                     {{#if photo}}
@@ -277,10 +316,60 @@
                                     {{/if}}
                                 </div>
 
-                                <div class="post-interactions">
-                                    <button type="button">Like</button>
-                                    <button type="button">Comment</button>
-                                    <button type="button">Share</button>
+                                <div class="post-interactions-bar">
+                                    <button type="button" class="post-action-btn like-post-btn {{#if isLiked}}liked{{/if}}">
+                                        👍 <span class="like-label">{{#if isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{likeCount}}</span>)
+                                    </button>
+                                    <button type="button" class="post-action-btn toggle-comments-btn">
+                                        💬 Comment (<span class="comment-count">{{commentCount}}</span>)
+                                    </button>
+                                    <button type="button" class="post-action-btn share-post-btn"
+                                            data-author="{{#if isShared}}{{sharedFrom.originalAuthor}}{{else}}{{uname}}{{/if}}"
+                                            data-title="{{#if isShared}}{{sharedFrom.originalTitle}}{{else}}{{postTitle}}{{/if}}"
+                                            data-caption="{{#if isShared}}{{sharedFrom.originalCaption}}{{else}}{{postCaption}}{{/if}}">
+                                        🔁 Share (<span class="share-count">{{sharesCount}}</span>)
+                                    </button>
+                                </div>
+
+                                <div class="post-comments-section" style="display: none;">
+                                    <div class="comments-list">
+                                        {{#each comments}}
+                                        <div class="comment-item" data-comment-id="{{commentID}}">
+                                            <div class="comment-header">
+                                                <div class="comment-meta">
+                                                    <span class="comment-author">@{{uname}}</span>
+                                                    {{#if replyTo}}
+                                                    <span class="comment-reply-tag">↳ replying to @{{replyTo}}</span>
+                                                    {{/if}}
+                                                    <span class="comment-time">• {{formattedTime}}</span>
+                                                </div>
+                                            </div>
+                                            <p class="comment-body">{{commentContent}}</p>
+                                            <div class="comment-item-actions">
+                                                <button type="button" class="comment-mini-btn reply-comment-btn" data-reply-to="{{uname}}">Reply</button>
+                                                {{#if isOwner}}
+                                                <button type="button" class="comment-mini-btn edit-comment-btn">Edit</button>
+                                                <button type="button" class="comment-mini-btn delete delete-comment-btn">Delete</button>
+                                                {{else}}
+                                                {{#if ../isOwner}}
+                                                <button type="button" class="comment-mini-btn delete delete-comment-btn">Delete</button>
+                                                {{/if}}
+                                                {{/if}}
+                                            </div>
+                                        </div>
+                                        {{/each}}
+                                    </div>
+
+                                    <form class="comment-form">
+                                        <div class="replying-banner" style="display: none;">
+                                            <span>Replying to <strong class="replying-to-user"></strong></span>
+                                            <button type="button" class="cancel-reply-btn">Cancel</button>
+                                        </div>
+                                        <div class="comment-input-row">
+                                            <input type="text" class="comment-input" placeholder="Write a comment..." required />
+                                            <button type="submit" class="comment-submit-btn">Post</button>
+                                        </div>
+                                    </form>
                                 </div>
                             </article>
                             {{/each}}

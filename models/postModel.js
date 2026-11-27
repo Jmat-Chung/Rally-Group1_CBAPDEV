@@ -1,7 +1,6 @@
 var mongoose = require('mongoose');
 
 var postSchema = new mongoose.Schema({
-
 	postID: {
 		type: String,
 		required: true,
@@ -12,28 +11,26 @@ var postSchema = new mongoose.Schema({
 	uname: {
 		type: String,
 		required: true
-	}, 
+	},
 
 	community: {
 		type: String,
-		required: false
+		required: false,
+		default: null
 	},
 
 	postTitle: {
 		type: String,
-		//required: true
 		default: ''
 	},
 
 	postCaption: {
 		type: String,
-		//required: true
 		default: ''
 	},
 
 	postTime: {
 		type: Date,
-		//required: true
 		default: Date.now
 	},
 
@@ -45,6 +42,27 @@ var postSchema = new mongoose.Schema({
 	video: {
 		type: String,
 		default: null
+	},
+
+	likes: [{
+		type: String
+	}],
+
+	sharesCount: {
+		type: Number,
+		default: 0
+	},
+
+	// Populated when this post is a share of another user's post
+	sharedFrom: {
+		originalPostID: { type: String, default: null },
+		originalAuthor: { type: String, default: null },
+		originalCommunity: { type: String, default: null },
+		originalTitle: { type: String, default: '' },
+		originalCaption: { type: String, default: '' },
+		originalPhoto: { type: String, default: null },
+		originalVideo: { type: String, default: null },
+		originalTime: { type: Date, default: null }
 	},
 
 	isDraft: {

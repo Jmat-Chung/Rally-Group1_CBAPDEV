@@ -1434,4 +1434,296 @@ $(document).on("submit", "#chatForm", function(e) {
         }
     });
 });
+    // =========================================================================
+    // LIKES, COMMENTS (WITH REPLIES), & SHARE / REPOST FUNCTIONALITY
+    // =========================================================================
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    // 1. LIKE / UNLIKE POST
+    $(document).on('click', '.like-post-btn', function () {
+        const $btn = $(this);
+        const $post = $btn.closest('.post');
+        const postID = $post.attr('data-post-id');
+        const uname = getActiveUname();
+
+        if (!uname) {
+            alert('Please log in to like posts.');
+            return;
+        }
+
+        $btn.prop('disabled', true);
+
+        $.ajax({
+            url: '/posts/' + encodeURIComponent(postID) + '/like?uname=' + encodeURIComponent(uname),
+            type: 'POST',
+            success: function (res) {
+                if (res.success) {
+                    $btn.toggleClass('liked', res.liked);
+                    $btn.find('.like-label').text(res.liked ? 'Liked' : 'Like');
+                    $btn.find('.like-count').text(res.likeCount);
+                }
+            },
+            error: function (xhr) {
+                alert(xhr.responseJSON?.message || 'Failed to update like.');
+            },
+            complete: function () {
+                $btn.prop('disabled', false);
+            }
+        });
+    });
+
+    // 2. TOGGLE COMMENTS DRAWER
+    $(document).on('click', '.toggle-comments-btn', function () {
+        const $post = $(this).closest('.post');
+        const $section = $post.find('.post-comments-section');
+        $section.slideToggle(160, function () {
+            if ($section.is(':visible')) {
+                $section.find('.comment-input').trigger('focus');
+            }
+        });
+    });
+
+    // 3. REPLY TO A COMMENT
+    $(document).on('click', '.reply-comment-btn', function () {
+        const replyToUname = $(this).attr('data-reply-to');
+        const $form = $(this).closest('.post-comments-section').find('.comment-form');
+        $form.attr('data-reply-to', replyToUname);
+        $form.find('.replying-to-user').text('@' + replyToUname);
+        $form.find('.replying-banner').show();
+        $form.find('.comment-input').trigger('focus');
+    });
+
+    $(document).on('click', '.cancel-reply-btn', function () {
+        const $form = $(this).closest('.comment-form');
+        $form.removeAttr('data-reply-to');
+        $form.find('.replying-banner').hide();
+    });
+
+    // 4. SUBMIT NEW COMMENT
+    $(document).on('submit', '.comment-form', function (e) {
+        e.preventDefault();
+        const $form = $(this);
+        const $post = $form.closest('.post');
+        const postID = $post.attr('data-post-id');
+        const uname = getActiveUname();
+        const $input = $form.find('.comment-input');
+        const commentContent = $input.val().trim();
+        const replyTo = $form.attr('data-reply-to') || '';
+
+        if (!uname) {
+            alert('Please log in to comment.');
+            return;
+        }
+        if (!commentContent) return;
+
+        const $submitBtn = $form.find('.comment-submit-btn');
+        $submitBtn.prop('disabled', true);
+
+        $.ajax({
+            url: '/posts/' + encodeURIComponent(postID) + '/comments?uname=' + encodeURIComponent(uname),
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                commentContent: commentContent,
+                replyTo: replyTo
+            }),
+            success: function (res) {
+                if (res.success && res.comment) {
+                    const c = res.comment;
+                    const replyTagHtml = c.replyTo
+                        ? `<span class="comment-reply-tag">↳ replying to @${escapeHtml(c.replyTo)}</span>`
+                        : '';
+
+                    const commentHtml = `
+                        <div class="comment-item" data-comment-id="${escapeHtml(c.commentID)}">
+                            <div class="comment-header">
+                                <div class="comment-meta">
+                                    <span class="comment-author">@${escapeHtml(c.uname)}</span>
+                                    ${replyTagHtml}
+                                    <span class="comment-time">• ${escapeHtml(c.formattedTime)}</span>
+                                </div>
+                            </div>
+                            <p class="comment-body">${escapeHtml(c.commentContent)}</p>
+                            <div class="comment-item-actions">
+                                <button type="button" class="comment-mini-btn reply-comment-btn" data-reply-to="${escapeHtml(c.uname)}">Reply</button>
+                                <button type="button" class="comment-mini-btn edit-comment-btn">Edit</button>
+                                <button type="button" class="comment-mini-btn delete delete-comment-btn">Delete</button>
+                            </div>
+                        </div>
+                    `;
+
+                    $post.find('.comments-list').append(commentHtml);
+                    $post.find('.comment-count').text(res.commentCount);
+                    $input.val('');
+                    $form.removeAttr('data-reply-to');
+                    $form.find('.replying-banner').hide();
+                }
+            },
+            error: function (xhr) {
+                alert(xhr.responseJSON?.message || 'Failed to post comment.');
+            },
+            complete: function () {
+                $submitBtn.prop('disabled', false);
+            }
+        });
+    });
+
+    // 5. EDIT COMMENT
+    $(document).on('click', '.edit-comment-btn', function () {
+        const $item = $(this).closest('.comment-item');
+        const commentID = $item.attr('data-comment-id');
+        const $body = $item.find('.comment-body');
+        const currentText = $body.text().trim();
+        const uname = getActiveUname();
+
+        const updatedText = prompt('Edit comment:', currentText);
+        if (updatedText === null || updatedText.trim() === '' || updatedText.trim() === currentText) {
+            return;
+        }
+
+        $.ajax({
+            url: '/comments/' + encodeURIComponent(commentID) + '?uname=' + encodeURIComponent(uname),
+            type: 'PUT',
+            contentType: 'application/json',
+            data: JSON.stringify({ commentContent: updatedText.trim() }),
+            success: function (res) {
+                if (res.success && res.comment) {
+                    $body.text(res.comment.commentContent);
+                }
+            },
+            error: function (xhr) {
+                alert(xhr.responseJSON?.message || 'Failed to edit comment.');
+            }
+        });
+    });
+
+    // 6. DELETE COMMENT
+    $(document).on('click', '.delete-comment-btn', function () {
+        const $item = $(this).closest('.comment-item');
+        const $post = $item.closest('.post');
+        const commentID = $item.attr('data-comment-id');
+        const uname = getActiveUname();
+
+        if (!confirm('Delete this comment?')) return;
+
+        $.ajax({
+            url: '/comments/' + encodeURIComponent(commentID) + '?uname=' + encodeURIComponent(uname),
+            type: 'DELETE',
+            success: function (res) {
+                if (res.success) {
+                    $item.remove();
+                    $post.find('.comment-count').text(res.commentCount);
+                }
+            },
+            error: function (xhr) {
+                alert(xhr.responseJSON?.message || 'Failed to delete comment.');
+            }
+        });
+    });
+
+    // 7. SHARE / REPOST MODAL & SUBMISSION
+    if ($('#rallyRepostModal').length === 0) {
+        $('body').append(`
+            <div id="rallyRepostModal" class="rally-share-modal">
+                <div class="rally-share-modal-box">
+                    <h3>Share Post to Your Feed &amp; Profile</h3>
+                    <p>Add an optional comment to share this post with your followers.</p>
+                    <textarea id="rallyShareCaptionInput" class="rally-share-textarea" placeholder="Say something about this post (optional)..."></textarea>
+                    <div id="rallySharePreviewBox" class="rally-share-preview"></div>
+                    <div class="rally-share-actions">
+                        <button type="button" id="cancelRepostBtn" class="cancel-post-btn">Cancel</button>
+                        <button type="button" id="confirmRepostBtn" class="save-post-btn">Share Now</button>
+                    </div>
+                </div>
+            </div>
+        `);
+    }
+
+    let activeSharePostID = null;
+    let activeShareBtn = null;
+
+    $(document).on('click', '.share-post-btn', function () {
+        const uname = getActiveUname();
+        if (!uname) {
+            alert('Please log in to share posts.');
+            return;
+        }
+
+        const $btn = $(this);
+        const $post = $btn.closest('.post');
+        activeSharePostID = $post.attr('data-post-id');
+        activeShareBtn = $btn;
+
+        const origAuthor = $btn.attr('data-author') || 'player';
+        const origTitle = $btn.attr('data-title') || '';
+        const origCaption = $btn.attr('data-caption') || '';
+
+        $('#rallyShareCaptionInput').val('');
+        $('#rallySharePreviewBox').html(
+            `<strong>@${escapeHtml(origAuthor)}</strong>` +
+            (origTitle ? `<div style="font-weight:700; color:#111827; margin-top:4px;">${escapeHtml(origTitle)}</div>` : '') +
+            (origCaption ? `<div style="margin-top:4px;">${escapeHtml(origCaption.substring(0, 160))}${origCaption.length > 160 ? '...' : ''}</div>` : '')
+        );
+
+        $('#rallyRepostModal').css('display', 'flex');
+        $('#rallyShareCaptionInput').trigger('focus');
+    });
+
+    $(document).on('click', '#cancelRepostBtn', function () {
+        $('#rallyRepostModal').hide();
+        activeSharePostID = null;
+        activeShareBtn = null;
+    });
+
+    $(document).on('click', '#rallyRepostModal', function (e) {
+        if (e.target === this) {
+            $(this).hide();
+            activeSharePostID = null;
+            activeShareBtn = null;
+        }
+    });
+
+    $(document).on('click', '#confirmRepostBtn', function () {
+        const uname = getActiveUname();
+        if (!uname || !activeSharePostID) return;
+
+        const $confirmBtn = $(this);
+        const shareCaption = $('#rallyShareCaptionInput').val().trim();
+        $confirmBtn.prop('disabled', true).text('Sharing...');
+
+        $.ajax({
+            url: '/posts/' + encodeURIComponent(activeSharePostID) + '/share?uname=' + encodeURIComponent(uname),
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({ shareCaption: shareCaption }),
+            success: function (res) {
+                if (res.success) {
+                    if (activeShareBtn) {
+                        activeShareBtn.find('.share-count').text(res.sharesCount);
+                    }
+                    $('#rallyRepostModal').hide();
+                    alert('Shared to your Profile and Home Feed!');
+                    const path = window.location.pathname;
+                    if (path === '/index' || path === '/success' || path === '/profile') {
+                        location.reload();
+                    }
+                }
+            },
+            error: function (xhr) {
+                alert(xhr.responseJSON?.message || 'Failed to share post.');
+            },
+            complete: function () {
+                $confirmBtn.prop('disabled', false).text('Share Now');
+            }
+        });
+    });
+
 });

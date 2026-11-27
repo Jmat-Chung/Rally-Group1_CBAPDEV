@@ -172,7 +172,7 @@
                         <article class="post" data-post-id="{{this.postID}}" data-photo="{{this.photo}}" data-video="{{this.video}}">
                             <div class="post-info" style="display: flex; align-items: center; gap: 12px;">
                                 <span class="post-author">@{{this.uname}}</span>
-                                <span class="post-time">{{this.postTime}}</span>
+                                <span class="post-time">{{this.formattedTime}}</span>
 
                                 {{#if this.isOwner}}
                                 <div class="post-controls">
@@ -205,10 +205,60 @@
                                 {{/if}}
                             </div>
 
-                            <div class="post-actions">
-                                <span>{{#if this.comments}}{{this.comments.length}}{{else}}0{{/if}} Comments</span>
-                                <span>{{#if this.likes}}{{this.likes.length}}{{else}}0{{/if}} Likes</span>
-                                <span>Share</span>
+                            <div class="post-interactions-bar">
+                                <button type="button" class="post-action-btn like-post-btn {{#if this.isLiked}}liked{{/if}}">
+                                    👍 <span class="like-label">{{#if this.isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{this.likeCount}}</span>)
+                                </button>
+                                <button type="button" class="post-action-btn toggle-comments-btn">
+                                    💬 Comment (<span class="comment-count">{{this.commentCount}}</span>)
+                                </button>
+                                <button type="button" class="post-action-btn share-post-btn"
+                                        data-author="{{this.uname}}"
+                                        data-title="{{this.postTitle}}"
+                                        data-caption="{{this.postCaption}}">
+                                    🔁 Share (<span class="share-count">{{this.sharesCount}}</span>)
+                                </button>
+                            </div>
+
+                            <div class="post-comments-section" style="display: none;">
+                                <div class="comments-list">
+                                    {{#each this.comments}}
+                                    <div class="comment-item" data-comment-id="{{this.commentID}}">
+                                        <div class="comment-header">
+                                            <div class="comment-meta">
+                                                <span class="comment-author">@{{this.uname}}</span>
+                                                {{#if this.replyTo}}
+                                                <span class="comment-reply-tag">↳ replying to @{{this.replyTo}}</span>
+                                                {{/if}}
+                                                <span class="comment-time">• {{this.formattedTime}}</span>
+                                            </div>
+                                        </div>
+                                        <p class="comment-body">{{this.commentContent}}</p>
+                                        <div class="comment-item-actions">
+                                            <button type="button" class="comment-mini-btn reply-comment-btn" data-reply-to="{{this.uname}}">Reply</button>
+                                            {{#if this.isOwner}}
+                                            <button type="button" class="comment-mini-btn edit-comment-btn">Edit</button>
+                                            <button type="button" class="comment-mini-btn delete delete-comment-btn">Delete</button>
+                                            {{else}}
+                                            {{#if ../isOwner}}
+                                            <button type="button" class="comment-mini-btn delete delete-comment-btn">Delete</button>
+                                            {{/if}}
+                                            {{/if}}
+                                        </div>
+                                    </div>
+                                    {{/each}}
+                                </div>
+
+                                <form class="comment-form">
+                                    <div class="replying-banner" style="display: none;">
+                                        <span>Replying to <strong class="replying-to-user"></strong></span>
+                                        <button type="button" class="cancel-reply-btn">Cancel</button>
+                                    </div>
+                                    <div class="comment-input-row">
+                                        <input type="text" class="comment-input" placeholder="Write a comment..." required />
+                                        <button type="submit" class="comment-submit-btn">Post</button>
+                                    </div>
+                                </form>
                             </div>
                         </article>
                         {{else}}
@@ -328,48 +378,98 @@
                     {{/if}}
 
                     {{#each communityPosts}}
-                    <article class="post" data-post-id="{{this.postID}}" data-photo="{{this.photo}}" data-video="{{this.video}}">
-                        <div class="post-info" style="display: flex; align-items: center; gap: 12px;">
-                            <span class="post-author">@{{this.uname}}</span>
-                            <span class="post-time">{{this.postTime}}</span>
+                <article class="post" data-post-id="{{this.postID}}" data-photo="{{this.photo}}" data-video="{{this.video}}">
+                    <div class="post-info" style="display: flex; align-items: center; gap: 12px;">
+                        <span class="post-author">@{{this.uname}}</span>
+                        <span class="post-time">{{this.formattedTime}}</span>
 
-                            {{#if this.isOwner}}
-                            <div class="post-controls">
-                                <button type="button" class="edit-post-btn">Edit</button>
-                                <button type="button" class="delete-comm-post-btn">Delete</button>
-                            </div>
-                            {{else}}
-                            {{#if ../activeCommunity.isAdmin}}
-                            <div class="post-controls">
-                                <button type="button" class="delete-comm-post-btn">Delete</button>
-                            </div>
-                            {{/if}}
-                            {{/if}}
+                        {{#if this.isOwner}}
+                        <div class="post-controls">
+                            <button type="button" class="edit-post-btn">Edit</button>
+                            <button type="button" class="delete-comm-post-btn">Delete</button>
                         </div>
-
-                        {{#if this.postTitle}}
-                        <h3 class="post-title">{{this.postTitle}}</h3>
                         {{else}}
-                        <h3 class="post-title" style="display:none;"></h3>
+                        {{#if ../activeCommunity.isAdmin}}
+                        <div class="post-controls">
+                            <button type="button" class="delete-comm-post-btn">Delete</button>
+                        </div>
                         {{/if}}
+                        {{/if}}
+                    </div>
 
-                        <p class="post-description">{{this.postCaption}}</p>
+                    {{#if this.postTitle}}
+                    <h3 class="post-title">{{this.postTitle}}</h3>
+                    {{else}}
+                    <h3 class="post-title" style="display:none;"></h3>
+                    {{/if}}
 
-                        <div class="post-media-container">
-                            {{#if this.photo}}
-                            <img src="{{this.photo}}" alt="Post photo" class="post-media-img" style="max-width: 100%; border-radius: 10px; margin-top: 10px;" />
-                            {{/if}}
-                            {{#if this.video}}
-                            <video src="{{this.video}}" controls class="post-media-video" style="max-width: 100%; border-radius: 10px; margin-top: 10px;"></video>
-                            {{/if}}
+                    <p class="post-description">{{this.postCaption}}</p>
+
+                    <div class="post-media-container">
+                        {{#if this.photo}}
+                        <img src="{{this.photo}}" alt="Post photo" class="post-media-img" style="max-width: 100%; border-radius: 10px; margin-top: 10px;" />
+                        {{/if}}
+                        {{#if this.video}}
+                        <video src="{{this.video}}" controls class="post-media-video" style="max-width: 100%; border-radius: 10px; margin-top: 10px;"></video>
+                        {{/if}}
+                    </div>
+
+                    <div class="post-interactions-bar">
+                        <button type="button" class="post-action-btn like-post-btn {{#if this.isLiked}}liked{{/if}}">
+                            👍 <span class="like-label">{{#if this.isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{this.likeCount}}</span>)
+                        </button>
+                        <button type="button" class="post-action-btn toggle-comments-btn">
+                            💬 Comment (<span class="comment-count">{{this.commentCount}}</span>)
+                        </button>
+                        <button type="button" class="post-action-btn share-post-btn"
+                                data-author="{{this.uname}}"
+                                data-title="{{this.postTitle}}"
+                                data-caption="{{this.postCaption}}">
+                            🔁 Share (<span class="share-count">{{this.sharesCount}}</span>)
+                        </button>
+                    </div>
+
+                    <div class="post-comments-section" style="display: none;">
+                        <div class="comments-list">
+                            {{#each this.comments}}
+                            <div class="comment-item" data-comment-id="{{this.commentID}}">
+                                <div class="comment-header">
+                                    <div class="comment-meta">
+                                        <span class="comment-author">@{{this.uname}}</span>
+                                        {{#if this.replyTo}}
+                                        <span class="comment-reply-tag">↳ replying to @{{this.replyTo}}</span>
+                                        {{/if}}
+                                        <span class="comment-time">• {{this.formattedTime}}</span>
+                                    </div>
+                                </div>
+                                <p class="comment-body">{{this.commentContent}}</p>
+                                <div class="comment-item-actions">
+                                    <button type="button" class="comment-mini-btn reply-comment-btn" data-reply-to="{{this.uname}}">Reply</button>
+                                    {{#if this.isOwner}}
+                                    <button type="button" class="comment-mini-btn edit-comment-btn">Edit</button>
+                                    <button type="button" class="comment-mini-btn delete delete-comment-btn">Delete</button>
+                                    {{else}}
+                                    {{#if ../isOwner}}
+                                    <button type="button" class="comment-mini-btn delete delete-comment-btn">Delete</button>
+                                    {{/if}}
+                                    {{/if}}
+                                </div>
+                            </div>
+                            {{/each}}
                         </div>
 
-                        <div class="post-actions">
-                            <span>{{#if this.comments}}{{this.comments.length}}{{else}}0{{/if}} Comments</span>
-                            <span>{{#if this.likes}}{{this.likes.length}}{{else}}0{{/if}} Likes</span>
-                            <span>Share</span>
-                        </div>
-                    </article>
+                        <form class="comment-form">
+                            <div class="replying-banner" style="display: none;">
+                                <span>Replying to <strong class="replying-to-user"></strong></span>
+                                <button type="button" class="cancel-reply-btn">Cancel</button>
+                            </div>
+                            <div class="comment-input-row">
+                                <input type="text" class="comment-input" placeholder="Write a comment..." required />
+                                <button type="submit" class="comment-submit-btn">Post</button>
+                            </div>
+                        </form>
+                    </div>
+                </article>
                     {{else}}
                     <p class="middle-panel-liltext">No posts in this community yet.</p>
                     {{/each}}

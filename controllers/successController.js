@@ -1,5 +1,6 @@
 const db = require('../models/db.js');
 const Post = require('../models/postModel.js');
+const postController = require('./postController.js');
 
 const successController = {
 
@@ -27,26 +28,18 @@ const successController = {
                 const rawPosts = await Post.find({
                     isDraft: { $ne: true },
                     isDeleted: { $ne: true },
-                    $or: [{ community: { $exists: false } }, { community: null }, { community: "" }]
+                    $or: [
+                        { community: { $exists: false } },
+                        { community: null },
+                        { community: "" }
+                    ]
                 }).sort({ postTime: -1 }).lean();
 
                 postCount = rawPosts.filter(post => post.uname === uname).length;
-
-                posts = rawPosts.map(post => ({
-                    ...post,
-                    isOwner: post.uname === uname
-                }));
-
-                drafts = await Post.find({
-                    uname: uname,
-                    isDraft: true,
-                    isDeleted: { $ne: true }
-                }).sort({ postTime: -1 }).lean();
-
-            } catch (err) {
-                console.error("Error retrieving posts:", err);
+                posts = await postController.enrichPostsWithInteractions(rawPosts, uname);
+            } catch (postErr) {
+                console.error('Error loading posts:', postErr);
             }
-
             const matches = await db.findMany(
                 'matches',
                 { uname: uname },

@@ -1,6 +1,8 @@
 const db = require('../models/db.js');
 const Community = require('../models/communityModel.js');
 const Post = require('../models/postModel.js');
+const Comment = require('../models/commentModel.js');
+const postController = require('./postController.js');
 
 const communityController = {
 
@@ -89,14 +91,16 @@ const communityController = {
                         })),
                         joinRequests: foundComm.joinRequests || []
                     };
-                    communityPosts = (foundComm.posts || [])
+                    
+                    const activeCommPosts = (foundComm.posts || [])
                         .filter(post => !post.isDeleted)
-                        .sort((a, b) => new Date(b.postTime) - new Date(a.postTime))
-                        .map(post => ({
-                            ...post.toObject(),
-                            communityName: foundComm.communityName,
-                            isOwner: post.uname === currentUname
-                        }));
+                        .sort((a, b) => new Date(b.postTime) - new Date(a.postTime));
+
+                    const enrichedCommPosts = await postController.enrichPostsWithInteractions(activeCommPosts, currentUname);
+                    communityPosts = enrichedCommPosts.map(post => ({
+                        ...post,
+                        communityName: foundComm.communityName
+                    }));
                 }
             }
 
@@ -420,6 +424,7 @@ postRejectMember: async function (request, response) {
                 { $pull: { posts: post._id } }
             );
             await Post.deleteOne({ _id: post._id });
+            await Comment.deleteMany({ postID: post.postID });
 
             return res.json({ success: true });
         } catch (err) {
