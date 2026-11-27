@@ -5,7 +5,7 @@
 }
 
 .settings-header h2 {
-    font-family: 'Montserrat', var(--font-family);
+    font-family: "Inter", sans-serif;
     font-size: 24px;
     font-weight: 800;
     color: var(--color-primary);
@@ -35,7 +35,7 @@
 }
 
 .settings-card h3 {
-    font-family: 'Montserrat', var(--font-family);
+    font-family: "Inter", sans-serif;
     font-size: 16px;
     font-weight: 700;
     color: var(--color-text-main);
