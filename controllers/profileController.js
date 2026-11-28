@@ -6,8 +6,8 @@ const profileController = {
 
     /*
         getProfile
-            - what it does in simple terms
-			- what it does to the database
+            - loads profile page
+			- reads from users
     */
 
     getProfile: async function (request, response) {
@@ -117,8 +117,8 @@ const profileController = {
 
     /*
         updatePfp
-            - what it does in simple terms
-			- what it does to the database
+            - changes a users profile picture
+			- updates a user
     */
 
     updatePfp: async function (request, response) {

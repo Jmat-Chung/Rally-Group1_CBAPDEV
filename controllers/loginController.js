@@ -5,13 +5,18 @@ const loginController = {
 
 	/*
         getLogin
-            - what it does in simple terms
-			- what it does to the database
+            - displays the login page
     */
 
 	getLogin: function (request, response) {
 		response.render('login');
 	},
+
+	/*
+        postLogin
+            - checks inputted email and password
+			- reads user from database
+    */
 
 	postLogin: async function (request, response) {
 		var email = request.body.email.trim();
@@ -37,8 +42,7 @@ const loginController = {
 
 	/*
         getPassword
-            - what it does in simple terms
-			- what it does to the database
+            - loads the change password page
     */
 
 	getPassword: function (request, response) {
@@ -47,8 +51,8 @@ const loginController = {
 
 	/*
         postPassword
-            - what it does in simple terms
-			- what it does to the database
+            - checks and updates the password of the user
+			- updates a user in the database
     */
 
 	postPassword: async function (request, response) {

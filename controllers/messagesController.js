@@ -6,8 +6,8 @@ const messagesController = {
 
     /*
         getMessages
-            - what it does in simple terms
-			- what it does to the database
+            - loads messages tab
+			- reads the current user and finds all convos that the current user is present in
     */
 
     getMessages: async function (request, response) {
@@ -139,8 +139,8 @@ const messagesController = {
 
     /*
         postSendMessage
-            - what it does in simple terms
-			- what it does to the database
+            - send a message to the current convo
+			- creates a new message in the convo
     */
 
     postSendMessage: async function (request, response) {
@@ -197,8 +197,8 @@ const messagesController = {
 
     /*
         editMessage
-            - what it does in simple terms
-			- what it does to the database
+            - edits a message sent by the user
+			- reads and updates a message in the database
     */
 
     editMessage: async function(req, res) {
@@ -231,8 +231,8 @@ const messagesController = {
 
     /*
         deleteMessage
-            - what it does in simple terms
-			- what it does to the database
+            - deletes a message sent by user
+			- deletes one message and updates the corresponding convo
     */
     
     //recycle editMessage and just change the mongoose func

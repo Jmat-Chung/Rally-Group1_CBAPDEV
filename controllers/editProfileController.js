@@ -4,8 +4,8 @@ const editProfileController = {
 
 	/*
         getEditProfile
-            - what it does in simple terms
-			- what it does to the database
+            - loads editProfile
+			- allows the user to edit their profile information
     */
 
 	getEditProfile: async function (request, response) {
@@ -42,8 +42,8 @@ const editProfileController = {
 
 	/*
         postEditProfile
-            - what it does in simple terms
-			- what it does to the database
+            - applies the changes done by the user in their profile
+			- updates the user object in the database using uname
     */
 
 	postEditProfile: async function (request, response) {

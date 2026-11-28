@@ -4,8 +4,8 @@ const lessonsController = {
 
 	/*
         getLessons
-            - what it does in simple terms
-			- what it does to the database
+            - loads the lesson page
+			- reads from user
     */
 
 	getLessons: async function (request, response) {
@@ -67,8 +67,8 @@ const lessonsController = {
 
 	/*
         updateLessonProgress
-            - what it does in simple terms
-			- what it does to the database
+            - changes a users progress on a certain lesson
+			- updates lesson on user
     */
 
 	updateLessonProgress: async function (request, response) {
