@@ -102,7 +102,7 @@
                                         <img src="{{#if pfp}}{{pfp}}{{else}}/img/pfps/jmat.jpg{{/if}}" alt="Player Avatar" class="result-avatar">
                                         <div class="result-details">
                                             <div class="result-header">
-                                                <h4>{{fname}} {{lname}}</h4>
+                                                <h4>{{fName}} {{lName}}</h4>
                                                 <span class="badge player-badge">Follows You</span>
                                             </div>
                                             <p class="result-subtext">@{{uname}}{{#if location}} • {{location}}{{/if}}</p>
@@ -127,10 +127,13 @@
                                 <div class="results-list">
                                     {{#each players}}
                                     <article class="result-card">
-                                        <img src="{{#if pfp}}{{pfp}}{{else}}/img/pfps/jmat.jpg{{/if}}" alt="Player Avatar" class="result-avatar">
+                                        {{#if pfp}}
+                                        <img src="{{pfp}}" alt="Community Avatar" class="result-avatar">
                                         <div class="result-details">
+                                            {{/if}}
+
                                             <div class="result-header">
-                                                <h4>{{fname}} {{lname}}</h4>
+                                                <h4>{{fName}} {{lName}}</h4>
                                                 <span class="badge player-badge">Intermediate • {{#if rating}}{{rating}} Rating{{else}}Unrated{{/if}}</span>
                                             </div>
                                             <p class="result-subtext">@{{uname}}{{#if location}} • {{location}}{{/if}}</p>
@@ -141,19 +144,19 @@
 
                                         <div class="result-actions">
                                             {{#if isFriend}}
-                                                <button class="btn-secondary" disabled>Friends</button>
+                                            <button class="btn-secondary" disabled>Friends</button>
                                             {{else}}
-                                                {{#if isRequested}}
-                                                    <button class="btn-secondary" disabled>Following</button>
-                                                {{else}}
-                                                    {{#if hasReceivedRequest}}
-                                                        <button class="btn-primary accept-btn" data-uname="{{uname}}">Accept</button>
-                                                    {{else}}
-                                                        <button class="btn-primary connect-btn" data-uname="{{uname}}">Follow</button>
-                                                    {{/if}}
-                                                {{/if}}
+                                            {{#if isRequested}}
+                                            <button class="btn-secondary" disabled>Following</button>
+                                            {{else}}
+                                            {{#if hasReceivedRequest}}
+                                            <button class="btn-primary accept-btn" data-uname="{{uname}}">Accept</button>
+                                            {{else}}
+                                            <button class="btn-primary connect-btn" data-uname="{{uname}}">Follow</button>
                                             {{/if}}
-                                        <a href="/profile/view?uname={{uname}}&current={{../uname}}"><button class="btn-secondary">Profile</button></a>
+                                            {{/if}}
+                                            {{/if}}
+                                            <a href="/profile/view?uname={{uname}}&current={{../uname}}"><button class="btn-secondary">Profile</button></a>
                                         </div>
                                     </article>
                                     {{/each}}
@@ -168,82 +171,46 @@
                                 </div>
 
                                 <div class="results-list">
-
+                                    {{#each communities}}
                                     <article class="result-card">
+                                        {{#if pfp}}
+                                        <img src="{{pfp}}" alt="Community Avatar" class="result-avatar">
+                                        {{else}}
                                         <div class="result-icon group-icon">👥</div>
+                                        {{/if}}
+
                                         <div class="result-details">
                                             <div class="result-header">
-                                                <h4>House of Jaime</h4>
-                                                <span class="badge group-badge">142 Members</span>
+                                                <h4>{{communityName}}</h4>
+                                                <span class="badge group-badge">{{memberCount}} Members</span>
                                             </div>
-                                            <p class="result-subtext">University Group • Taft Avenue, Manila</p>
-                                            <p class="result-bio">Bio</p>
+
+                                            <p class="result-subtext">Community ID: {{communityID}}</p>
+
+                                            <p class="result-bio">
+                                                {{#if description}}
+                                                {{description}}
+                                                {{else}}
+                                                No description available.
+                                                {{/if}}
+                                            </p>
                                         </div>
+
                                         <div class="result-actions">
+                                            {{#if isAdmin}}
+                                            <button class="btn-secondary" disabled>Admin</button>
+                                            {{else}}
+                                            {{#if isMember}}
+                                            <button class="btn-secondary" disabled>Joined</button>
+                                            {{else}}
                                             <button class="btn-primary">Join Group</button>
+                                            {{/if}}
+                                            {{/if}}
                                         </div>
                                     </article>
-
-                                    <article class="result-card">
-                                        <div class="result-icon group-icon">👥</div>
-                                        <div class="result-details">
-                                            <div class="result-header">
-                                                <h4>House of Miguel</h4>
-                                                <span class="badge group-badge">142 Members</span>
-                                            </div>
-                                            <p class="result-subtext">University Group • Taft Avenue, Manila</p>
-                                            <p class="result-bio">Bio</p>
-                                        </div>
-                                        <div class="result-actions">
-                                            <button class="btn-primary">Join Group</button>
-                                        </div>
-                                    </article>
-
-                                    <article class="result-card">
-                                        <div class="result-icon group-icon">👥</div>
-                                        <div class="result-details">
-                                            <div class="result-header">
-                                                <h4>House of Mutien Marie</h4>
-                                                <span class="badge group-badge">142 Members</span>
-                                            </div>
-                                            <p class="result-subtext">University Group • Taft Avenue, Manila</p>
-                                            <p class="result-bio">Bio</p>
-                                        </div>
-                                        <div class="result-actions">
-                                            <button class="btn-primary">Join Group</button>
-                                        </div>
-                                    </article>
-
-                                    <article class="result-card">
-                                        <div class="result-icon group-icon">👥</div>
-                                        <div class="result-details">
-                                            <div class="result-header">
-                                                <h4>House of Benilde</h4>
-                                                <span class="badge group-badge">142 Members</span>
-                                            </div>
-                                            <p class="result-subtext">University Group • Taft Avenue, Manila</p>
-                                            <p class="result-bio">Bio</p>
-                                        </div>
-                                        <div class="result-actions">
-                                            <button class="btn-primary">Join Group</button>
-                                        </div>
-                                    </article>
-
-                                    <article class="result-card">
-                                        <div class="result-icon group-icon">👥</div>
-                                        <div class="result-details">
-                                            <div class="result-header">
-                                                <h4>House of Solomon</h4>
-                                                <span class="badge group-badge">142 Members</span>
-                                            </div>
-                                            <p class="result-subtext">University Group • Taft Avenue, Manila</p>
-                                            <p class="result-bio">Bio</p>
-                                        </div>
-                                        <div class="result-actions">
-                                            <button class="btn-primary">Join Group</button>
-                                        </div>
-                                    </article>
-
+                                    {{else}}
+                                    <p>No communities available yet.</p>
+                                    {{/each}}
                                 </div>
                             </section>
 

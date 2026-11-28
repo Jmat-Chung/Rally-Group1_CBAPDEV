@@ -37,10 +37,25 @@ const searchController = {
 
 			const incomingRequests = await db.findMany('users', { uname: { $in: currentUser.requestReceived || [] } });
 
+			const dynamicCommunities = await db.findMany('communities', {});
+
+			const communities = dynamicCommunities.map(community => {
+				community.memberCount = community.members ? community.members.length : 0;
+
+				community.isMember = community.members
+					? community.members.some(member => member.uname === currentUname)
+					: false;
+
+				community.isAdmin = community.admin === currentUname;
+
+				return community;
+			});
+
 			var details = {
 				uname: currentUname,
 				players: playersWithStatus,
-				incomingRequests: incomingRequests
+				incomingRequests: incomingRequests,
+				communities: communities
 			};
 
 			response.render('search', details);
@@ -84,7 +99,7 @@ const searchController = {
 				convoID: convoID,
 				senderID: currentUname,
 				// default message when Person 1 follows Person 2 is "Person 1 followed Person 2!"
-				messageContent: `${currentUser.fname} ${currentUser.lname} followed ${targetUser.fname} ${targetUser.lname}!`,
+				messageContent: `${currentUser.fName} ${currentUser.lName} followed ${targetUser.fName} ${targetUser.lName}!`,
 				messageTime: new Date()
 			});
 
@@ -123,7 +138,7 @@ const searchController = {
 					convoID: convo.convoID,
 					senderID: currentUname,
 					// eto naman when Person 2 follow back kay Person 1 "Person 2 followed 
-					messageContent: `${currentUser.fname} ${currentUser.lname} followed ${requesterUser.fname} ${requesterUser.lname} back!`,
+					messageContent: `${currentUser.fName} ${currentUser.lName} followed ${requesterUser.fName} ${requesterUser.lName} back!`,
 					messageTime: new Date()
 				});
 				await mutualMsg.save();
