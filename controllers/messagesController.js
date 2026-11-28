@@ -100,7 +100,10 @@ const messagesController = {
 
                         messages = rawMessages.map(msg => {
                             const msgObj = msg.toObject ? msg.toObject() : msg;
+                            const isFollowNotice = Boolean(msgObj.isSystem) ||
+                                /^.+ followed .+( back)?!$/.test(msgObj.messageContent || '');
                             msgObj.isSent = (msgObj.senderID === currentUname);
+                            msgObj.canEdit = msgObj.isSent && !isFollowNotice;
                             msgObj.formattedTime = new Date(msgObj.messageTime).toLocaleTimeString([], {
                                 hour: 'numeric',
                                 minute: '2-digit'
@@ -200,23 +203,26 @@ const messagesController = {
 
     editMessage: async function(req, res) {
         try {
-            const message = await Message.findOneAndUpdate({
+            const existingMsg = await Message.findOne({
                 messageID: req.params.messageID,
                 senderID: req.query.uname
-            },
-            {
-                messageContent: req.body.content
-            },
-            {
-                new: true,
-                runValidators: true
+            });
+
+            if (!existingMsg) {
+                return res.status(404).json({ success: false, message: 'Message not found.' });
             }
-            );
 
-            if(!message)
-                return res.status(404).json({ success: false });
+            const isFollowNotice = Boolean(existingMsg.isSystem) ||
+                /^.+ followed .+( back)?!$/.test(existingMsg.messageContent || '');
 
-            res.json({ success: true, message: message});
+            if (isFollowNotice) {
+                return res.status(403).json({ success: false, message: 'Follow notifications cannot be edited.' });
+            }
+
+            existingMsg.messageContent = req.body.content;
+            await existingMsg.save();
+
+            res.json({ success: true, message: existingMsg });
         } catch (err) {
             console.error(err);
             res.status(500).json({success: false});

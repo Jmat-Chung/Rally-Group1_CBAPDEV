@@ -145,14 +145,16 @@
                             {{#unless isSent}}
                             <img src="{{../activeTargetUser.pfp}}" alt="Avatar" class="msg-avatar" />
                             {{/unless}}
-                            <div class="message-bubble">
-                                <p>{{messageContent}}</p>
-                                <span class="msg-timestamp">{{formattedTime}}</span>
-                                {{#if isSent}}
-                                <button class="edit-btn" type="button">Edit</button>
-                                <button class="delete-btn" type="button">Delete</button>
-                                {{/if}}
-                            </div>
+                        <div class="message-bubble">
+                            <p>{{messageContent}}</p>
+                            <span class="msg-timestamp">{{formattedTime}}</span>
+                            {{#if isSent}}
+                            {{#if canEdit}}
+                            <button class="edit-btn" type="button">Edit</button>
+                            {{/if}}
+                            <button class="delete-btn" type="button">Delete</button>
+                            {{/if}}
+                        </div>
                         </div>
                         {{/each}}
                         {{/if}}

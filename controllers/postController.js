@@ -62,6 +62,15 @@ function formatDateTime(dateVal) {
     });
 }
 
+async function isUserCommunityMember(communityID, uname) {
+    if (!communityID) return true;
+    if (!uname) return false;
+    const comm = await Community.findOne({ communityID: communityID }).lean();
+    if (!comm) return false;
+    if (comm.admin === uname) return true;
+    return Array.isArray(comm.members) && comm.members.some(m => m.uname === uname);
+}
+
 // Helper used by successController, profileController, searchController, and communityController
 async function enrichPostsWithInteractions(rawPosts, currentUname) {
     if (!Array.isArray(rawPosts) || rawPosts.length === 0) return [];
@@ -123,6 +132,16 @@ const postController = {
                     success: false,
                     message: 'Please include text, a photo, or a video.'
                 });
+            }
+
+            if (communityID) {
+                const isMember = await isUserCommunityMember(communityID, uname);
+                if (!isMember) {
+                    return res.status(403).json({
+                        success: false,
+                        message: 'You must be a member of this community to post.'
+                    });
+                }
             }
 
             const photoPath = saveBase64Media(photoData, 'post_img');
@@ -315,6 +334,10 @@ const postController = {
                 return res.status(404).json({ success: false, message: 'Post not found.' });
             }
 
+            if (post.community && !(await isUserCommunityMember(post.community, uname))) {
+                return res.status(403).json({ success: false, message: 'Join this community to like posts.' });
+            }
+
             const likes = Array.isArray(post.likes) ? post.likes : [];
             const alreadyLiked = likes.includes(uname);
 
@@ -351,6 +374,10 @@ const postController = {
             const targetPost = await Post.findOne({ postID: postID });
             if (!targetPost) {
                 return res.status(404).json({ success: false, message: 'Original post not found.' });
+            }
+
+            if (targetPost.community && !(await isUserCommunityMember(targetPost.community, uname))) {
+                return res.status(403).json({ success: false, message: 'Join this community to share posts.' });
             }
 
             // If sharing a post that is already a share, reference the root original post
@@ -436,6 +463,10 @@ const postController = {
                 return res.status(404).json({ success: false, message: 'Post not found.' });
             }
 
+            if (post.community && !(await isUserCommunityMember(post.community, uname))) {
+                return res.status(403).json({ success: false, message: 'Join this community to comment.' });
+            }
+
             const newComment = await Comment.create({
                 postID: postID,
                 uname: uname,
@@ -474,6 +505,16 @@ const postController = {
 
             if (!commentContent) {
                 return res.status(400).json({ success: false, message: 'Comment cannot be empty.' });
+            }
+
+            const existingComment = await Comment.findOne({ commentID: commentID });
+            if (!existingComment) {
+                return res.status(404).json({ success: false, message: 'Comment not found.' });
+            }
+
+            const parentPost = await Post.findOne({ postID: existingComment.postID });
+            if (parentPost && parentPost.community && !(await isUserCommunityMember(parentPost.community, uname))) {
+                return res.status(403).json({ success: false, message: 'Join this community to edit comments.' });
             }
 
             const updated = await Comment.findOneAndUpdate(
@@ -517,6 +558,10 @@ const postController = {
 
             const post = await Post.findOne({ postID: comment.postID });
             const isPostOwner = post && post.uname === uname;
+
+            if (post && post.community && !(await isUserCommunityMember(post.community, uname))) {
+                return res.status(403).json({ success: false, message: 'Join this community to delete comments.' });
+            }
 
             if (comment.uname !== uname && !isPostOwner) {
                 return res.status(403).json({ success: false, message: 'Unauthorized to delete this comment.' });

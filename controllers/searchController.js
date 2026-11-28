@@ -100,7 +100,8 @@ const searchController = {
 				senderID: currentUname,
 				// default message when Person 1 follows Person 2 is "Person 1 followed Person 2!"
 				messageContent: `${currentUser.fName} ${currentUser.lName} followed ${targetUser.fName} ${targetUser.lName}!`,
-				messageTime: new Date()
+				messageTime: new Date(),
+				isSystem: true
 			});
 
 			await followMsg.save();
@@ -139,7 +140,8 @@ const searchController = {
 					senderID: currentUname,
 					// eto naman when Person 2 follow back kay Person 1 "Person 2 followed 
 					messageContent: `${currentUser.fName} ${currentUser.lName} followed ${requesterUser.fName} ${requesterUser.lName} back!`,
-					messageTime: new Date()
+					messageTime: new Date(),
+					isSystem: true
 				});
 				await mutualMsg.save();
 				convo.messages.push(msgID);

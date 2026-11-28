@@ -23,10 +23,14 @@ var messageSchema = new mongoose.Schema({
 		type: String,
 		required: true
 	},
-	messageTime:{
+	messageTime: {
 		type: Date,
 		default: Date.now,
 		required: true
+	},
+	isSystem: {
+		type: Boolean,
+		default: false
 	}
 });
 

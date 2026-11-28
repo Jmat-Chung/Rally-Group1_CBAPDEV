@@ -97,15 +97,17 @@ const communityController = {
                         joinRequests: foundComm.joinRequests || []
                     };
                     
-                    const activeCommPosts = (foundComm.posts || [])
-                        .filter(post => !post.isDeleted)
-                        .sort((a, b) => new Date(b.postTime) - new Date(a.postTime));
+                    if (isMember) {
+                        const activeCommPosts = (foundComm.posts || [])
+                            .filter(post => !post.isDeleted)
+                            .sort((a, b) => new Date(b.postTime) - new Date(a.postTime));
 
-                    const enrichedCommPosts = await postController.enrichPostsWithInteractions(activeCommPosts, currentUname);
-                    communityPosts = enrichedCommPosts.map(post => ({
-                        ...post,
-                        communityName: foundComm.communityName
-                    }));
+                        const enrichedCommPosts = await postController.enrichPostsWithInteractions(activeCommPosts, currentUname);
+                        communityPosts = enrichedCommPosts.map(post => ({
+                            ...post,
+                            communityName: foundComm.communityName
+                        }));
+                    }
                 }
             }
 
