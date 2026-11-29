@@ -30,7 +30,8 @@ const loginController = {
 
 			if (user) {
 				console.log('Login successful');
-				return response.redirect('/success?fname=' + user.fname + '&lname=' + user.lname + '&uname=' + user.uname);
+				return response.redirect('/success?fname=' + encodeURIComponent(user.fName || user.fname || '') + '&lname=' + encodeURIComponent(user.lName || user.lname || '') + '&uname=' + encodeURIComponent(user.uname)
+);
 			} else {
 				return response.render('login.hbs', { error: 'Invalid email or password.' });
 			}

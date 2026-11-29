@@ -126,11 +126,10 @@
 
                                 <div class="results-list">
                                     {{#each players}}
-                                    <article class="result-card">
-                                        {{#if pfp}}
-                                        <img src="{{pfp}}" alt="Community Avatar" class="result-avatar">
+                                    <article class="result-card player-card" data-rating="{{rating}}">
+                                        <img src="{{#if pfp}}{{pfp}}{{else}}/img/pfps/jmat.jpg{{/if}}" alt="Player Avatar" class="result-avatar">
                                         <div class="result-details">
-                                            {{/if}}
+
 
                                             <div class="result-header">
                                                 <h4>{{fName}} {{lName}}</h4>
@@ -371,11 +370,12 @@
 
                                 <div class="filter-group">
                                     <label>Skill Level</label>
-                                    <select class="filter-select">
-                                        <option>Any Level</option>
-                                        <option>Beginner (1.0 - 2.5)</option>
-                                        <option>Intermediate (3.0 - 3.5)</option>
-                                        <option>Advanced (4.0+)</option>
+                                    <select class="filter-select" id="ratingFilter">
+                                        <option value="all">Any Level</option>
+                                        <option value="beginner">Beginner (1.0 - 2.5)</option>
+                                        <option value="intermediate">Intermediate (3.0 - 3.5)</option>
+                                        <option value="advanced">Advanced (4.0+)</option>
+                                        <option value="unrated">Unrated</option>
                                     </select>
                                 </div>
 

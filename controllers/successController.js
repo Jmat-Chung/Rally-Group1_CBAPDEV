@@ -23,8 +23,8 @@ const successController = {
                 return response.redirect('/login');
             }
 
-            const fname = request.query.fname || user.fname || user.fName;
-            const lname = request.query.lname || user.lname || user.lName;
+            const fname = user.fName || user.fname || '';
+            const lname = user.lName || user.lname || '';
 
             let posts = [];
             let drafts = [];

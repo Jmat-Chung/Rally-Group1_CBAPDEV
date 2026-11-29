@@ -657,8 +657,32 @@ $(document).ready(function() {
         showTab(sectionIndex + 1);
     });
     
-    //default
-    showTab(0);
+    //player rating filter
+    function filterPlayers() {
+        const level = $("#ratingFilter").val();
+
+        $(".player-card").each(function () {
+            const rating = parseFloat($(this).attr("data-rating"));
+
+            let show = false;
+
+            if (level === "all") {
+                show = true;
+            } else if (level === "beginner") {
+                show = rating >= 1.0 && rating <= 2.5;
+            } else if (level === "intermediate") {
+                show = rating >= 3.0 && rating <= 3.5;
+            } else if (level === "advanced") {
+                show = rating >= 4.0;
+            } else if (level === "unrated") {
+                show = isNaN(rating);
+            }
+
+            $(this).toggle(show);
+        });
+    }
+
+    $("#ratingFilter").on("change", filterPlayers);
 
     // Helper to convert File to Base64 Data URL
     function fileToDataURL(file) {
