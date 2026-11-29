@@ -6,6 +6,7 @@ const Comment = require('../models/commentModel.js');
 const Community = require('../models/communityModel.js');
 const Convo = require('../models/convoModel.js');
 const Message = require('../models/messageModel.js');
+const User = require('../models/userModel.js');
 
 const uploadsDir = path.join(__dirname, '..', 'public', 'uploads');
 
@@ -39,7 +40,8 @@ const settingsController = {
 				uname: user.uname,
 				fname: user.fname || user.fName,
 				lname: user.lname || user.lName,
-				pfp: user.pfp || './img/pfps/jmat.jpg'
+				pfp: user.pfp || './img/pfps/jmat.jpg',
+				accountType: user.accountType
 			});
 		} catch (err) {
 			console.error('Error loading settings page:', err);
@@ -142,7 +144,45 @@ const settingsController = {
 				message: 'Internal server error while deleting account.'
 			});
 		}
+	},
+
+	applyCoach: async function (request, response){
+		const uname = (request.query.uname || request.body.uname || '').trim();
+
+		if (!uname) {
+			return response.status(400).json({
+				success: false,
+				message: 'Missing username.'
+			});
+		}
+
+		try{
+			const user = await db.findOne('users', {uname: uname});
+			if(!user){
+				return response.status(400).json({
+					success: false,
+					message: 'Account not foudn'
+				});
+			}
+
+			await db.updateOne('users', {uname: uname}, { $set: {accountType: 'coach'}});
+
+			return response.status(200).json({
+				success: true,
+				message: 'Account verified',
+				accountType: 'coach'
+			});
+
+		} catch (err) {
+			return response.status(500).json({
+				success: false,
+				message: 'Failed to verify coach'
+			});
+		}
+
+
 	}
+
 };
 
 module.exports = settingsController;

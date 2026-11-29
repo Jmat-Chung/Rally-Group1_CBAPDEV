@@ -1750,4 +1750,39 @@ $(document).on("submit", "#chatForm", function(e) {
         });
     });
 
+    $(".settings-popup").on("click", "#apply-coach", function (event) {
+        event.preventDefault();
+        const $btn = $(this);
+        const uname = getActiveUname();
+
+        if (!uname) {
+            alert("Unable to identify logged-in user.");
+            return;
+        }
+
+        $.ajax({
+            url: "/settings/apply-coach",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify({ uname: uname }),
+            success: function (res) {
+                if (res.success) {
+                    if (currentUser) {
+                        currentUser.accountType = res.accountType || "coach";
+                        localStorage.setItem("rallyUser", JSON.stringify(currentUser));
+                    }
+                    $btn.text("Coach Active");
+                    alert("Your account is now a coach account!");
+                } else {
+                    alert(res.message || "Failed to update account type.");
+                    $btn.prop("disabled", false).text("Apply Coach");
+                }
+            },
+            error: function (xhr) {
+                alert(xhr.responseJSON?.message || "Failed to update account type.");
+                $btn.prop("disabled", false).text("Apply Coach");
+            }
+        });
+    });
+
 });

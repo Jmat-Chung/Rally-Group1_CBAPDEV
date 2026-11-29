@@ -36,7 +36,9 @@ app.post('/lessons/progress', lessonsController.updateLessonProgress);
 
 
 app.get('/settings', settingsController.getSettings);
+app.post('/settings/apply-coach', settingsController.applyCoach);
 app.delete('/settings/delete-account', settingsController.deleteAccount);
+
 app.get('/profile', profileController.getProfile);
 app.post('/update-pfp', profileController.updatePfp);
 
