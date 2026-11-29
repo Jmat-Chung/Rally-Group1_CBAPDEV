@@ -31,6 +31,11 @@ var userSchema = new mongoose.Schema({
 		type: String,
 		required: true
 	},
+	accountType: {
+		type: String,
+		enum: ['player', 'coach'],
+		default: 'player'
+	},
 	rating: {
 		type: String,
 		required: false

@@ -27,6 +27,7 @@ const registerController = {
 		var lname = request.body.lname.trim();
 		var bday = request.body.birthday;
 		var uname = request.body.username.trim();
+		var accountType = request.body.accountType || 'player';
 
 		// Check if password and confirm password match
 		if (pw !== cpw) {
@@ -51,9 +52,10 @@ const registerController = {
 				uname: uname,
 				email: email,
 				pw: pw,
-				fname: fname,
-				lname: lname,
-				bday: bday
+				fName: fname,
+				lName: lname,
+				bday: bday,
+				accountType: 'player'
 			});
 
 			console.log('User inserted successfully');

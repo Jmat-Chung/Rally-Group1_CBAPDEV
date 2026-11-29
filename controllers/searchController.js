@@ -24,7 +24,19 @@ const searchController = {
 				return response.redirect('/login');
 			}
 			let excludedUnames = [currentUname];
-			const dynamicPlayers = await db.findMany('users', { uname: { $nin: excludedUnames } });
+
+			const dynamicPlayers = await db.findMany('users', {
+				uname: { $nin: excludedUnames },
+				$or: [
+					{ accountType: 'player' },
+					{ accountType: { $exists: false } }
+				]
+			});
+
+			const dynamicCoaches = await db.findMany('users', {
+				uname: { $nin: excludedUnames },
+				accountType: 'coach'
+			});
 
 			const playersWithStatus = dynamicPlayers.map(player => {
 				const playerObj = player.toObject ? player.toObject() : player;
@@ -32,6 +44,14 @@ const searchController = {
 				playerObj.isRequested = currentUser.requestSent && currentUser.requestSent.includes(player.uname);
 				playerObj.hasReceivedRequest = currentUser.requestReceived && currentUser.requestReceived.includes(player.uname);
 				return playerObj;
+			});
+
+			const coachesWithStatus = dynamicCoaches.map(coach => {
+				const coachObj = coach.toObject ? coach.toObject() : coach;
+				coachObj.isFriend = currentUser.friends && currentUser.friends.includes(coach.uname);
+				coachObj.isRequested = currentUser.requestSent && currentUser.requestSent.includes(coach.uname);
+				coachObj.hasReceivedRequest = currentUser.requestReceived && currentUser.requestReceived.includes(coach.uname);
+				return coachObj;
 			});
 
 
@@ -54,6 +74,7 @@ const searchController = {
 			var details = {
 				uname: currentUname,
 				players: playersWithStatus,
+				coaches: coachesWithStatus,
 				incomingRequests: incomingRequests,
 				communities: communities
 			};
