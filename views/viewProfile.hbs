@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rally - {{fname}} {{lname}}'s Profile</title>
+    <title>Rally - {{fName}} {{lName}}'s Profile</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,7 +58,7 @@
             <a href="/profile?uname={{currentUser.uname}}" class="sidebar-profile" data-pfp="{{currentUser.pfp}}">
                 <img src="{{currentUser.pfp}}" alt="Profile">
                 <div>
-                    <p>{{currentUser.fname}} {{currentUser.lname}}</p>
+                    <p>{{currentUser.fName}} {{currentUser.lName}}</p>
                     <p>Profile Information</p>
                 </div>
             </a>
@@ -75,7 +75,7 @@
                     <div class="profile-info">
                         <img src="{{pfp}}" alt="Profile Picture" class="profile-picture">
                         <div class="profile-details">
-                            <h1>{{fname}} {{lname}}</h1>
+                            <h1>{{fName}} {{lName}}</h1>
 
                             <div class="profile-meta">
                                 <span>@{{uname}}</span>
@@ -184,7 +184,7 @@
                                     <div style="display: flex; align-items: center; gap: 10px;">
                                         <img src="{{../pfp}}" alt="Profile">
                                         <div>
-                                            <h4>{{../fname}} {{../lname}}</h4>
+                                            <h4>{{../fName}} {{../lName}}</h4>
                                             <p>{{formattedTime}}</p>
                                         </div>
                                     </div>

@@ -684,6 +684,21 @@ $(document).ready(function() {
 
     $("#ratingFilter").on("change", filterPlayers);
 
+    // Court location filter
+    function filterCourts() {
+        const location = $("#locationFilter").val();
+
+        $(".court-card").each(function () {
+            const courtLocation = $(this).attr("data-location");
+
+            $(this).toggle(
+                location === "all" || location === courtLocation
+            );
+        });
+    }
+
+    $("#locationFilter").on("change", filterCourts);
+
     // Helper to convert File to Base64 Data URL
     function fileToDataURL(file) {
         return new Promise((resolve, reject) => {

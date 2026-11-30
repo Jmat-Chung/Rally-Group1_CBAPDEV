@@ -221,7 +221,7 @@
 
                                 <div class="results-list">
 
-                                    <article class="result-card">
+                                    <article class="result-card court-card" data-location="cavite">
                                         <div class="result-icon court-icon">📍</div>
                                         <div class="result-details">
                                             <div class="result-header">
@@ -236,7 +236,7 @@
                                         </div>
                                     </article>
 
-                                    <article class="result-card">
+                                    <article class="result-card court-card" data-location="laguna">
                                         <div class="result-icon court-icon">📍</div>
                                         <div class="result-details">
                                             <div class="result-header">
@@ -251,7 +251,7 @@
                                         </div>
                                     </article>
 
-                                    <article class="result-card">
+                                    <article class="result-card court-card" data-location="laguna">
                                         <div class="result-icon court-icon">📍</div>
                                         <div class="result-details">
                                             <div class="result-header">
@@ -266,7 +266,7 @@
                                         </div>
                                     </article>
 
-                                    <article class="result-card">
+                                    <article class="result-card court-card" data-location="cavite">
                                         <div class="result-icon court-icon">📍</div>
                                         <div class="result-details">
                                             <div class="result-header">
@@ -281,7 +281,7 @@
                                         </div>
                                     </article>
 
-                                    <article class="result-card">
+                                    <article class="result-card court-card" data-location="laguna">
                                         <div class="result-icon court-icon">📍</div>
                                         <div class="result-details">
                                             <div class="result-header">
@@ -359,12 +359,14 @@
                                 <h3>Search Filters</h3>
                                 <div class="filter-group">
                                     <label>Location / Area</label>
-                                    <select class="filter-select">
-                                        <option>All Locations</option>
-                                        <option>Manila / Taft</option>
-                                        <option>Makati City</option>
-                                        <option>BGC / Taguig</option>
-                                        <option>Quezon City</option>
+                                    <select class="filter-select" id="locationFilter">
+                                        <option value="all">All Locations</option>
+                                        <option value="manila">Manila / Taft</option>
+                                        <option value="makati">Makati City</option>
+                                        <option value="taguig">BGC / Taguig</option>
+                                        <option value="quezon">Quezon City</option>
+                                        <option value="cavite">Cavite</option>
+                                        <option value="laguna">Laguna</option>
                                     </select>
                                 </div>
 

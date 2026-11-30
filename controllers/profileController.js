@@ -79,8 +79,8 @@ const profileController = {
             );
             
             response.render('profile', {
-                fname: user.fName,
-                lname: user.lName,
+                fName: user.fName,
+                lName: user.lName,
                 uname: user.uname,
                 email: user.email,
                 bday: user.bday,

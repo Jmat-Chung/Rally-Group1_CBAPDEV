@@ -283,8 +283,8 @@ const searchController = {
 
 			targetProfile.currentUser = {
 				uname: currentUser.uname,
-				fname: currentUser.fName || '',
-				lname: currentUser.lName || '',
+				fName: currentUser.fName || '',
+				lName: currentUser.lName || '',
 				pfp: normalizePath(currentUser.pfp, '/img/pfps/jmat.jpg')
 			};
 
