@@ -23,8 +23,8 @@ const successController = {
                 return response.redirect('/login');
             }
 
-            const fname = user.fName || user.fname || '';
-            const lname = user.lName || user.lname || '';
+            const fname = user.fName || '';
+            const lname = user.lName || '';
 
             let posts = [];
             let drafts = [];

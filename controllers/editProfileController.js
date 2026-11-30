@@ -22,8 +22,8 @@ const editProfileController = {
 			}
 			response.render('editProfile', {
 				uname: user.uname,
-				fname: user.fname,
-				lname: user.lname,
+				fname: user.fName,
+				lname: user.lName,
 				rating: user.rating || '',
 				pfp: user.pfp || 'img/pfps/jmat.jpg',
 				bio: user.bio || '',

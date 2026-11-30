@@ -40,6 +40,8 @@ const searchController = {
 
 			const playersWithStatus = dynamicPlayers.map(player => {
 				const playerObj = player.toObject ? player.toObject() : player;
+				playerObj.fname = player.fName;
+				playerObj.lname = player.lName;
 				playerObj.isFriend = currentUser.friends && currentUser.friends.includes(player.uname);
 				playerObj.isRequested = currentUser.requestSent && currentUser.requestSent.includes(player.uname);
 				playerObj.hasReceivedRequest = currentUser.requestReceived && currentUser.requestReceived.includes(player.uname);
@@ -48,6 +50,8 @@ const searchController = {
 
 			const coachesWithStatus = dynamicCoaches.map(coach => {
 				const coachObj = coach.toObject ? coach.toObject() : coach;
+				coachObj.fname = coach.fName;
+				coachObj.lname = coach.lName;
 				coachObj.isFriend = currentUser.friends && currentUser.friends.includes(coach.uname);
 				coachObj.isRequested = currentUser.requestSent && currentUser.requestSent.includes(coach.uname);
 				coachObj.hasReceivedRequest = currentUser.requestReceived && currentUser.requestReceived.includes(coach.uname);
@@ -209,8 +213,8 @@ const searchController = {
 			};
 
 			const targetProfile = targetUser.toObject ? targetUser.toObject() : { ...targetUser };
-			targetProfile.fname = targetUser.fname || targetUser.fName || '';
-			targetProfile.lname = targetUser.lname || targetUser.lName || '';
+			targetProfile.fname = targetUser.fName || '';
+			targetProfile.lname = targetUser.lName || '';
 			targetProfile.pfp = normalizePath(targetUser.pfp, '/img/pfps/jmat.jpg');
 
 			const friendsCount = targetUser.friends ? targetUser.friends.length : 0;

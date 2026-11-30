@@ -57,8 +57,8 @@ const messagesController = {
 
                 let chatItem = {
                     uname: otherUser.uname,
-                    fname: otherUser.fname,
-                    lname: otherUser.lname,
+                    fname: otherUser.fName,
+                    lname: otherUser.lName,
                     pfp: otherUser.pfp || '/img/pfps/jmat.jpg',
                     lastMessage: lastMessagePreview,
                     lastMessageTimeNum: lastMessageTimeNum,
@@ -117,8 +117,8 @@ const messagesController = {
             // current user stuff
             const currentUserObj = {
                 uname: currentUser.uname,
-                fname: currentUser.fname,
-                lname: currentUser.lname,
+                fname: currentUser.fName,
+                lname: currentUser.lName,
                 pfp: currentUser.pfp || '/img/pfps/jmat.jpg'
             };
             response.render('messages', {
