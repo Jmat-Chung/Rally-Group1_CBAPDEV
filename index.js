@@ -11,6 +11,82 @@ $(document).ready(function() {
 
     let currentUser = JSON.parse(localStorage.getItem("rallyUser") || "null");
 
+    // Pop-up notification
+    function showNotif(message, type = "info") {
+        const notif = $("<div>")
+            .addClass("rally-notif " + type)
+            .text(message);
+
+        $("body").append(notif);
+
+        setTimeout(function () {
+            notif.addClass("show");
+        }, 10);
+
+        setTimeout(function () {
+            notif.removeClass("show");
+
+            setTimeout(function () {
+                notif.remove();
+            }, 300);
+        }, 3000);
+    }
+
+    // Shows a pop-up confirmation box instead of alert box
+    function showConfirm(message, title = "Are you sure?") {
+        return new Promise(function (resolve) {
+
+            // Remove any existing confirmation modal
+            $(".rally-confirm-modal").remove();
+
+            const modal = $(`
+            <div class="rally-confirm-modal">
+                <div class="rally-confirm-box">
+                    <h3>${title}</h3>
+                    <p>${message}</p>
+
+                    <div class="rally-confirm-actions">
+                        <button type="button" class="rally-confirm-cancel">
+                            Cancel
+                        </button>
+
+                        <button type="button" class="rally-confirm-yes">
+                            Confirm
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `);
+
+            $("body").append(modal);
+
+            function closeModal(result) {
+                modal.remove();
+                resolve(result);
+            }
+
+            modal.find(".rally-confirm-cancel").on("click", function () {
+                closeModal(false);
+            });
+
+            modal.find(".rally-confirm-yes").on("click", function () {
+                closeModal(true);
+            });
+
+            modal.on("click", function (event) {
+                if (event.target === this) {
+                    closeModal(false);
+                }
+            });
+
+            $(document).one("keydown.confirmModal", function (event) {
+                if (event.key === "Escape") {
+                    closeModal(false);
+                }
+            });
+        });
+    }
+
     // Save to localStorage right after login (/success?fname=...&lname=...&uname=...)
     if (urlUname && (urlFname || !currentUser)) {
         currentUser = {
@@ -68,6 +144,42 @@ $(document).ready(function() {
         $("#pfpInput").click();
     });
 
+    // Delete profile picture
+    $("#deletePfpBtn").on("click", function () {
+
+        if (!currentUser || !currentUser.uname) {
+            showNotif("Unable to identify logged-in user.", "error");
+            return;
+        }
+
+        const defaultPfp = "/img/pfps/defaultpfp.jpg";
+
+        $.ajax({
+            url: "/delete-pfp",
+            type: "POST",
+            contentType: "application/json",
+            data: JSON.stringify({
+                uname: currentUser.uname
+            }),
+
+            success: function (res) {
+                if (res.success) {
+                    currentUser.pfp = defaultPfp;
+                    localStorage.setItem("rallyUser", JSON.stringify(currentUser));
+
+                    $(".header-buttons img[alt='Profile'], .sidebar-profile img, .post-input img, .profile-picture")
+                        .attr("src", defaultPfp);
+
+                    showNotif("Profile picture deleted!", "success");
+                }
+            },
+
+            error: function (xhr) {
+                showNotif(xhr.responseJSON?.message || "Failed to delete profile picture.", "error");
+            }
+        });
+    });
+
     // Resize image on a canvas and save to MongoDB
     $("#pfpInput").on("change", function () {
         const file = this.files[0];
@@ -110,11 +222,11 @@ $(document).ready(function() {
                             localStorage.setItem("rallyUser", JSON.stringify(currentUser));
                             $(".header-buttons img[alt='Profile'], .sidebar-profile img, .post-input img, .profile-picture")
                                 .attr("src", res.pfp);
-                            alert("Profile picture updated!");
+                            showNotif("Profile picture updated!", "success");
                         }
                     },
                     error: function () {
-                        alert("Failed to update profile picture.");
+                        showNotif("Failed to update profile picture.", "error");
                     }
                 });
             };
@@ -194,7 +306,7 @@ $(document).ready(function() {
         }
 
         if (!messageID) { //le error handling
-            alert("MessageID is missing.");
+            showNotif("MessageID is missing.", "error");
             return;
         }
 
@@ -215,13 +327,13 @@ $(document).ready(function() {
             },
 
             error: function(xhr) {
-                alert(xhr.responseJSON?.message || "Failed to edit message.");
+                showNotif(xhr.responseJSON?.message || "Failed to edit message.", "error");
             }
         });
     });
 
     //delete msg  
-    $(".chat-messages-scroll").on("click", ".delete-btn", function() {
+    $(".chat-messages-scroll").on("click", ".delete-btn", async function() {
         //$(this).closest(".message-row").remove(); //remove msg bubble
 
         const messageRow = $(this).closest(".message-row"); //look for last msg
@@ -231,13 +343,16 @@ $(document).ready(function() {
         //$(".messages-item.active .messages-preview").text(latestMessage);
 
         if (!messageID) {
-            alert("Message ID is missing.");
+            showNotif("MessageID is missing.", "error");
             return;
            }
 
-        if (!confirm("Are you sure you want to delete this message?")) {
-            return;
-        }
+        const confirmed = await showConfirm(
+            "Are you sure you want to delete this message?",
+            "Delete Message"
+        );
+
+        if (!confirmed) return;
 
         const uname = new URLSearchParams(window.location.search).get("uname");
 
@@ -253,7 +368,7 @@ $(document).ready(function() {
             },
 
             error: function(xhr) {
-                alert(xhr.responseJSON?.message || "Failed to delete message.");
+                showNotif(xhr.responseJSON?.message || "Failed to delete message.", "error");
             }
         });
     });
@@ -264,7 +379,7 @@ $(document).ready(function() {
 
         if (email === "" || password === "") {
             event.preventDefault();
-            alert("Please fill in all fields.");
+            showNotif("Please fill in all fields.", "error");
             return;
         }
     });
@@ -276,11 +391,11 @@ $(document).ready(function() {
 
         if (email === "" || password === "" || cpassword === "") {
             event.preventDefault();
-            alert("Please fill in all fields.");
+            showNotif("Please fill in all fields.", "error");
             return;
         } else if (password !== cpassword) {
             event.preventDefault();
-            alert("Passwords do not match.");
+            showNotif("Passwords do not match.", "error");
             return;
         }
     });
@@ -296,11 +411,11 @@ $(document).ready(function() {
 
         if (email === "" || password === "" || cpassword === "" || fname === "" || lname === "" || birthday === "" || username === "") {
             event.preventDefault();
-            alert("Please fill in all fields.");
+            showNotif("Please fill in all fields.", "error");
             return;
         } else if (password !== cpassword) {
             event.preventDefault();
-            alert("Passwords do not match.");
+            showNotif("Passwords do not match.", "error");
             return;
         }
     });
@@ -356,7 +471,7 @@ $(document).ready(function() {
 
         const uname = new URLSearchParams(window.location.search).get("uname") || (currentUser && currentUser.uname);
         if (!uname) {
-            alert("Unable to identify logged-in user.");
+            showNotif("Unable to identify logged-in user.", "error");
             return;
         }
 
@@ -369,15 +484,15 @@ $(document).ready(function() {
             success: function (res) {
                 if (res.success) {
                     localStorage.removeItem("rallyUser");
-                    alert("Your account has been permanently deleted.");
+                    showNotif("Your account has been permanently deleted.", "success");
                     window.location.href = "/register";
                 } else {
-                    alert(res.message || "Failed to delete account.");
+                    showNotif(res.message || "Failed to delete account.", "error");
                     deleteBtn.prop("disabled", false).text("Delete Account");
                 }
             },
             error: function (xhr) {
-                alert(xhr.responseJSON?.message || "Failed to delete account.");
+                showNotif(xhr.responseJSON?.message || "Failed to delete account.", "error");
                 deleteBtn.prop("disabled", false).text("Delete Account");
             }
         });
@@ -429,9 +544,10 @@ $(document).ready(function() {
             setTimeout(function() {
                 $("#copyLinkBtn").text("Copy Link");
             }, 2000);
+            showNotif("Link copied to clipboard.", "success");
 
         } catch (error) {
-            alert("Unable to copy link. Please copy it manually.");
+            showNotif("Unable to copy link. Please copy it manually.", "error");
         }
     });
 
@@ -794,12 +910,12 @@ $(document).ready(function() {
         const communityID = $(".post-create").attr("data-community-id") || null;
 
         if (!uname) {
-            alert("Unable to identify logged-in user.");
+            showNotif("Unable to identify logged-in user.", "error");
             return;
         }
 
         if (!postTitle && !postCaption && !selectedPhoto && !selectedVideo && !existingDraftPhoto && !existingDraftVideo) {
-            alert("Please write something or attach a photo/video.");
+            showNotif("Please write something or attach a photo/video.", "error");
             return;
         }
 
@@ -821,12 +937,12 @@ $(document).ready(function() {
                     }),
                     success: function (res) {
                         if (res.success) {
-                            alert(isDraft ? "Draft updated!" : "Draft published!");
+                            showNotif(isDraft ? "Draft updated!" : "Draft published!", "success");
                             location.reload();
                         }
                     },
                     error: function (xhr) {
-                        alert(xhr.responseJSON?.message || "Failed to save draft.");
+                        showNotif(xhr.responseJSON?.message || "Failed to save draft.", "error");
                     }
                 });
                 return;
@@ -847,17 +963,17 @@ $(document).ready(function() {
                 }),
                 success: function (response) {
                     if (response.success) {
-                        alert(isDraft ? "Draft saved!" : "Post created successfully!");
+                        showNotif(isDraft ? "Draft saved!" : "Post created successfully!", "success");
                         location.reload();
                     }
                 },
                 error: function (xhr) {
-                    alert(xhr.responseJSON?.message || "Failed to create post.");
+                    showNotif(xhr.responseJSON?.message || "Failed to create post.", "error");
                 }
             });
         } catch (err) {
             console.error(err);
-            alert("Error reading selected media file.");
+            showNotif("Error reading selected media file.", "error");
         }
     }
 
@@ -898,12 +1014,12 @@ $(document).ready(function() {
             data: JSON.stringify({ publishDraft: true }),
             success: function (res) {
                 if (res.success) {
-                    alert("Draft published!");
+                    showNotif("Draft published!", "success");
                     location.reload();
                 }
             },
             error: function () {
-                alert("Failed to publish draft.");
+                showNotif("Failed to publish draft.", "error");
             }
         });
     });
@@ -920,9 +1036,10 @@ $(document).ready(function() {
             type: "DELETE",
             success: function (res) {
                 if (res.success) location.reload();
+                showNotif("Draft deleted.", "success");
             },
             error: function () {
-                alert("Failed to delete draft.");
+                showNotif("Failed to delete draft.", "error");
             }
         });
     });
@@ -948,12 +1065,12 @@ $(document).ready(function() {
             type: "DELETE",
             success: function (response) {
                 if (response.success) {
-                    alert(permanent ? "Post permanently deleted." : "Post moved to Trash.");
+                    showNotif(permanent ? "Post permanently deleted." : "Post moved to Trash.", "success");
                     location.reload();
                 }
             },
             error: function (xhr) {
-                alert(xhr.responseJSON?.message || "Failed to delete post.");
+                showNotif(xhr.responseJSON?.message || "Failed to delete post.", "error");
             }
         });
     });
@@ -968,12 +1085,12 @@ $(document).ready(function() {
             type: "PUT",
             success: function (res) {
                 if (res.success) {
-                    alert("Post restored to your profile!");
+                    showNotif("Post restored to your profile!", "success");
                     location.reload();
                 }
             },
             error: function () {
-                alert("Failed to restore post.");
+                showNotif("Failed to restore post.", "error");
             }
         });
     });
@@ -990,12 +1107,12 @@ $(document).ready(function() {
             type: "DELETE",
             success: function (res) {
                 if (res.success) {
-                    alert("Post permanently deleted.");
+                    showNotif("Post permanently deleted.", "success");
                     location.reload();
                 }
             },
             error: function () {
-                alert("Failed to permanently delete post.");
+                showNotif("Failed to permanently delete post.", "error");
             }
         });
     });
@@ -1107,17 +1224,17 @@ $(document).ready(function() {
                     }),
                     success: function (response) {
                         if (response.success) {
-                            alert("Post updated successfully!");
+                            showNotif("Post updated successfully!", "success");
                             location.reload();
                         }
                     },
                     error: function (xhr) {
-                        alert(xhr.responseJSON?.message || "Failed to update post.");
+                        showNotif(xhr.responseJSON?.message || "Failed to update post.", "error");
                         saveBtn.prop("disabled", false);
                     }
                 });
             } catch (err) {
-                alert("Failed to process media file.");
+                showNotif("Failed to process media file.", "error");
                 saveBtn.prop("disabled", false);
             }
         });
@@ -1162,15 +1279,15 @@ $(document).ready(function() {
 
             success: function (response) {
                 if (response.success) {
-                    alert("Match recorded successfully!");
+                    showNotif("Match recorded successfully!", "success");
                     location.reload();
                 } else {
-                    alert(response.message);
+                    showNotif(response.message, "error");
                 }
             },
 
             error: function (xhr) {
-                alert(xhr.responseJSON?.message || "Failed to save match.");
+                showNotif(xhr.responseJSON?.message || "Failed to save match.", "error");
             }
         });
     });
@@ -1187,15 +1304,15 @@ $(document).ready(function() {
 
             success: function (response) {
                 if (response.success) {
-                    alert("Practice recorded successfully!");
+                    showNotif("Practice recorded successfully!", "success");
                     location.reload();
                 } else {
-                    alert(response.message);
+                    showNotif(response.message, "error");
                 }
             },
 
             error: function (xhr) {
-                alert(xhr.responseJSON?.message || "Failed to save practice.");
+                showNotif(xhr.responseJSON?.message || "Failed to save practice.", "error");
             }
         });
     });
@@ -1221,15 +1338,15 @@ $(document).ready(function() {
 
             success: function (response) {
                 if (response.success) {
-                    alert("Match deleted successfully!");
+                    showNotif("Match deleted successfully!", "success");
                     location.reload();
                 } else {
-                    alert(response.message);
+                    showNotif(response.message, "error");
                 }
             },
 
             error: function (xhr) {
-                alert(xhr.responseJSON?.message || "Failed to delete match.");
+                showNotif(xhr.responseJSON?.message || "Failed to delete match.", "error");
             }
         });
     });
@@ -1255,15 +1372,15 @@ $(document).ready(function() {
 
             success: function (response) {
                 if (response.success) {
-                    alert("Practice deleted successfully!");
+                    showNotif("Practice deleted successfully!", "success");
                     location.reload();
                 } else {
-                    alert(response.message);
+                    showNotif(response.message, "error");
                 }
             },
 
             error: function (xhr) {
-                alert(xhr.responseJSON?.message || "Failed to delete practice.");
+                showNotif(xhr.responseJSON?.message || "Failed to delete practice.", "error");
             }
         });
     });
@@ -1318,12 +1435,12 @@ $(document).ready(function() {
                     }),
                     success: function (res) {
                         if (res.success) {
-                            alert("Community picture updated!");
+                            showNotif("Community picture updated!", "success");
                             location.reload();
                         }
                     },
                     error: function () {
-                        alert("Failed to update community picture.");
+                        showNotif("Failed to update community picture.", "error");
                     }
                 });
             };
@@ -1346,7 +1463,7 @@ $(document).ready(function() {
                 if (res.success) location.reload();
             },
             error: function () {
-                alert("Failed to delete community post.");
+                showNotif("Failed to delete community post.", "error");
             }
         });
     });
@@ -1372,7 +1489,7 @@ $(document).on("click", ".connect-btn", function() {
             }
         },
         error: function() {
-            alert("Failed to send friend request.");
+            showNotif("Failed to send friend request.", "error");
         }
     });
 });
@@ -1393,7 +1510,7 @@ $(document).on("click", ".accept-btn", function() {
             }
         },
         error: function() {
-            alert("Failed to accept friend request.");
+            showNotif("Failed to accept friend request.", "error");
         }
     });
 
@@ -1469,7 +1586,7 @@ $(document).on("submit", "#chatForm", function(e) {
             }
         },
         error: function() {
-            alert('Failed to send message.');
+            showNotif('Failed to send message.', 'error');
         }
     });
 });
@@ -1494,7 +1611,7 @@ $(document).on("submit", "#chatForm", function(e) {
         const uname = getActiveUname();
 
         if (!uname) {
-            alert('Please log in to like posts.');
+            showNotif('Please log in to like posts.', 'error');
             return;
         }
 
@@ -1511,7 +1628,7 @@ $(document).on("submit", "#chatForm", function(e) {
                 }
             },
             error: function (xhr) {
-                alert(xhr.responseJSON?.message || 'Failed to update like.');
+                showNotif(xhr.responseJSON?.message || 'Failed to update like.', 'error');
             },
             complete: function () {
                 $btn.prop('disabled', false);
@@ -1558,7 +1675,7 @@ $(document).on("submit", "#chatForm", function(e) {
         const replyTo = $form.attr('data-reply-to') || '';
 
         if (!uname) {
-            alert('Please log in to comment.');
+            showNotif('Please log in to comment.', 'error');
             return;
         }
         if (!commentContent) return;
@@ -1607,7 +1724,7 @@ $(document).on("submit", "#chatForm", function(e) {
                 }
             },
             error: function (xhr) {
-                alert(xhr.responseJSON?.message || 'Failed to post comment.');
+                showNotif(xhr.responseJSON?.message || 'Failed to post comment.', 'error');
             },
             complete: function () {
                 $submitBtn.prop('disabled', false);
@@ -1639,7 +1756,7 @@ $(document).on("submit", "#chatForm", function(e) {
                 }
             },
             error: function (xhr) {
-                alert(xhr.responseJSON?.message || 'Failed to edit comment.');
+                showNotif(xhr.responseJSON?.message || 'Failed to edit comment.', 'error');
             }
         });
     });
@@ -1663,7 +1780,7 @@ $(document).on("submit", "#chatForm", function(e) {
                 }
             },
             error: function (xhr) {
-                alert(xhr.responseJSON?.message || 'Failed to delete comment.');
+                showNotif(xhr.responseJSON?.message || 'Failed to delete comment.', 'error');
             }
         });
     });
@@ -1692,7 +1809,7 @@ $(document).on("submit", "#chatForm", function(e) {
     $(document).on('click', '.share-post-btn', function () {
         const uname = getActiveUname();
         if (!uname) {
-            alert('Please log in to share posts.');
+            showNotif('Please log in to share posts.', 'error');
             return;
         }
 
@@ -1749,7 +1866,7 @@ $(document).on("submit", "#chatForm", function(e) {
                         activeShareBtn.find('.share-count').text(res.sharesCount);
                     }
                     $('#rallyRepostModal').hide();
-                    alert('Shared to your Profile and Home Feed!');
+                    showNotif('Shared to your Profile and Home Feed!', 'success');
                     const path = window.location.pathname;
                     if (path === '/index' || path === '/success' || path === '/profile') {
                         location.reload();
@@ -1757,7 +1874,7 @@ $(document).on("submit", "#chatForm", function(e) {
                 }
             },
             error: function (xhr) {
-                alert(xhr.responseJSON?.message || 'Failed to share post.');
+                showNotif(xhr.responseJSON?.message || 'Failed to share post.', 'error');
             },
             complete: function () {
                 $confirmBtn.prop('disabled', false).text('Share Now');
@@ -1771,7 +1888,7 @@ $(document).on("submit", "#chatForm", function(e) {
         const uname = getActiveUname();
 
         if (!uname) {
-            alert("Unable to identify logged-in user.");
+            showNotif("Unable to identify logged-in user.", "error");
             return;
         }
 
@@ -1787,14 +1904,14 @@ $(document).on("submit", "#chatForm", function(e) {
                         localStorage.setItem("rallyUser", JSON.stringify(currentUser));
                     }
                     $btn.text("Coach Active");
-                    alert("Your account is now a coach account!");
+                    showNotif("Your account is now a coach account!", "success");
                 } else {
-                    alert(res.message || "Failed to update account type.");
+                    showNotif(res.message || "Failed to update account type.", "error");
                     $btn.prop("disabled", false).text("Apply Coach");
                 }
             },
             error: function (xhr) {
-                alert(xhr.responseJSON?.message || "Failed to update account type.");
+                showNotif(xhr.responseJSON?.message || "Failed to update account type.", "error");
                 $btn.prop("disabled", false).text("Apply Coach");
             }
         });

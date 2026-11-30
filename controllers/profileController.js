@@ -135,6 +135,38 @@ const profileController = {
             console.error("Error updating profile picture:", error);
             return response.status(500).json({ success: false, message: 'Failed to update profile picture.' });
         }
+    },
+
+    deletePfp: async function (request, response) {
+        const { uname } = request.body;
+
+        if (!uname) {
+            return response.status(400).json({
+                success: false,
+                message: 'Missing username.'
+            });
+        }
+
+        try {
+            await db.updateOne(
+                'users',
+                { uname: uname },
+                { $unset: { pfp: "" } }
+            );
+
+            return response.status(200).json({
+                success: true,
+                pfp: '/img/pfps/jmat.jpg'
+            });
+
+        } catch (error) {
+            console.error("Error deleting profile picture:", error);
+
+            return response.status(500).json({
+                success: false,
+                message: 'Failed to delete profile picture.'
+            });
+        }
     }
 };
 
