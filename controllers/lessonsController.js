@@ -53,8 +53,8 @@ const lessonsController = {
 
 			response.render('lessons', {
 				uname: user ? user.uname : '',
-				fname: user ? user.fName : 'Guest',
-				lname: user ? user.lName : '',
+				fName: user ? user.fName : 'Guest',
+				lName: user ? user.lName : '',
 				pfp: (user && user.pfp) ? user.pfp : './img/pfps/jmat.jpg',
 				lessons: lessons,
 				completedCount: completedCount

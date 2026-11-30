@@ -40,8 +40,8 @@ const searchController = {
 
 			const playersWithStatus = dynamicPlayers.map(player => {
 				const playerObj = player.toObject ? player.toObject() : player;
-				playerObj.fname = player.fName;
-				playerObj.lname = player.lName;
+				playerObj.fName = player.fName;
+				playerObj.lName = player.lName;
 				playerObj.isFriend = currentUser.friends && currentUser.friends.includes(player.uname);
 				playerObj.isRequested = currentUser.requestSent && currentUser.requestSent.includes(player.uname);
 				playerObj.hasReceivedRequest = currentUser.requestReceived && currentUser.requestReceived.includes(player.uname);
@@ -50,8 +50,8 @@ const searchController = {
 
 			const coachesWithStatus = dynamicCoaches.map(coach => {
 				const coachObj = coach.toObject ? coach.toObject() : coach;
-				coachObj.fname = coach.fName;
-				coachObj.lname = coach.lName;
+				coachObj.fName = coach.fName;
+				coachObj.lName = coach.lName;
 				coachObj.isFriend = currentUser.friends && currentUser.friends.includes(coach.uname);
 				coachObj.isRequested = currentUser.requestSent && currentUser.requestSent.includes(coach.uname);
 				coachObj.hasReceivedRequest = currentUser.requestReceived && currentUser.requestReceived.includes(coach.uname);
@@ -77,6 +77,8 @@ const searchController = {
 
 			var details = {
 				uname: currentUname,
+				fName: currentUser.fName,
+				lName: currentUser.lName,
 				players: playersWithStatus,
 				coaches: coachesWithStatus,
 				incomingRequests: incomingRequests,
@@ -213,8 +215,8 @@ const searchController = {
 			};
 
 			const targetProfile = targetUser.toObject ? targetUser.toObject() : { ...targetUser };
-			targetProfile.fname = targetUser.fName || '';
-			targetProfile.lname = targetUser.lName || '';
+			targetProfile.fName = targetUser.fName || '';
+			targetProfile.lName = targetUser.lName || '';
 			targetProfile.pfp = normalizePath(targetUser.pfp, '/img/pfps/jmat.jpg');
 
 			const friendsCount = targetUser.friends ? targetUser.friends.length : 0;
@@ -281,8 +283,8 @@ const searchController = {
 
 			targetProfile.currentUser = {
 				uname: currentUser.uname,
-				fname: currentUser.fname || currentUser.fName || '',
-				lname: currentUser.lname || currentUser.lName || '',
+				fname: currentUser.fName || '',
+				lname: currentUser.lName || '',
 				pfp: normalizePath(currentUser.pfp, '/img/pfps/jmat.jpg')
 			};
 

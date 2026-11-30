@@ -6,8 +6,8 @@ $(document).ready(function() {
     // Keep Logged in user between pages
     const pageParams = new URLSearchParams(window.location.search);
     const urlUname = pageParams.get("uname");
-    const urlFname = pageParams.get("fname");
-    const urlLname = pageParams.get("lname");
+    const urlFname = pageParams.get("fName");
+    const urlLname = pageParams.get("lName");
 
     let currentUser = JSON.parse(localStorage.getItem("rallyUser") || "null");
 
@@ -15,8 +15,8 @@ $(document).ready(function() {
     if (urlUname && (urlFname || !currentUser)) {
         currentUser = {
             uname: urlUname,
-            fname: urlFname || (currentUser && currentUser.fname) || "",
-            lname: urlLname || (currentUser && currentUser.lname) || ""
+            fName: urlFname || (currentUser && currentUser.fName) || "",
+            lName: urlLname || (currentUser && currentUser.lName) || ""
         };
         localStorage.setItem("rallyUser", JSON.stringify(currentUser));
     }
@@ -40,8 +40,8 @@ $(document).ready(function() {
         });
 
         
-        if (currentUser.fname) {
-            $(".sidebar-profile div p:first-child").text(currentUser.fname + " " + currentUser.lname);
+        if (currentUser.fName) {
+            $(".sidebar-profile div p:first-child").text(currentUser.fName + " " + currentUser.lName);
         }
     }
 
@@ -599,7 +599,7 @@ $(document).ready(function() {
     });
 
     const tabs = $(".search-filters button");
-    const sections = $(".search-results-main > .search-section");
+    const sections = $(".search-results-main > .search-section").not(".followers-section");
 
     const categories = [
         "All Results",

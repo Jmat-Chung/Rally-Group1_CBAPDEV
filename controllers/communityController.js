@@ -114,8 +114,8 @@ const communityController = {
             // current user stuff 
             const currentUserObj = {
                 uname: currentUser.uname,
-                fname: currentUser.fName,
-                lname: currentUser.lName,
+                fName: currentUser.fName,
+                lName: currentUser.lName,
                 pfp: currentUser.pfp || '/img/pfps/jmat.jpg'
             };
 
