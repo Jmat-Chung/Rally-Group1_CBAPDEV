@@ -1654,7 +1654,7 @@ $(document).on("submit", "#chatForm", function(e) {
     });
 
     // 7. SHARE / REPOST MODAL & SUBMISSION
-    if ($('#rallyRepostModal').length === 0) {
+    if ($('.share-post-btn').length > 0 && $('#rallyRepostModal').length === 0) {
         $('body').append(`
             <div id="rallyRepostModal" class="rally-share-modal">
                 <div class="rally-share-modal-box">
