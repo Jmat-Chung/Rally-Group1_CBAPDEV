@@ -82,3 +82,40 @@ STATISTICS
 Create Stats - Users can publish their stats from the lessons or drills they have accomplished.
 Read Stats - Users can view their stats and the stats of other users that were published.
 Delete Stats - Users can remove stats from their profile.
+
+
+npm init
+
+npm install supervisor -g
+
+npm install dotenv
+
+npm install express --save
+
+npm install hbs
+
+npm install body-parser
+
+npm install mongodb
+
+npm install mongoose
+
+
+or just do npm install
+
+npx supervisor server.js
+
+1. Install dependencies
+
+	npm install
+
+2. Create env
+
+	PORT=3000
+	HOSTNAME=localhost
+
+3. Run MongoDB
+
+4. Start the server
+
+	npx supervisor server.js
