@@ -87,14 +87,13 @@ $(document).ready(function() {
         });
     }
 
-    function showPostDeleteConfirm(callback) {
+    function showDeleteConfirm(callback) {
         $(".rally-confirm-modal").remove();
 
         const modal = $(`
         <div class="rally-confirm-modal">
             <div class="rally-confirm-box">
-                <h3>Delete Post</h3>
-                <p>What would you like to do with this post?</p>
+                <h3>Are you sure you want to delete?</h3>
 
                 <div class="rally-confirm-actions">
                     <button type="button" class="rally-confirm-cancel">Cancel</button>
@@ -1005,7 +1004,7 @@ $(document).ready(function() {
         const postID = post.attr("data-post-id");
         const uname = getActiveUname();
 
-        showPostDeleteConfirm(function(confirmed) {
+        showDeleteConfirm(function(confirmed) {
             if (!confirmed) return;
 
             $.ajax({
@@ -1231,30 +1230,30 @@ $(document).ready(function() {
         const id = $(this).attr("data-id");
         const uname = $("#matchForm input[name='uname']").val();
 
-        if (!confirm("Are you sure you want to delete this match?")) {
-            return;
-        }
+        showDeleteConfirm(function(confirmed) {
+            if (!confirmed) return;
 
-        $.ajax({
-            url: "/statistics/delete-match",
-            type: "POST",
-            data: {
-                id: id,
-                uname: uname
-            },
+            $.ajax({
+                url: "/statistics/delete-match",
+                type: "POST",
+                data: {
+                    id: id,
+                    uname: uname
+                },
 
-            success: function (response) {
-                if (response.success) {
-                    showNotif("Match deleted successfully!", "success");
-                    location.reload();
-                } else {
-                    showNotif(response.message, "error");
+                success: function(response) {
+                    if (response.success) {
+                        showNotif("Match deleted successfully!", "success");
+                        location.reload();
+                    } else {
+                        showNotif(response.message, "error");
+                    }
+                },
+
+                error: function(xhr) {
+                    showNotif(xhr.responseJSON?.message || "Failed to delete match.", "error");
                 }
-            },
-
-            error: function (xhr) {
-                showNotif(xhr.responseJSON?.message || "Failed to delete match.", "error");
-            }
+            });
         });
     });
 
@@ -1265,30 +1264,30 @@ $(document).ready(function() {
         const id = $(this).attr("data-id");
         const uname = $("#practiceForm input[name='uname']").val();
 
-        if (!confirm("Are you sure you want to delete this practice record?")) {
-            return;
-        }
+        showDeleteConfirm(function(confirmed) {
+            if (!confirmed) return;
 
-        $.ajax({
-            url: "/statistics/delete-practice",
-            type: "POST",
-            data: {
-                id: id,
-                uname: uname
-            },
+            $.ajax({
+                url: "/statistics/delete-practice",
+                type: "POST",
+                data: {
+                    id: id,
+                    uname: uname
+                },
 
-            success: function (response) {
-                if (response.success) {
-                    showNotif("Practice deleted successfully!", "success");
-                    location.reload();
-                } else {
-                    showNotif(response.message, "error");
+                success: function(response) {
+                    if (response.success) {
+                        showNotif("Practice deleted successfully!", "success");
+                        location.reload();
+                    } else {
+                        showNotif(response.message, "error");
+                    }
+                },
+
+                error: function(xhr) {
+                    showNotif(xhr.responseJSON?.message || "Failed to delete practice.", "error");
                 }
-            },
-
-            error: function (xhr) {
-                showNotif(xhr.responseJSON?.message || "Failed to delete practice.", "error");
-            }
+            });
         });
     });
 
@@ -1361,17 +1360,20 @@ $(document).ready(function() {
         const postID = $(this).closest(".post").attr("data-post-id");
         const uname = getActiveUname();
 
-        if (!confirm("Delete this post?")) return;
+        showDeleteConfirm(function(confirmed) {
+            if (!confirmed) return;
 
-        $.ajax({
-            url: "/community/post/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname),
-            type: "DELETE",
-            success: function (res) {
-                if (res.success) location.reload();
-            },
-            error: function () {
-                showNotif("Failed to delete community post.", "error");
-            }
+            $.ajax({
+                url: "/community/post/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname),
+                type: "DELETE",
+                success: function(res) {
+                    if (res.success) location.reload();
+                    showNotif("Community post deleted successfully.", "success");
+                },
+                error: function() {
+                    showNotif("Failed to delete community post.", "error");
+                }
+            });
         });
     });
 
@@ -1497,9 +1499,6 @@ $(document).on("submit", "#chatForm", function(e) {
         }
     });
 });
-    // =========================================================================
-    // LIKES, COMMENTS (WITH REPLIES), & SHARE / REPOST FUNCTIONALITY
-    // =========================================================================
 
     function escapeHtml(str) {
         return String(str || '')
@@ -1510,7 +1509,7 @@ $(document).on("submit", "#chatForm", function(e) {
             .replace(/'/g, '&#039;');
     }
 
-    // 1. LIKE / UNLIKE POST
+    // LIKE / UNLIKE POST
     $(document).on('click', '.like-post-btn', function () {
         const $btn = $(this);
         const $post = $btn.closest('.post');
@@ -1543,7 +1542,7 @@ $(document).on("submit", "#chatForm", function(e) {
         });
     });
 
-    // 2. TOGGLE COMMENTS DRAWER
+    // TOGGLE COMMENTS
     $(document).on('click', '.toggle-comments-btn', function () {
         const $post = $(this).closest('.post');
         const $section = $post.find('.post-comments-section');
@@ -1554,7 +1553,7 @@ $(document).on("submit", "#chatForm", function(e) {
         });
     });
 
-    // 3. REPLY TO A COMMENT
+    // REPLY TO A COMMENT
     $(document).on('click', '.reply-comment-btn', function () {
         const replyToUname = $(this).attr('data-reply-to');
         const $form = $(this).closest('.post-comments-section').find('.comment-form');
@@ -1570,7 +1569,7 @@ $(document).on("submit", "#chatForm", function(e) {
         $form.find('.replying-banner').hide();
     });
 
-    // 4. SUBMIT NEW COMMENT
+    // SUBMIT NEW COMMENT
     $(document).on('submit', '.comment-form', function (e) {
         e.preventDefault();
         const $form = $(this);
@@ -1639,7 +1638,7 @@ $(document).on("submit", "#chatForm", function(e) {
         });
     });
 
-    // 5. EDIT COMMENT
+    // EDIT COMMENT
     $(document).on('click', '.edit-comment-btn', function () {
         const $item = $(this).closest('.comment-item');
         const commentID = $item.attr('data-comment-id');
@@ -1668,31 +1667,33 @@ $(document).on("submit", "#chatForm", function(e) {
         });
     });
 
-    // 6. DELETE COMMENT
+    // DELETE COMMENT
     $(document).on('click', '.delete-comment-btn', function () {
         const $item = $(this).closest('.comment-item');
         const $post = $item.closest('.post');
         const commentID = $item.attr('data-comment-id');
         const uname = getActiveUname();
 
-        if (!confirm('Delete this comment?')) return;
+        showDeleteConfirm(function(confirmed) {
+            if (!confirmed) return;
 
-        $.ajax({
-            url: '/comments/' + encodeURIComponent(commentID) + '?uname=' + encodeURIComponent(uname),
-            type: 'DELETE',
-            success: function (res) {
-                if (res.success) {
-                    $item.remove();
-                    $post.find('.comment-count').text(res.commentCount);
+            $.ajax({
+                url: '/comments/' + encodeURIComponent(commentID) + '?uname=' + encodeURIComponent(uname),
+                type: 'DELETE',
+                success: function(res) {
+                    if (res.success) {
+                        $item.remove();
+                        $post.find('.comment-count').text(res.commentCount);
+                    }
+                },
+                error: function(xhr) {
+                    showNotif(xhr.responseJSON?.message || 'Failed to delete comment.', 'error');
                 }
-            },
-            error: function (xhr) {
-                showNotif(xhr.responseJSON?.message || 'Failed to delete comment.', 'error');
-            }
+            });
         });
     });
 
-    // 7. SHARE / REPOST MODAL & SUBMISSION
+    // SHARE / REPOST MODAL & SUBMISSION
     if ($('.share-post-btn').length > 0 && $('#rallyRepostModal').length === 0) {
         $('body').append(`
             <div id="rallyRepostModal" class="rally-share-modal">

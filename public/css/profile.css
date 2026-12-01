@@ -538,12 +538,3 @@
     background-color: #dc2626;
     color: #ffffff;
 }
-
-.draft-actions {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    flex-wrap: nowrap;
-    gap: 8px;
-    flex: 0 0 auto;
-}
