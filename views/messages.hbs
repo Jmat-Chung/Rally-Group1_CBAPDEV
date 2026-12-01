@@ -130,9 +130,9 @@
                 <main class="middle-panel">
                     <header class="chat-header">
                         <div class="chat-user-info">
-                            <img src="{{activeTargetUser.pfp}}" alt="{{activeTargetUser.fname}}" class="header-pfp" />
+                            <img src="{{activeTargetUser.pfp}}" alt="{{activeTargetUser.fName}}" class="header-pfp" />
                             <div>
-                                <h2>{{activeTargetUser.fname}} {{activeTargetUser.lname}}</h2>
+                                <h2>{{activeTargetUser.fName}} {{activeTargetUser.lName}}</h2>
                                 <span class="user-status">@{{activeTargetUser.uname}}</span>
                             </div>
                         </div>
@@ -172,8 +172,8 @@
 
                 <aside class="right-panel">
                     <div class="profile-card">
-                        <img src="{{activeTargetUser.pfp}}" alt="{{activeTargetUser.fname}}" class="profile-big-avatar" />
-                        <h2>{{activeTargetUser.fname}} {{activeTargetUser.lname}}</h2>
+                        <img src="{{activeTargetUser.pfp}}" alt="{{activeTargetUser.fName}}" class="profile-big-avatar" />
+                        <h2>{{activeTargetUser.fName}} {{activeTargetUser.lName}}</h2>
                         <span class="profile-handle">@{{activeTargetUser.uname}}</span>
                         <p class="profile-bio">{{#if activeTargetUser.bio}}{{activeTargetUser.bio}}{{else}}Ready to rally!{{/if}}</p>
                         <a href="/profile/view?uname={{activeTargetUser.uname}}&current={{currentUser.uname}}">
