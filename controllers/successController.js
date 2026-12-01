@@ -1,5 +1,6 @@
 const db = require('../models/db.js');
 const Post = require('../models/postModel.js');
+const Community = require('../models/communityModel.js');
 const postController = require('./postController.js');
 
 const successController = {
@@ -31,18 +32,44 @@ const successController = {
             let postCount = 0;
 
             try {
+                const userCommunities = await Community.find({
+                    $or: [
+                        { admin: uname },
+                        { 'members.uname': uname }
+                    ]
+                }).lean();
+
+                const joinedCommIds = userCommunities.map(c => c.communityID);
+                const commMap = {};
+                for (const c of userCommunities) {
+                    commMap[c.communityID] = c;
+                }
+
                 const rawPosts = await Post.find({
                     isDraft: { $ne: true },
                     isDeleted: { $ne: true },
                     $or: [
                         { community: { $exists: false } },
                         { community: null },
-                        { community: "" }
+                        { community: "" },
+                        { community: { $in: joinedCommIds } }
                     ]
                 }).sort({ postTime: -1 }).lean();
 
-                postCount = rawPosts.filter(post => post.uname === uname).length;
-                posts = await postController.enrichPostsWithInteractions(rawPosts, uname);
+                postCount = rawPosts.filter(
+                    post => post.uname === uname && !post.community
+                ).length;
+
+                const enriched = await postController.enrichPostsWithInteractions(rawPosts, uname);
+                posts = enriched.map(post => {
+                    const comm = post.community ? commMap[post.community] : null;
+                    const isCommAdmin = Boolean(comm && comm.admin === uname);
+                    return {
+                        ...post,
+                        communityName: comm ? comm.communityName : (post.community || null),
+                        canDeleteCommPost: Boolean(post.community && (post.isOwner || isCommAdmin))
+                    };
+                });
             } catch (postErr) {
                 console.error('Error loading posts:', postErr);
             }

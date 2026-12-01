@@ -663,6 +663,16 @@ $(document).ready(function() {
             $(this).hide();
         }
     });
+
+    // Open Court Details Modal in Search page
+    $(document).on("click", ".view-court-btn", function () {
+        const $btn = $(this);
+        $("#courtModalName").text($btn.attr("data-name") || "");
+        $("#courtModalBadge").text($btn.attr("data-badge") || "");
+        $("#courtModalAddress").text($btn.attr("data-address") || "");
+        $("#courtModalImg").attr("src", $btn.attr("data-image") || "");
+        $("#courtModal").css("display", "flex");
+    });
     
     function pauseModalVideos($modal) {
         $modal.find("video").each(function () {
@@ -1481,31 +1491,57 @@ $(document).ready(function() {
         });
     });
 
-// dis when adding fren
+    // dis when adding fren
 
-$(document).on("click", ".connect-btn", function() {
-    const button = $(this);
-    const targetUname = button.attr("data-uname");
-    const urlParams = new URLSearchParams(window.location.search);
-    const currentUname = urlParams.get("uname");
+    $(document).on("click", ".connect-btn", function () {
+        const button = $(this);
+        const targetUname = button.attr("data-uname");
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentUname = window.location.pathname.startsWith("/profile/view")
+            ? (urlParams.get("current") || (currentUser && currentUser.uname))
+            : (urlParams.get("uname") || (currentUser && currentUser.uname));
 
-    $.ajax({
-        url: `/connect?uname=${currentUname}`,
-        type: "POST",
-        data: { targetUname: targetUname },
-        success: function(res) {
-            if (res.success) {
-                button.text("Following")
-                      .removeClass("btn-primary connect-btn")
-                      .addClass("btn-secondary")
-                      .prop("disabled", true);
+        $.ajax({
+            url: `/connect?uname=${encodeURIComponent(currentUname)}`,
+            type: "POST",
+            data: { targetUname: targetUname },
+            success: function (res) {
+                if (res.success) {
+                    button.text("Following")
+                        .removeClass("btn-primary connect-btn")
+                        .addClass("btn-secondary")
+                        .prop("disabled", true);
+                }
+            },
+            error: function () {
+                showNotif("Failed to send friend request.", "error");
             }
-        },
-        error: function() {
-            showNotif("Failed to send friend request.", "error");
-        }
+        });
     });
-});
+
+
+    $(document).on("click", ".accept-btn", function () {
+        const button = $(this);
+        const requesterUname = button.attr("data-uname");
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentUname = window.location.pathname.startsWith("/profile/view")
+            ? (urlParams.get("current") || (currentUser && currentUser.uname))
+            : (urlParams.get("uname") || (currentUser && currentUser.uname));
+
+        $.ajax({
+            url: `/accept-request?uname=${encodeURIComponent(currentUname)}`,
+            type: "POST",
+            data: { requesterUname: requesterUname },
+            success: function (res) {
+                if (res.success) {
+                    location.reload();
+                }
+            },
+            error: function () {
+                showNotif("Failed to accept friend request.", "error");
+            }
+        });
+    });
 
 
 $(document).on("click", ".accept-btn", function() {

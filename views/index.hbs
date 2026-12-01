@@ -130,8 +130,21 @@
                         <article class="post" data-post-id="{{postID}}" data-photo="{{photo}}" data-video="{{video}}">
                             <div class="post-info">
                                 <span class="post-author">@{{uname}}</span>
+                                {{#if community}}
+                                <span class="post-community-badge" style="font-size: 12px; font-weight: 600; color: #16a34a;">• in {{communityName}}</span>
+                                {{/if}}
                                 <span class="post-time">{{formattedTime}}</span>
 
+                                {{#if community}}
+                                {{#if canDeleteCommPost}}
+                                <div class="post-controls">
+                                    {{#if isOwner}}
+                                    <button type="button" class="edit-post-btn">Edit</button>
+                                    {{/if}}
+                                    <button type="button" class="delete-comm-post-btn">Delete</button>
+                                </div>
+                                {{/if}}
+                                {{else}}
                                 {{#if isOwner}}
                                 <div class="post-controls">
                                     {{#unless isShared}}
@@ -139,6 +152,7 @@
                                     {{/unless}}
                                     <button type="button" class="delete-post-btn">Delete</button>
                                 </div>
+                                {{/if}}
                                 {{/if}}
                             </div>
 
@@ -198,13 +212,13 @@
                                     <span class="like-label">{{#if isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{likeCount}}</span>)
                                 </button>
                                 <button type="button" class="post-action-btn toggle-comments-btn">
-                                     Comment (<span class="comment-count">{{commentCount}}</span>)
+                                    Comment (<span class="comment-count">{{commentCount}}</span>)
                                 </button>
                                 <button type="button" class="post-action-btn share-post-btn"
                                         data-author="{{#if isShared}}{{sharedFrom.originalAuthor}}{{else}}{{uname}}{{/if}}"
                                         data-title="{{#if isShared}}{{sharedFrom.originalTitle}}{{else}}{{postTitle}}{{/if}}"
                                         data-caption="{{#if isShared}}{{sharedFrom.originalCaption}}{{else}}{{postCaption}}{{/if}}">
-                                     Share (<span class="share-count">{{sharesCount}}</span>)
+                                    Share (<span class="share-count">{{sharesCount}}</span>)
                                 </button>
                             </div>
 

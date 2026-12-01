@@ -11,6 +11,7 @@
 
     <link rel="stylesheet" href="/css/universal.css">
     <link rel="stylesheet" href="/css/search.css">
+    <link rel="stylesheet" href="/css/lessons.css">
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" type="text/javascript"></script>
     <script src="/index.js"></script>
@@ -218,23 +219,8 @@
 
                                 <div class="results-list">
 
-                                    <article class="result-card court-card" data-location="cavite" data-type="outdoor">
-                                        <div class="result-icon court-icon">📍</div>
-                                        <div class="result-details">
-                                            <div class="result-header">
-                                                <h4>Village ni Jmat</h4>
-                                                <span class="badge court-badge">Outdoor • 2 Courts</span>
-                                            </div>
-                                            <p class="result-subtext">Cavite • 500 m away</p>
-                                            <p class="result-bio">Don't forget to reserve!</p>
-                                        </div>
-                                        <div class="result-actions">
-                                            <button class="btn-primary">View Courts</button>
-                                        </div>
-                                    </article>
-
                                     <article class="result-card court-card" data-location="laguna" data-type="covered">
-                                        <div class="result-icon court-icon">📍</div>
+                                        <img src="/img/courts/DLSUPickleballCourt.jpg" alt="DLSU Pickleball Courts" class="result-avatar" style="object-fit: cover;">
                                         <div class="result-details">
                                             <div class="result-header">
                                                 <h4>DLSU Pickleball Courts</h4>
@@ -244,12 +230,19 @@
                                             <p class="result-bio">Cant use it even if u wanted to</p>
                                         </div>
                                         <div class="result-actions">
-                                            <button class="btn-primary">View Courts</button>
+                                            <button type="button"
+                                                    class="btn-primary view-court-btn"
+                                                    data-name="DLSU Pickleball Courts"
+                                                    data-badge="Covered • 3 Courts"
+                                                    data-address="De La Salle University - Laguna Campus, Brgy. Malamig, Biñan, Laguna"
+                                                    data-image="/img/courts/DLSUPickleballCourt.jpg">
+                                                View Courts
+                                            </button>
                                         </div>
                                     </article>
 
-                                    <article class="result-card court-card" data-location="laguna" data-type-"indoor">
-                                        <div class="result-icon court-icon">📍</div>
+                                    <article class="result-card court-card" data-location="laguna" data-type="indoor">
+                                        <img src="/img/courts/CourtZeroPickleballCourt.jpg" alt="Court Zero" class="result-avatar" style="object-fit: cover;">
                                         <div class="result-details">
                                             <div class="result-header">
                                                 <h4>Court Zero</h4>
@@ -259,12 +252,19 @@
                                             <p class="result-bio">Indoor pickleball courts with cafe</p>
                                         </div>
                                         <div class="result-actions">
-                                            <button class="btn-primary">View Courts</button>
+                                            <button type="button"
+                                                    class="btn-primary view-court-btn"
+                                                    data-name="Court Zero"
+                                                    data-badge="Indoor • 6 Courts"
+                                                    data-address="Santa Rosa - Tagaytay Rd, Santa Rosa, Laguna"
+                                                    data-image="/img/courts/CourtZeroPickleballCourt.jpg">
+                                                View Courts
+                                            </button>
                                         </div>
                                     </article>
 
                                     <article class="result-card court-card" data-location="cavite" data-type="indoor">
-                                        <div class="result-icon court-icon">📍</div>
+                                        <img src="/img/courts/DinkCentralPickleballCourt.jpg" alt="Dink Central PH" class="result-avatar" style="object-fit: cover;">
                                         <div class="result-details">
                                             <div class="result-header">
                                                 <h4>Dink Central PH</h4>
@@ -274,12 +274,19 @@
                                             <p class="result-bio">Big indoor pickleball idk</p>
                                         </div>
                                         <div class="result-actions">
-                                            <button class="btn-primary">View Courts</button>
+                                            <button type="button"
+                                                    class="btn-primary view-court-btn"
+                                                    data-name="Dink Central PH"
+                                                    data-badge="Indoor • 6 Courts"
+                                                    data-address="Carmona / Silang, Cavite"
+                                                    data-image="/img/courts/DinkCentralPickleballCourt.jpg">
+                                                View Courts
+                                            </button>
                                         </div>
                                     </article>
 
                                     <article class="result-card court-card" data-location="laguna" data-type="indoor">
-                                        <div class="result-icon court-icon">📍</div>
+                                        <img src="/img/courts/AlphaPickleballCourt.jpg" alt="ALPHA & OMEGA PICKLEBALL" class="result-avatar" style="object-fit: cover;">
                                         <div class="result-details">
                                             <div class="result-header">
                                                 <h4>ALPHA & OMEGA PICKLEBALL</h4>
@@ -289,7 +296,14 @@
                                             <p class="result-bio">Indoor pickleball courts with free to use high-angle cameras</p>
                                         </div>
                                         <div class="result-actions">
-                                            <button class="btn-primary">View Courts</button>
+                                            <button type="button"
+                                                    class="btn-primary view-court-btn"
+                                                    data-name="ALPHA & OMEGA PICKLEBALL"
+                                                    data-badge="Indoor • 4 Courts"
+                                                    data-address="Calamba / Cabuyao, Laguna"
+                                                    data-image="/img/courts/AlphaPickleballCourt.jpg">
+                                                View Courts
+                                            </button>
                                         </div>
                                     </article>
 
@@ -398,6 +412,26 @@
             </div>
         </main>
 
+    </div>
+
+    <!-- Court Details Modal -->
+    <div id="courtModal" class="share-modal">
+        <div class="share-modal-content" style="max-width: 520px; text-align: left;">
+            <button type="button" class="share-close" id="closeCourtModalBtn">&times;</button>
+
+            <span id="courtModalBadge" class="badge court-badge" style="display: inline-block; margin-bottom: 8px;"></span>
+            <h2 id="courtModalName" style="margin-bottom: 12px;"></h2>
+
+            <img id="courtModalImg"
+                 src=""
+                 alt="Court Photo"
+                 style="width: 100%; height: 240px; object-fit: cover; border-radius: 10px; margin-bottom: 14px; border: 1px solid #e2e8f0;" />
+
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
+                <strong style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: #64748b; display: block; margin-bottom: 4px;">Address</strong>
+                <p id="courtModalAddress" style="margin: 0; font-size: 14px; font-weight: 500; color: #0f172a;"></p>
+            </div>
+        </div>
     </div>
 </body>
 </html>
