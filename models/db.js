@@ -2,8 +2,22 @@ const {MongoClient} = require('mongodb');
 
 const mongoose = require('mongoose');
 
-const url = 'mongodb://127.0.0.1:27017';
-const dbName = 'rallydb';
+
+
+const dotenv = require('dotenv');
+
+dotenv.config();
+var user = process.env.DB_USER;
+var pw = process.env.DB_PW;
+var cluster = process.env.DB_CLUSTER;
+var dbName = process.env.DB_NAME;
+
+const url = 'mongodb+srv://' + user + ':' + pw + '@' + cluster + '/' + dbName;
+
+
+
+//const url = 'mongodb://127.0.0.1:27017';
+//const dbName = 'rallydb';
 const options = {};
 
 const database = {
