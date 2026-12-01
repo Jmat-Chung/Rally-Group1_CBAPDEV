@@ -523,18 +523,20 @@
 /* Delete Record Buttons */
 .delete-match,
 .delete-practice {
-    padding: 7px 12px;
-    background-color: #fee2e2;
-    color: #b91c1c;
+    background-color: #ef4444;
+    color: #ffffff;
     border: none;
-    border-radius: 5px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 8px;
     cursor: pointer;
-    font-weight: 600;
 }
 
 .delete-match:hover,
 .delete-practice:hover {
-    background-color: #fecaca;
+    background-color: #dc2626;
+    color: #ffffff;
 }
 
 .draft-actions {

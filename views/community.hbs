@@ -383,8 +383,8 @@
                     <div class="community-actions">
                         {{#if activeCommunity.isAdmin}}
                         <input type="file" id="commPfpInput" accept="image/*" hidden>
-                        <button type="button" id="changeCommPfpBtn" data-comm-id="{{activeCommunity.communityID}}" class="btn-secondary btn-full">Change Community Picture</button>
-                        <button type="button" id="toggleEditCommBtn" class="btn-secondary btn-full">Edit Details & Guidelines</button>
+                        <button type="button" id="changeCommPfpBtn" data-comm-id="{{activeCommunity.communityID}}" class="btn-edit btn-full">Change Community Picture</button>
+                        <button type="button" id="toggleEditCommBtn" class="btn-edit btn-full">Edit Details & Guidelines</button>
 
                         <form id="editCommForm" action="/community/edit?uname={{currentUser.uname}}" method="POST" class="edit-community-form" style="display:none; margin-top: 10px;">
                             <input type="hidden" name="communityID" value="{{activeCommunity.communityID}}">

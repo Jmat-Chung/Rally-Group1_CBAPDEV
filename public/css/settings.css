@@ -104,15 +104,15 @@
 }
 
 .delete-btn {
-    background-color: #fef2f2;
-    color: #dc2626;
-    border: 1px solid rgba(220, 38, 38, 0.2);
+    background-color: #ef4444;
+    color: #ffffff;
+    border: none;
 }
 
-.delete-btn:hover {
-    background-color: #dc2626;
-    color: #ffffff;
-}
+    .delete-btn:hover {
+        background-color: #dc2626;
+        color: #ffffff;
+    }
 
 /* Toggle Switch Control */
 .toggle-switch {
