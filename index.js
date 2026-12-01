@@ -131,6 +131,57 @@ $(document).ready(function() {
         });
     }
 
+    function showEditModal(currentText, callback) {
+        $(".rally-edit-modal").remove();
+
+        const modal = $(`
+        <div class="rally-edit-modal">
+            <div class="rally-confirm-box">
+                <h3>Edit Message</h3>
+                <textarea class="rally-edit-input"></textarea>
+
+                <div class="rally-confirm-actions">
+                    <button type="button" class="rally-edit-cancel">Cancel</button>
+                    <button type="button" class="rally-edit-save">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    `);
+
+        $("body").append(modal);
+
+        modal.find(".rally-edit-input").val(currentText).focus();
+
+        function closeModal(result) {
+            modal.remove();
+            callback(result);
+        }
+
+        modal.find(".rally-edit-cancel").on("click", function() {
+            closeModal(null);
+        });
+
+        modal.find(".rally-edit-save").on("click", function() {
+            const editedText = modal.find(".rally-edit-input").val().trim();
+
+            if (editedText === "") {
+                showNotif("Message cannot be empty.", "error");
+                return;
+            }
+
+            closeModal(editedText);
+        });
+
+        modal.on("click", function(event) {
+            if (event.target === this) closeModal(null);
+        });
+
+        $(document).one("keydown.editModal", function(event) {
+            if (event.key === "Escape") closeModal(null);
+        });
+    }
+
+
     // Save to localStorage right after login (/success?fname=...&lname=...&uname=...)
     if (urlUname && (urlFname || !currentUser)) {
         currentUser = {
@@ -337,42 +388,42 @@ $(document).ready(function() {
         const messageRow = $(this).closest(".message-row");
         const messageID = messageRow.attr("data-message-id");
         const messageText = messageRow.find(".message-bubble p").first().text();
-        //const messageBubble = $(this).closest(".message-bubble"); //get the msg bubble to edit
-        //const messageText = messageBubble.find("p").text(); //get msg
-        const editedMessage = prompt("Edit:", messageText); //prompt for new msg
 
         const uname = new URLSearchParams(window.location.search).get("uname") || currentUser.uname;
-
-        
-        //no empty or cancelled edits
-        if (editedMessage === null || editedMessage.trim() === "") { 
-            return;
-        }
 
         if (!messageID) { //le error handling
             showNotif("MessageID is missing.", "error");
             return;
         }
 
-        $.ajax({
-            url: "/messages/" + encodeURIComponent(messageID) +
-             "?uname=" + encodeURIComponent(uname || ""),
-            type: "PUT",
-            contentType: "application/json",
+        showEditModal(messageText, function(editedMessage) {
 
-            data: JSON.stringify({
-                content: editedMessage.trim()
-            }),
-
-            success: function(response) {
-                if (response.success) {
-                    location.reload();
-                }
-            },
-
-            error: function(xhr) {
-                showNotif(xhr.responseJSON?.message || "Failed to edit message.", "error");
+            if (editedMessage === null) {
+                return;
             }
+
+            $.ajax({
+                url: "/messages/" + encodeURIComponent(messageID) +
+                    "?uname=" + encodeURIComponent(uname || ""),
+                type: "PUT",
+                contentType: "application/json",
+
+                data: JSON.stringify({
+                    content: editedMessage.trim()
+                }),
+
+                success: function(response) {
+                    if (response.success) {
+                        messageRow.find(".message-bubble p").first().text(editedMessage);
+
+                        showNotif("Message edited successfully!", "success");
+                    }
+                },
+
+                error: function(xhr) {
+                    showNotif(xhr.responseJSON?.message || "Failed to edit message.", "error");
+                }
+            });
         });
     });
 
@@ -1646,24 +1697,32 @@ $(document).on("submit", "#chatForm", function(e) {
         const currentText = $body.text().trim();
         const uname = getActiveUname();
 
-        const updatedText = prompt('Edit comment:', currentText);
-        if (updatedText === null || updatedText.trim() === '' || updatedText.trim() === currentText) {
+        if (!commentID) {
+            showNotif("Comment ID is missing.", "error");
             return;
         }
 
-        $.ajax({
-            url: '/comments/' + encodeURIComponent(commentID) + '?uname=' + encodeURIComponent(uname),
-            type: 'PUT',
-            contentType: 'application/json',
-            data: JSON.stringify({ commentContent: updatedText.trim() }),
-            success: function (res) {
-                if (res.success && res.comment) {
-                    $body.text(res.comment.commentContent);
-                }
-            },
-            error: function (xhr) {
-                showNotif(xhr.responseJSON?.message || 'Failed to edit comment.', 'error');
+        showEditModal(currentText, function(updatedText) {
+
+            if (updatedText === null || updatedText === currentText) {
+                return;
             }
+
+            $.ajax({
+                url: '/comments/' + encodeURIComponent(commentID) + '?uname=' + encodeURIComponent(uname),
+                type: 'PUT',
+                contentType: 'application/json',
+                data: JSON.stringify({ commentContent: updatedText.trim() }),
+                success: function(res) {
+                    if (res.success && res.comment) {
+                        $body.text(res.comment.commentContent);
+                        showNotif("Comment edited successfully", "success");
+                    }
+                },
+                error: function(xhr) {
+                    showNotif(xhr.responseJSON?.message || 'Failed to edit comment.', 'error');
+                }
+            });
         });
     });
 
