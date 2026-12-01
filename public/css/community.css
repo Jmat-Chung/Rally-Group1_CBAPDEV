@@ -492,3 +492,9 @@
         background-color: var(--color-primary-light);
         color: var(--color-primary);
     }
+
+.no-something {
+    padding: 20px;
+    text-align: center;
+    color: var(--color-text-muted);
+}
