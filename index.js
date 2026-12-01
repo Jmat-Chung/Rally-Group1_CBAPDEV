@@ -98,7 +98,6 @@ $(document).ready(function() {
 
                 <div class="rally-confirm-actions">
                     <button type="button" class="rally-confirm-cancel">Cancel</button>
-                    <button type="button" class="rally-confirm-trash">Move to Trash</button>
                     <button type="button" class="rally-confirm-yes">Delete Permanently</button>
                 </div>
             </div>
@@ -114,10 +113,6 @@ $(document).ready(function() {
 
         modal.find(".rally-confirm-cancel").on("click", function() {
             closeModal(null);
-        });
-
-        modal.find(".rally-confirm-trash").on("click", function() {
-            closeModal(false);
         });
 
         modal.find(".rally-confirm-yes").on("click", function() {
@@ -998,19 +993,21 @@ $(document).ready(function() {
         submitPost(this);
     });
 
-    // DELETE POST (Permanent Delete)
+    // DELETE POST
     $(document).on("click", ".delete-post-btn", function() {
         const post = $(this).closest(".post");
         const postID = post.attr("data-post-id");
         const uname = getActiveUname();
 
-        showPostDeleteConfirm(function() {
+        showPostDeleteConfirm(function(confirmed) {
+            if (!confirmed) return;
+
             $.ajax({
-                url: "/index/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname) + "&permanent=true",
+                url: "/index/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname),
                 type: "DELETE",
                 success: function(response) {
                     if (response.success) {
-                        showNotif("Post permanently deleted.", "success");
+                        showNotif("Post deleted successfully.", "success");
                         location.reload();
                     }
                 },
@@ -1018,28 +1015,6 @@ $(document).ready(function() {
                     showNotif(xhr.responseJSON?.message || "Failed to delete post.", "error");
                 }
             });
-        });
-    });
-
-    // PERMANENTLY DELETE FROM TRASH
-    $(document).on("click", ".perm-delete-post-btn", function () {
-        const postID = $(this).closest(".deleted-post-item").attr("data-post-id");
-        const uname = getActiveUname();
-
-        if (!confirm("Permanently delete this post? This cannot be undone.")) return;
-
-        $.ajax({
-            url: "/index/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname) + "&permanent=true",
-            type: "DELETE",
-            success: function (res) {
-                if (res.success) {
-                    showNotif("Post permanently deleted.", "success");
-                    location.reload();
-                }
-            },
-            error: function () {
-                showNotif("Failed to permanently delete post.", "error");
-            }
         });
     });
 
