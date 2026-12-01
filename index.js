@@ -87,6 +87,56 @@ $(document).ready(function() {
         });
     }
 
+    function showPostDeleteConfirm(callback) {
+        $(".rally-confirm-modal").remove();
+
+        const modal = $(`
+        <div class="rally-confirm-modal">
+            <div class="rally-confirm-box">
+                <h3>Delete Post</h3>
+                <p>What would you like to do with this post?</p>
+
+                <div class="rally-confirm-actions">
+                    <button type="button" class="rally-confirm-cancel">Cancel</button>
+                    <button type="button" class="rally-confirm-trash">Move to Trash</button>
+                    <button type="button" class="rally-confirm-yes">Delete Permanently</button>
+                </div>
+            </div>
+        </div>
+    `);
+
+        $("body").append(modal);
+
+        function closeModal(result) {
+            modal.remove();
+            callback(result);
+        }
+
+        modal.find(".rally-confirm-cancel").on("click", function() {
+            closeModal(null);
+        });
+
+        modal.find(".rally-confirm-trash").on("click", function() {
+            closeModal(false);
+        });
+
+        modal.find(".rally-confirm-yes").on("click", function() {
+            closeModal(true);
+        });
+
+        modal.on("click", function(event) {
+            if (event.target === this) {
+                closeModal(null);
+            }
+        });
+
+        $(document).one("keydown.confirmModal", function(event) {
+            if (event.key === "Escape") {
+                closeModal(null);
+            }
+        });
+    }
+
     // Save to localStorage right after login (/success?fname=...&lname=...&uname=...)
     if (urlUname && (urlFname || !currentUser)) {
         currentUser = {
@@ -838,8 +888,6 @@ $(document).ready(function() {
     // CREATE POST & DRAFTS FUNCTIONALITY
     let selectedPhoto = null;
     let selectedVideo = null;
-    let existingDraftPhoto = null;
-    let existingDraftVideo = null;
     let previewUrls = [];
 
     $("#addPhotoBtn").on("click", function () {
@@ -852,13 +900,11 @@ $(document).ready(function() {
 
     $("#postPhotoFile").on("change", function () {
         selectedPhoto = this.files[0] || null;
-        if (selectedPhoto) existingDraftPhoto = null;
         showPostPreview();
     });
 
     $("#postVideoFile").on("change", function () {
         selectedVideo = this.files[0] || null;
-        if (selectedVideo) existingDraftVideo = null;
         showPostPreview();
     });
 
@@ -869,15 +915,14 @@ $(document).ready(function() {
         const preview = $("#postPreview");
         preview.empty();
 
-        if (selectedPhoto || existingDraftPhoto) {
-            const photoURL = selectedPhoto ? URL.createObjectURL(selectedPhoto) : existingDraftPhoto;
-            if (selectedPhoto) previewUrls.push(photoURL);
+        if (selectedPhoto) {
+            const photoURL = URL.createObjectURL(selectedPhoto);
+            previewUrls.push(photoURL);
 
             const wrapper = $("<div>").addClass("preview-media-wrapper");
             const image = $("<img>").attr("src", photoURL).attr("alt", "Photo preview").addClass("preview-media-item");
             const removeButton = $("<button>").attr("type", "button").addClass("remove-media-btn").text("Remove Photo").on("click", function () {
                 selectedPhoto = null;
-                existingDraftPhoto = null;
                 $("#postPhotoFile").val("");
                 showPostPreview();
             });
@@ -885,15 +930,14 @@ $(document).ready(function() {
             preview.append(wrapper);
         }
 
-        if (selectedVideo || existingDraftVideo) {
-            const videoURL = selectedVideo ? URL.createObjectURL(selectedVideo) : existingDraftVideo;
-            if (selectedVideo) previewUrls.push(videoURL);
+        if (selectedVideo) {
+            const videoURL = URL.createObjectURL(selectedVideo);
+            previewUrls.push(videoURL);
 
             const wrapper = $("<div>").addClass("preview-media-wrapper");
             const video = $("<video>").attr("src", videoURL).prop("controls", true).addClass("preview-media-item");
             const removeButton = $("<button>").attr("type", "button").addClass("remove-media-btn").text("Remove Video").on("click", function () {
                 selectedVideo = null;
-                existingDraftVideo = null;
                 $("#postVideoFile").val("");
                 showPostPreview();
             });
@@ -902,11 +946,10 @@ $(document).ready(function() {
         }
     }
 
-    async function submitPostOrDraft(isDraft, triggerBtn) {
+    async function submitPost(triggerBtn) {
         const uname = getActiveUname(triggerBtn);
         const postTitle = $("#postTitle").val().trim();
         const postCaption = $("#postContent").val().trim();
-        const editingDraftID = $(".post-create").attr("data-editing-post-id");
         const communityID = $(".post-create").attr("data-community-id") || null;
 
         if (!uname) {
@@ -914,7 +957,7 @@ $(document).ready(function() {
             return;
         }
 
-        if (!postTitle && !postCaption && !selectedPhoto && !selectedVideo && !existingDraftPhoto && !existingDraftVideo) {
+        if (!postTitle && !postCaption && !selectedPhoto && !selectedVideo) {
             showNotif("Please write something or attach a photo/video.", "error");
             return;
         }
@@ -922,31 +965,6 @@ $(document).ready(function() {
         try {
             const photoData = await fileToDataURL(selectedPhoto);
             const videoData = await fileToDataURL(selectedVideo);
-
-            if (editingDraftID) {
-                $.ajax({
-                    url: "/index/" + encodeURIComponent(editingDraftID) + "?uname=" + encodeURIComponent(uname),
-                    type: "PUT",
-                    contentType: "application/json",
-                    data: JSON.stringify({
-                        postTitle: postTitle,
-                        postCaption: postCaption,
-                        photoData: photoData,
-                        videoData: videoData,
-                        isDraft: isDraft
-                    }),
-                    success: function (res) {
-                        if (res.success) {
-                            showNotif(isDraft ? "Draft updated!" : "Draft published!", "success");
-                            location.reload();
-                        }
-                    },
-                    error: function (xhr) {
-                        showNotif(xhr.responseJSON?.message || "Failed to save draft.", "error");
-                    }
-                });
-                return;
-            }
 
             $.ajax({
                 url: "/index",
@@ -959,11 +977,10 @@ $(document).ready(function() {
                     postCaption: postCaption,
                     photoData: photoData,
                     videoData: videoData,
-                    isDraft: isDraft
                 }),
                 success: function (response) {
                     if (response.success) {
-                        showNotif(isDraft ? "Draft saved!" : "Post created successfully!", "success");
+                        showNotif("Post created successfully!", "success");
                         location.reload();
                     }
                 },
@@ -977,121 +994,30 @@ $(document).ready(function() {
         }
     }
 
-    $("#postRallyBtn").on("click", function () {
-        submitPostOrDraft(false, this);
+    $("#postRallyBtn").on("click", function() {
+        submitPost(this);
     });
 
-    $("#saveDraftBtn").on("click", function () {
-        submitPostOrDraft(true, this);
-    });
-
-    // Load a saved draft into the composer for editing
-    $(document).on("click", ".load-draft-btn", function () {
-        const item = $(this).closest(".draft-item");
-        $(".post-create").attr("data-editing-post-id", item.attr("data-post-id"));
-        $("#postTitle").val(item.attr("data-title") || "");
-        $("#postContent").val(item.attr("data-caption") || "");
-
-        selectedPhoto = null;
-        selectedVideo = null;
-        existingDraftPhoto = item.attr("data-photo") || null;
-        existingDraftVideo = item.attr("data-video") || null;
-        showPostPreview();
-
-        $("#postRallyBtn").text("Publish Draft");
-        $("html, body").animate({ scrollTop: $(".post-create").offset().top - 80 }, 300);
-    });
-
-    // Publish a draft directly
-    $(document).on("click", ".publish-draft-btn", function () {
-        const postID = $(this).closest(".draft-item").attr("data-post-id");
-        const uname = getActiveUname();
-
-        $.ajax({
-            url: "/index/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname),
-            type: "PUT",
-            contentType: "application/json",
-            data: JSON.stringify({ publishDraft: true }),
-            success: function (res) {
-                if (res.success) {
-                    showNotif("Draft published!", "success");
-                    location.reload();
-                }
-            },
-            error: function () {
-                showNotif("Failed to publish draft.", "error");
-            }
-        });
-    });
-
-    // Permanently delete a draft
-    $(document).on("click", ".delete-draft-btn", function () {
-        const postID = $(this).closest(".draft-item").attr("data-post-id");
-        const uname = getActiveUname();
-
-        if (!confirm("Delete this draft permanently?")) return;
-
-        $.ajax({
-            url: "/index/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname) + "&permanent=true",
-            type: "DELETE",
-            success: function (res) {
-                if (res.success) location.reload();
-                showNotif("Draft deleted.", "success");
-            },
-            error: function () {
-                showNotif("Failed to delete draft.", "error");
-            }
-        });
-    });
-
-    // DELETE POST (Temporary / Move to Trash vs. Permanent Delete)
-    $(document).on("click", ".delete-post-btn", function () {
+    // DELETE POST (Permanent Delete)
+    $(document).on("click", ".delete-post-btn", function() {
         const post = $(this).closest(".post");
         const postID = post.attr("data-post-id");
         const uname = getActiveUname();
 
-        const permanent = confirm(
-            "Click OK to PERMANENTLY delete this post.\nClick Cancel to move it to Trash (temporary delete)."
-        );
-
-        if (!permanent) {
-            if (!confirm("Move this post to Trash? You can restore it later from your Profile.")) {
-                return;
-            }
-        }
-
-        $.ajax({
-            url: "/index/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname) + "&permanent=" + permanent,
-            type: "DELETE",
-            success: function (response) {
-                if (response.success) {
-                    showNotif(permanent ? "Post permanently deleted." : "Post moved to Trash.", "success");
-                    location.reload();
+        showPostDeleteConfirm(function() {
+            $.ajax({
+                url: "/index/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname) + "&permanent=true",
+                type: "DELETE",
+                success: function(response) {
+                    if (response.success) {
+                        showNotif("Post permanently deleted.", "success");
+                        location.reload();
+                    }
+                },
+                error: function(xhr) {
+                    showNotif(xhr.responseJSON?.message || "Failed to delete post.", "error");
                 }
-            },
-            error: function (xhr) {
-                showNotif(xhr.responseJSON?.message || "Failed to delete post.", "error");
-            }
-        });
-    });
-
-    // RESTORE TEMPORARILY DELETED POST
-    $(document).on("click", ".restore-post-btn", function () {
-        const postID = $(this).closest(".deleted-post-item").attr("data-post-id");
-        const uname = getActiveUname();
-
-        $.ajax({
-            url: "/index/" + encodeURIComponent(postID) + "/restore?uname=" + encodeURIComponent(uname),
-            type: "PUT",
-            success: function (res) {
-                if (res.success) {
-                    showNotif("Post restored to your profile!", "success");
-                    location.reload();
-                }
-            },
-            error: function () {
-                showNotif("Failed to restore post.", "error");
-            }
+            });
         });
     });
 

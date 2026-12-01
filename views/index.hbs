@@ -81,7 +81,7 @@
 
                             <div class="banner-header">
                                 <span class="banner-label">YOUR RALLY JOURNEY</span>
-                                <span class="banner-icon">🏆</span>
+                                <span class="banner-icon"></span>
                             </div>
 
                             <h1>Welcome back, {{fname}}!</h1>
@@ -125,34 +125,8 @@
                             <div class="post-actions">
                                 <button type="button" id="addPhotoBtn">Add Photo</button>
                                 <button type="button" id="addVideoBtn">Add Video</button>
-                                <button type="button" id="saveDraftBtn" data-uname="{{uname}}">Save Draft</button>
                                 <button type="button" id="postRallyBtn" data-uname="{{uname}}">Post Rally</button>
                             </div>
-
-                            {{#if drafts.length}}
-                            <div class="drafts-box" style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;">
-                                <h4 style="margin-bottom: 8px; font-size: 14px;">Saved Drafts ({{drafts.length}})</h4>
-                                {{#each drafts}}
-                                <div class="draft-item"
-                                     data-post-id="{{postID}}"
-                                     data-title="{{postTitle}}"
-                                     data-caption="{{postCaption}}"
-                                     data-photo="{{photo}}"
-                                     data-video="{{video}}"
-                                     style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9;">
-                                    <div>
-                                        <strong>{{#if postTitle}}{{postTitle}}{{else}}(Untitled Draft){{/if}}</strong>
-                                        <p style="font-size: 13px; color: #64748b;">{{postCaption}}</p>
-                                    </div>
-                                    <div class="draft-actions">
-                                        <button type="button" class="load-draft-btn">Edit</button>
-                                        <button type="button" class="publish-draft-btn">Publish</button>
-                                        <button type="button" class="delete-draft-btn">Delete</button>
-                                    </div>
-                                </div>
-                                {{/each}}
-                            </div>
-                            {{/if}}
                         </section>
 
                         {{#each posts}}
@@ -224,16 +198,16 @@
 
                             <div class="post-interactions-bar">
                                 <button type="button" class="post-action-btn like-post-btn {{#if isLiked}}liked{{/if}}">
-                                    👍 <span class="like-label">{{#if isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{likeCount}}</span>)
+                                    <span class="like-label">{{#if isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{likeCount}}</span>)
                                 </button>
                                 <button type="button" class="post-action-btn toggle-comments-btn">
-                                    💬 Comment (<span class="comment-count">{{commentCount}}</span>)
+                                     Comment (<span class="comment-count">{{commentCount}}</span>)
                                 </button>
                                 <button type="button" class="post-action-btn share-post-btn"
                                         data-author="{{#if isShared}}{{sharedFrom.originalAuthor}}{{else}}{{uname}}{{/if}}"
                                         data-title="{{#if isShared}}{{sharedFrom.originalTitle}}{{else}}{{postTitle}}{{/if}}"
                                         data-caption="{{#if isShared}}{{sharedFrom.originalCaption}}{{else}}{{postCaption}}{{/if}}">
-                                    🔁 Share (<span class="share-count">{{sharesCount}}</span>)
+                                     Share (<span class="share-count">{{sharesCount}}</span>)
                                 </button>
                             </div>
 

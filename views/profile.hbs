@@ -316,16 +316,16 @@
 
                                 <div class="post-interactions-bar">
                                     <button type="button" class="post-action-btn like-post-btn {{#if isLiked}}liked{{/if}}">
-                                        👍 <span class="like-label">{{#if isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{likeCount}}</span>)
+                                         <span class="like-label">{{#if isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{likeCount}}</span>)
                                     </button>
                                     <button type="button" class="post-action-btn toggle-comments-btn">
-                                        💬 Comment (<span class="comment-count">{{commentCount}}</span>)
+                                         Comment (<span class="comment-count">{{commentCount}}</span>)
                                     </button>
                                     <button type="button" class="post-action-btn share-post-btn"
                                             data-author="{{#if isShared}}{{sharedFrom.originalAuthor}}{{else}}{{uname}}{{/if}}"
                                             data-title="{{#if isShared}}{{sharedFrom.originalTitle}}{{else}}{{postTitle}}{{/if}}"
                                             data-caption="{{#if isShared}}{{sharedFrom.originalCaption}}{{else}}{{postCaption}}{{/if}}">
-                                        🔁 Share (<span class="share-count">{{sharesCount}}</span>)
+                                         Share (<span class="share-count">{{sharesCount}}</span>)
                                     </button>
                                 </div>
 
