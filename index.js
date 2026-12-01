@@ -848,17 +848,23 @@ $(document).ready(function() {
     // Court location filter
     function filterCourts() {
         const location = $("#locationFilter").val();
+        const type = $("#courtTypeFilter").val();
 
         $(".court-card").each(function () {
             const courtLocation = $(this).attr("data-location");
+            const courtType = $(this).attr("data-type");
 
-            $(this).toggle(
-                location === "all" || location === courtLocation
-            );
+            const matchLocation =
+                location === "all" || location === courtLocation;
+
+            const matchType =
+                type === "all" || type === courtType;
+
+            $(this).toggle(matchLocation && matchType);
         });
     }
 
-    $("#locationFilter").on("change", filterCourts);
+    $("#locationFilter, #courtTypeFilter").on("change", filterCourts);
 
     // Helper to convert File to Base64 Data URL
     function fileToDataURL(file) {
