@@ -557,7 +557,6 @@ $(document).ready(function() {
     });
 
     //confirm delete
-    //confirm delete
     $("#confirmDeleteBtn").click(function () {
 
         if ($("#deleteConfirmInput").val().trim() !== "CONFIRM") {
@@ -664,9 +663,6 @@ $(document).ready(function() {
             $(this).hide();
         }
     });
-
-   
-    // Interactive 4 Chapter Lesson Flow and Progress
     
     function pauseModalVideos($modal) {
         $modal.find("video").each(function () {
@@ -936,7 +932,7 @@ $(document).ready(function() {
         );
     }
 
-    // CREATE POST & DRAFTS FUNCTIONALITY
+    // CREATE POST FUNCTIONALITY
     let selectedPhoto = null;
     let selectedVideo = null;
     let previewUrls = [];
@@ -1423,6 +1419,63 @@ $(document).ready(function() {
                 },
                 error: function() {
                     showNotif("Failed to delete community post.", "error");
+                }
+            });
+        });
+    });
+
+    // Delete Community
+    $(document).on("click", ".delete-community-form button[type='submit']", function(event) {
+        event.preventDefault();
+
+        const form = $(this).closest("form");
+        const communityID = form.find("input[name='communityID']").val();
+        const uname = getActiveUname();
+
+        showDeleteConfirm(function(confirmed) {
+            if (!confirmed) return;
+
+            $.ajax({
+                url: "/community/delete?uname=" + encodeURIComponent(uname),
+                type: "POST",
+                data: {
+                    communityID: communityID
+                },
+                success: function() {
+                    showNotif("Community deleted successfully.", "success");
+                    location.href = "/community?uname=" + encodeURIComponent(uname);
+                },
+                error: function() {
+                    showNotif("Failed to delete community.", "error");
+                }
+            });
+        });
+    });
+
+    // Remove Community Member
+    $(document).on("click", ".kick-member-form button[type='submit']", function(event) {
+        event.preventDefault();
+
+        const form = $(this).closest("form");
+        const communityID = form.find("input[name='communityID']").val();
+        const targetUname = form.find("input[name='targetUname']").val();
+        const uname = getActiveUname();
+
+        showDeleteConfirm(function(confirmed) {
+            if (!confirmed) return;
+
+            $.ajax({
+                url: "/community/kick?uname=" + encodeURIComponent(uname),
+                type: "POST",
+                data: {
+                    communityID: communityID,
+                    targetUname: targetUname
+                },
+                success: function() {
+                    showNotif("Member removed successfully.", "success");
+                },
+                error: function() {
+                    showNotif("Failed to remove member.", "error");
                 }
             });
         });

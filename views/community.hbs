@@ -403,7 +403,7 @@
                             <button type="submit" class="btn-primary btn-full">Save Changes</button>
                         </form>
 
-                        <form action="/community/delete?uname={{currentUser.uname}}" method="POST" style="margin-top: 8px;" onsubmit="return confirm('Are you sure you want to permanently delete this community and all its posts?');">
+                        <form action="/community/delete?uname={{currentUser.uname}}" method="POST" style="margin-top: 8px;" class="delete-community-form");">
                             <input type="hidden" name="communityID" value="{{activeCommunity.communityID}}">
                             <button type="submit" class="btn-danger btn-full">Delete Community</button>
                         </form>
@@ -449,7 +449,7 @@
                             <span>@{{this.uname}} {{#if this.isAdminUser}}<strong>(Admin)</strong>{{/if}}</span>
                             {{#if ../activeCommunity.isAdmin}}
                             {{#unless this.isAdminUser}}
-                            <form action="/community/kick?uname={{../currentUser.uname}}" method="POST" style="margin:0;" onsubmit="return confirm('Remove @{{this.uname}} from the community?');">
+                            <form action="/community/kick?uname={{../currentUser.uname}}" method="POST" style="margin:0;" class="kick-member-form">
                                 <input type="hidden" name="communityID" value="{{../activeCommunity.communityID}}">
                                 <input type="hidden" name="targetUname" value="{{this.uname}}">
                                 <button type="submit" class="btn-danger" style="padding: 4px 8px; font-size: 12px;">Remove</button>
