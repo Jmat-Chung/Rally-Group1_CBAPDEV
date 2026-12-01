@@ -70,8 +70,10 @@ app.get('/settings', function(req, res) {
 	res.render('settings.hbs');
 });
 
-app.listen(port, hostname, function() {
-	console.log('Server running at: ');	
-	console.log('http://' + hostname + ':' + port);
+//app.listen(port, hostname, function() {
+
+app.listen(port, function() {
+	//console.log('Server running at: ');	
+	//console.log('http://' + hostname + ':' + port);
 });
 
