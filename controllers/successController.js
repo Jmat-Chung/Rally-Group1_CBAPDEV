@@ -27,6 +27,16 @@ const successController = {
             const fName = user.fName || '';
             const lName = user.lName || '';
 
+            const friends = Array.isArray(user.friends) ? user.friends : [];
+            const requestSent = Array.isArray(user.requestSent) ? user.requestSent : [];
+            const requestReceived = Array.isArray(user.requestReceived) ? user.requestReceived : [];
+
+            const friendUnames = friends
+                .map(f => (typeof f === 'string' ? f : f && f.uname))
+                .filter(Boolean);
+
+            const allowedUserFeedUnames = [...new Set([uname, ...friendUnames])];
+
             let posts = [];
             let drafts = [];
             let postCount = 0;
@@ -39,7 +49,7 @@ const successController = {
                     ]
                 }).lean();
 
-                const joinedCommIds = userCommunities.map(c => c.communityID);
+                const joinedCommIds = userCommunities.map(c => c.communityID).filter(Boolean);
                 const commMap = {};
                 for (const c of userCommunities) {
                     commMap[c.communityID] = c;
@@ -49,10 +59,21 @@ const successController = {
                     isDraft: { $ne: true },
                     isDeleted: { $ne: true },
                     $or: [
-                        { community: { $exists: false } },
-                        { community: null },
-                        { community: "" },
-                        { community: { $in: joinedCommIds } }
+                        {
+                            $and: [
+                                {
+                                    $or: [
+                                        { community: { $exists: false } },
+                                        { community: null },
+                                        { community: '' }
+                                    ]
+                                },
+                                { uname: { $in: allowedUserFeedUnames } }
+                            ]
+                        },
+                        {
+                            community: { $in: joinedCommIds }
+                        }
                     ]
                 }).sort({ postTime: -1 }).lean();
 
@@ -99,6 +120,7 @@ const successController = {
             } catch (postErr) {
                 console.error('Error loading posts:', postErr);
             }
+
             const matches = await db.findMany(
                 'matches',
                 { uname: uname },
@@ -141,10 +163,6 @@ const successController = {
             const matchWin = matches.filter(match => match.result === 'Win').length;
             const matchLose = matches.filter(match => match.result === 'Loss').length;
             const winRate = matchCount > 0 ? Math.round((matchWin / matchCount) * 100) : 0;
-
-            const friends = Array.isArray(user.friends) ? user.friends : [];
-            const requestSent = Array.isArray(user.requestSent) ? user.requestSent : [];
-            const requestReceived = Array.isArray(user.requestReceived) ? user.requestReceived : [];
 
             response.render('index', {
                 fName: fName,
