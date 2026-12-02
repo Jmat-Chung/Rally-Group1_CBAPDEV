@@ -483,7 +483,7 @@ const communityController = {
             return response.redirect('/community?tab=communities');
         } catch (err) {
             console.error('Error deleting community:', err);
-            return response.redirect('/community);
+            return response.redirect('/community');
         }
     },
 
