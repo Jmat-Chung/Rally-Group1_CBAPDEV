@@ -127,13 +127,20 @@
                         </section>
 
                         {{#each posts}}
-                        <article class="post" data-post-id="{{postID}}" data-photo="{{photo}}" data-video="{{video}}">
-                            <div class="post-info">
-                                <span class="post-author">@{{uname}}</span>
-                                {{#if community}}
-                            <span class="post-community-badge">• in {{communityName}}</span>
-                                {{/if}}
-                                <span class="post-time">{{formattedTime}}</span>
+                        <article class="post post-card" data-post-id="{{postID}}" data-photo="{{photo}}" data-video="{{video}}">
+                            <div class="post-author">
+                                <div class="post-header">
+                                    <img src="{{#if pfp}}{{pfp}}{{else}}{{../pfp}}{{/if}}" alt="Profile" class="post-author-img">
+                                    <div>
+                                        <h4>
+                                            {{#if fName}}{{fName}} {{lName}}{{else}}@{{uname}}{{/if}}
+                                            {{#if community}}
+                                            <span class="post-community-badge">• in {{communityName}}</span>
+                                            {{/if}}
+                                        </h4>
+                                        <p>{{formattedTime}}</p>
+                                    </div>
+                                </div>
 
                                 {{#if community}}
                                 {{#if canDeleteCommPost}}
@@ -163,13 +170,13 @@
                             {{/if}}
 
                             {{#if postTitle}}
-                            <h3 class="post-title">{{postTitle}}</h3>
+                            <h4 class="post-title">{{postTitle}}</h4>
                             {{else}}
-                            <h3 class="post-title is-hidden"></h3>
+                            <h4 class="post-title is-hidden"></h4>
                             {{/if}}
 
                             {{#if postCaption}}
-                            <p class="post-description">{{postCaption}}</p>
+                            <p class="post-content post-description">{{postCaption}}</p>
                             {{/if}}
 
                             {{#if isShared}}

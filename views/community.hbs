@@ -254,10 +254,15 @@
                         </section>
 
                         {{#each communityPosts}}
-                        <article class="post" data-post-id="{{this.postID}}" data-photo="{{this.photo}}" data-video="{{this.video}}">
-                            <div class="post-info">
-                                <span class="post-author">@{{this.uname}}</span>
-                                <span class="post-time">{{this.formattedTime}}</span>
+                        <article class="post post-card" data-post-id="{{this.postID}}" data-photo="{{this.photo}}" data-video="{{this.video}}">
+                            <div class="post-author">
+                                <div class="post-header">
+                                    <img src="{{#if this.pfp}}{{this.pfp}}{{else}}{{../pfp}}{{/if}}" alt="Profile" class="post-author-img">
+                                    <div>
+                                        <h4>{{#if this.fName}}{{this.fName}} {{this.lName}}{{else}}@{{this.uname}}{{/if}}</h4>
+                                        <p>{{this.formattedTime}}</p>
+                                    </div>
+                                </div>
 
                                 {{#if this.isOwner}}
                                 <div class="post-controls">
@@ -274,34 +279,36 @@
                             </div>
 
                             {{#if this.postTitle}}
-                            <h3 class="post-title">{{this.postTitle}}</h3>
+                            <h4 class="post-title">{{this.postTitle}}</h4>
                             {{else}}
-                            <h3 class="post-title is-hidden"></h3>
+                            <h4 class="post-title is-hidden"></h4>
                             {{/if}}
 
-                            <p class="post-description">{{this.postCaption}}</p>
+                            {{#if this.postCaption}}
+                            <p class="post-content post-description">{{this.postCaption}}</p>
+                            {{/if}}
 
                             <div class="post-media-container">
                                 {{#if this.photo}}
-                                <img src="{{this.photo}}" alt="Post photo" class="post-media-img post-media-fit" />
+                                <img src="{{this.photo}}" alt="Post photo" class="post-media-img" />
                                 {{/if}}
                                 {{#if this.video}}
-                                <video src="{{this.video}}" controls class="post-media-video post-media-fit"></video>
+                                <video src="{{this.video}}" controls class="post-media-video"></video>
                                 {{/if}}
                             </div>
 
                             <div class="post-interactions-bar">
                                 <button type="button" class="post-action-btn like-post-btn {{#if this.isLiked}}liked{{/if}}">
-                                     <span class="like-label">{{#if this.isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{this.likeCount}}</span>)
+                                    <span class="like-label">{{#if this.isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{this.likeCount}}</span>)
                                 </button>
                                 <button type="button" class="post-action-btn toggle-comments-btn">
-                                     Comment (<span class="comment-count">{{this.commentCount}}</span>)
+                                    Comment (<span class="comment-count">{{this.commentCount}}</span>)
                                 </button>
                                 <button type="button" class="post-action-btn share-post-btn"
                                         data-author="{{this.uname}}"
                                         data-title="{{this.postTitle}}"
                                         data-caption="{{this.postCaption}}">
-                                     Share (<span class="share-count">{{this.sharesCount}}</span>)
+                                    Share (<span class="share-count">{{this.sharesCount}}</span>)
                                 </button>
                             </div>
 
@@ -346,8 +353,6 @@
                                 </form>
                             </div>
                         </article>
-                        {{else}}
-                        <p class="middle-panel-liltext">No posts in this community yet.</p>
                         {{/each}}
                         {{else}}
                         <div class="middle-panel-noselect-box centered-panel">

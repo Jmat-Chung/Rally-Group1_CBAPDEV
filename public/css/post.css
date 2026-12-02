@@ -1,14 +1,4 @@
-.post {
-    background-color: #ffffff;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    padding: 20px;
-}
-
-    .post:hover {
-        border-color: #cbd5e1;
-    }
-
+.post,
 .post-card {
     background-color: #ffffff;
     padding: 20px;
@@ -17,48 +7,123 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
+    .post:hover,
+    .post-card:hover {
+        border-color: #cbd5e1;
+    }
+
+.post-author {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.post-author-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.post-author h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin: 0 0 3px;
+}
+
+.post-author p,
+.post-time {
+    font-size: 11px;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
 .post-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
     font-size: 12px;
     margin-bottom: 8px;
 }
 
-.post-author {
-    font-weight: 700;
-    color: var(--color-primary);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.post-community-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: #16a34a;
 }
 
-.post-author-img {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    object-fit: cover;
+.post-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
 }
 
-.post-time {
-    color: var(--color-text-muted);
-}
+    .post-controls .delete-post-btn,
+    .post-controls .delete-comm-post-btn {
+        background-color: #ef4444;
+        color: #ffffff;
+        border: none;
+        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+        .post-controls .delete-post-btn:hover,
+        .post-controls .delete-comm-post-btn:hover {
+            background-color: #dc2626;
+            color: #ffffff;
+        }
+
 
 .post-title {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
     color: var(--color-text-main);
-    margin-bottom: 8px;
+    margin: 8px 0 6px;
     line-height: 1.4;
 }
 
-.post-description {
+.post-description,
+.post-content {
     font-size: 14px;
     color: var(--color-text-muted);
     line-height: 1.5;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
+
+.post-media-container {
+    margin: 10px 0 14px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+    .post-media-img,
+    .post-media-video,
+    .post-media-container img,
+    .post-media-container video {
+        width: 100%;
+        max-height: 450px;
+        object-fit: cover;
+        border-radius: 10px;
+        display: block;
+    }
 
 .post-actions {
     display: flex;
@@ -67,25 +132,6 @@
     font-weight: 600;
     color: var(--color-text-muted);
 }
-
-.post-media-container {
-    margin: 12px 0 16px 0;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-    background-color: #000000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-    .post-media-container img, .post-media-container video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-    }
-
 
 .post-top-comment {
     margin-top: 14px;
@@ -133,6 +179,25 @@
     margin-top: 5px;
 }
 
+#postPreview {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+    #postPreview:empty {
+        display: none;
+    }
+
+    #postPreview img,
+    #postPreview video {
+        width: 100%;
+        max-height: 350px;
+        object-fit: contain;
+        border-radius: 12px;
+        background-color: #f3f4f6;
+    }
+
 .preview-media-wrapper {
     display: flex;
     flex-direction: column;
@@ -164,7 +229,14 @@
         background-color: #fee2e2;
     }
 
-/* Shared Post Quote Card */
+.edit-post-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    margin-bottom: 12px;
+}
+
+
 .shared-post-banner {
     display: inline-flex;
     align-items: center;
@@ -184,7 +256,7 @@
     background-color: #f9fafb;
     border-radius: 10px;
     padding: 14px 16px;
-    margin: 10px 0 14px 0;
+    margin: 10px 0 14px;
 }
 
 .shared-embed-header {
@@ -229,7 +301,13 @@
     overflow-wrap: anywhere;
 }
 
-/* Interactive Action Bar (Like / Comment / Share) */
+.shared-embed-media {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+
 .post-interactions-bar {
     display: flex;
     align-items: center;
@@ -267,7 +345,7 @@
         font-weight: 700;
     }
 
-/* Comments Drawer */
+
 .post-comments-section {
     margin-top: 12px;
     padding-top: 12px;
@@ -276,6 +354,10 @@
     flex-direction: column;
     gap: 10px;
 }
+
+    .post-comments-section.is-hidden {
+        display: none;
+    }
 
 .comments-list {
     display: flex;
@@ -421,7 +503,7 @@
         background-color: var(--color-primary-hover);
     }
 
-/* Share Modal Styling */
+
 .rally-share-modal {
     display: none;
     position: fixed;
@@ -490,20 +572,4 @@
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-}
-
-.post-controls .delete-post-btn {
-    background-color: #ef4444;
-    color: #ffffff;
-    border: none;
-    padding: 8px 14px;
-    font-size: 12px;
-    font-weight: 700;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.post-controls .delete-post-btn:hover {
-    background-color: #dc2626;
-    color: #ffffff;
 }
