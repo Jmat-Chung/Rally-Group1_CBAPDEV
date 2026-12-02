@@ -61,11 +61,37 @@ const successController = {
                 ).length;
 
                 const enriched = await postController.enrichPostsWithInteractions(rawPosts, uname);
+
+                const authorUnames = [
+                    ...new Set(
+                        enriched
+                            .flatMap(p => [p.uname, p.sharedFrom && p.sharedFrom.originalAuthor])
+                            .filter(Boolean)
+                    )
+                ];
+                const authorMap = new Map();
+
+                for (const authorUname of authorUnames) {
+                    const authorDoc = await db.findOne('users', { uname: authorUname });
+                    if (authorDoc) {
+                        authorMap.set(authorUname, {
+                            pfp: authorDoc.pfp || '/img/pfps/jmat.jpg',
+                            fName: authorDoc.fName || '',
+                            lName: authorDoc.lName || ''
+                        });
+                    }
+                }
+
                 posts = enriched.map(post => {
                     const comm = post.community ? commMap[post.community] : null;
                     const isCommAdmin = Boolean(comm && comm.admin === uname);
+                    const authorInfo = authorMap.get(post.uname) || {};
+
                     return {
                         ...post,
+                        pfp: post.pfp || authorInfo.pfp || '/img/pfps/jmat.jpg',
+                        fName: post.fName || authorInfo.fName || '',
+                        lName: post.lName || authorInfo.lName || '',
                         communityName: comm ? comm.communityName : (post.community || null),
                         canDeleteCommPost: Boolean(post.community && (post.isOwner || isCommAdmin))
                     };
