@@ -330,6 +330,92 @@ $(document).ready(function() {
         reader.readAsDataURL(file);
     });
 
+    // Trigger hidden file input when "Change Banner" is clicked
+    $("#changeCoverBtn").on("click", function () {
+        $("#coverInput").click();
+    });
+
+    // Delete profile banner immediately using $.post()
+    $("#deleteCoverBtn").on("click", function () {
+        const uname = getActiveUname();
+
+        if (!uname) {
+            showNotif("Unable to identify logged-in user.", "error");
+            return;
+        }
+
+        const defaultCover = "/img/cover.jpg";
+
+        $.post("/delete-cover", { uname: uname }, function (data, status) {
+            if (status === "success" && data.success) {
+                if (currentUser) {
+                    currentUser.coverPhoto = defaultCover;
+                    localStorage.setItem("rallyUser", JSON.stringify(currentUser));
+                }
+
+                if (!window.location.pathname.startsWith("/profile/view")) {
+                    $(".cover-photo img").attr("src", defaultCover);
+                }
+
+                showNotif("Profile banner deleted!", "success");
+            } else {
+                showNotif("Failed to delete profile banner.", "error");
+            }
+        });
+    });
+
+    // Resize banner on a canvas and save using $.post()
+    $("#coverInput").on("change", function () {
+        const file = this.files[0];
+        const uname = getActiveUname();
+        if (!file || !uname) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const img = new Image();
+            img.onload = function () {
+                const maxWidth = 1200;
+                const maxHeight = 400;
+                let width = img.width;
+                let height = img.height;
+
+                if (width > maxWidth) {
+                    height = Math.round((height * maxWidth) / width);
+                    width = maxWidth;
+                }
+                if (height > maxHeight) {
+                    width = Math.round((width * maxHeight) / height);
+                    height = maxHeight;
+                }
+
+                const canvas = document.createElement("canvas");
+                canvas.width = width;
+                canvas.height = height;
+                canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+
+                const compressedCover = canvas.toDataURL("image/jpeg", 0.8);
+
+                $.post("/update-cover", { uname: uname, coverPhoto: compressedCover }, function (data, status) {
+                    if (status === "success" && data.success) {
+                        if (currentUser) {
+                            currentUser.coverPhoto = data.coverPhoto;
+                            localStorage.setItem("rallyUser", JSON.stringify(currentUser));
+                        }
+                        if (!window.location.pathname.startsWith("/profile/view")) {
+                            $(".cover-photo img").attr("src", data.coverPhoto);
+                        }
+                        showNotif("Profile banner updated!", "success");
+                    } else {
+                        showNotif("Failed to update profile banner.", "error");
+                    }
+                });
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+        $(this).val("");
+    });
+
     //create msg
     /*
     $("#chatForm").on("submit", function(event) {

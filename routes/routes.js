@@ -42,6 +42,8 @@ app.delete('/settings/delete-account', settingsController.deleteAccount);
 app.get('/profile', profileController.getProfile);
 app.post('/update-pfp', profileController.updatePfp);
 app.post('/delete-pfp', profileController.deletePfp);
+app.post('/update-cover', profileController.updateCover);
+app.post('/delete-cover', profileController.deleteCover);
 
 // stats stuff
 app.post('/statistics/match', statisticsController.createMatch);
