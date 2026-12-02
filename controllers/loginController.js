@@ -12,6 +12,9 @@ const loginController = {
     */
 
 	getLogin: function (request, response) {
+		if(request.session && request.session.uname) {
+			return response.redirect('/index');
+		}
 		response.render('login');
 	},
 
@@ -34,12 +37,18 @@ const loginController = {
 
 			const isMatch = await bcrypt.compare(pw, user.pw);
 			if (isMatch) {
+				request.session.uname = user.uname;
+				request.session.fName = user.fName || '';
 				console.log('Login successful');
-				return response.redirect(
-					'/success?fName=' + encodeURIComponent(user.fName || '') +
-					'&lName=' + encodeURIComponent(user.lName || '') +
-					'&uname=' + encodeURIComponent(user.uname)
-				);
+
+				return request.session.save(function (err){
+					if(err){
+						console.error('Session save error:' err);
+						return response.render('login.hbs', {error: 'Something went wrong. Please tru again.'});
+					}
+					return response.redirect('/index');
+				});
+
 			} else {
 				return response.render('login.hbs', { error: 'Invalid email or password.' });
 			}

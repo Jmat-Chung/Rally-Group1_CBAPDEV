@@ -24,16 +24,16 @@ function removeLocalMedia(mediaUrl) {
 const settingsController = {
 
 	getSettings: async function (request, response) {
-		const currentUname = request.query.uname;
+		const currentUname = request.session && request.session.uname;
 
 		if (!currentUname) {
-			return response.render('settings');
+			return response.redirect('/login');
 		}
 
 		try {
 			const user = await db.findOne('users', { uname: currentUname });
 			if (!user) {
-				return response.render('settings');
+				return response.redirect('/login');
 			}
 
 			return response.render('settings', {
@@ -51,7 +51,7 @@ const settingsController = {
 	},
 
 	deleteAccount: async function (request, response) {
-		const uname = (request.query.uname || request.body.uname || '').trim();
+		const uname = ((request.session && request.session.uname) || '').trim();
 
 		if (!uname) {
 			return response.status(400).json({
@@ -134,6 +134,21 @@ const settingsController = {
 				});
 			}
 
+			if(request.session){
+				request.session.destroy(function (err) {
+					if (err) {
+						console.error('Error destroying session ' + err);
+					}
+					return response.status(200).json({
+						success: true,
+						message: 'Account deleted successfully'
+					})
+				});
+
+			return;
+
+			}
+
 			return response.status(200).json({
 				success: true,
 				message: 'Account deleted successfully.'
@@ -148,7 +163,7 @@ const settingsController = {
 	},
 
 	applyCoach: async function (request, response){
-		const uname = (request.query.uname || request.body.uname || '').trim();
+		const uname = ((request.session && request.session.uname) || '').trim();
 
 		if (!uname) {
 			return response.status(400).json({

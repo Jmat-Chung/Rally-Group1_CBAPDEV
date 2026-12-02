@@ -119,7 +119,8 @@ const postController = {
 
     createPost: async function (req, res) {
         try {
-            const { uname, postTitle, postCaption, photoData, videoData, isDraft, communityID } = req.body;
+            const uname = req.session && req.session.uname;
+            const { postTitle, postCaption, photoData, videoData, isDraft, communityID } = req.body;
             const cleanTitle = (postTitle || '').trim();
             const cleanCaption = (postCaption || '').trim();
 
@@ -192,7 +193,7 @@ const postController = {
 
     editPost: async function (req, res) {
         try {
-            const uname = req.query.uname;
+            const uname = req.session && req.session.uname;
             if (!uname) {
                 return res.status(401).json({ success: false, message: 'Unauthorized.' });
             }
@@ -254,7 +255,7 @@ const postController = {
 
     deletePost: async function (req, res) {
         try {
-            const uname = req.query.uname;
+            const uname = req.session && req.session.uname;
             const permanent = req.query.permanent === 'true';
 
             if (!uname) {
@@ -297,7 +298,7 @@ const postController = {
 
     restorePost: async function (req, res) {
         try {
-            const uname = req.query.uname;
+            const uname = req.session && req.session.uname;
             if (!uname) {
                 return res.status(401).json({ success: false, message: 'Unauthorized.' });
             }
@@ -322,7 +323,7 @@ const postController = {
     // Like Unlike
     toggleLike: async function (req, res) {
         try {
-            const uname = (req.query.uname || req.body.uname || '').trim();
+            const uname = ((req.session && req.session.uname) || '').trim();
             const postID = req.params.postID;
 
             if (!uname) {
@@ -363,7 +364,7 @@ const postController = {
     // Share / Repost to Sharers profile and feed (keeps community posts separate)
     sharePost: async function (req, res) {
         try {
-            const uname = (req.query.uname || req.body.uname || '').trim();
+            const uname = ((req.session && req.session.uname) || '').trim();
             const postID = req.params.postID;
             const shareCaption = (req.body.shareCaption || '').trim();
 
@@ -445,7 +446,7 @@ const postController = {
     // Add comment (supports optional replyTo)
     addComment: async function (req, res) {
         try {
-            const uname = (req.query.uname || req.body.uname || '').trim();
+            const uname = ((req.session && req.session.uname) || '').trim();
             const postID = req.params.postID;
             const commentContent = (req.body.commentContent || '').trim();
             const replyTo = (req.body.replyTo || '').trim() || null;
@@ -495,7 +496,7 @@ const postController = {
     // Edit Comment
     editComment: async function (req, res) {
         try {
-            const uname = (req.query.uname || req.body.uname || '').trim();
+            const uname = ((req.session && req.session.uname) || '').trim();
             const commentID = req.params.commentID;
             const commentContent = (req.body.commentContent || '').trim();
 
@@ -544,7 +545,7 @@ const postController = {
     // DELETE COMMENT (Comment author OR Post owner can delete)
     deleteComment: async function (req, res) {
         try {
-            const uname = (req.query.uname || '').trim();
+            const uname = ((req.session && req.session.uname) || '').trim();
             const commentID = req.params.commentID;
 
             if (!uname) {

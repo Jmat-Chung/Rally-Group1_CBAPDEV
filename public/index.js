@@ -1,16 +1,5 @@
 $(document).ready(function() {
 
-
-
-
-    // Keep Logged in user between pages
-    const pageParams = new URLSearchParams(window.location.search);
-    const urlUname = pageParams.get("uname");
-    const urlFname = pageParams.get("fName");
-    const urlLname = pageParams.get("lName");
-
-    let currentUser = JSON.parse(localStorage.getItem("rallyUser") || "null");
-
     // Pop-up notification
     function showNotif(message, type = "info") {
         const notif = $("<div>")
@@ -181,59 +170,6 @@ $(document).ready(function() {
         });
     }
 
-
-    // Save to localStorage right after login (/success?fName=...&lName=...&uname=...)
-    if (urlUname && (urlFname || !currentUser)) {
-        currentUser = {
-            uname: urlUname,
-            fName: urlFname || (currentUser && currentUser.fName) || "",
-            lName: urlLname || (currentUser && currentUser.lName) || ""
-        };
-        localStorage.setItem("rallyUser", JSON.stringify(currentUser));
-    }
-
-    // Automatically attach ?uname=... to all internal navbar/sidebar links
-    if (currentUser && currentUser.uname) {
-        const protectedPaths = [
-            "/index", "/success", "/search", "/messages",
-            "/community", "/lessons", "/settings", "/profile"
-        ];
-
-        $("a[href]").each(function () {
-            const href = $(this).attr("href");
-            if (!href || href.startsWith("#")) return;
-
-            const linkUrl = new URL(href, window.location.origin);
-            if (protectedPaths.includes(linkUrl.pathname) && !linkUrl.searchParams.has("uname")) {
-                linkUrl.searchParams.set("uname", currentUser.uname);
-                $(this).attr("href", linkUrl.pathname + linkUrl.search);
-            }
-        });
-
-        
-        if (currentUser.fName) {
-            $(".sidebar-profile div p:first-child").text(currentUser.fName + " " + currentUser.lName);
-        }
-    }
-
-    // Sync pfp from server-rendered data-pfp attribute (index.hbs & profile.hbs)
-    const serverPfp = $(".sidebar-profile").attr("data-pfp");
-    if (currentUser && serverPfp && serverPfp !== "{{pfp}}") {
-        currentUser.pfp = serverPfp;
-        localStorage.setItem("rallyUser", JSON.stringify(currentUser));
-    }
-
-    // Apply saved pfp across navbar, sidebar, post box, and profile header
-    // edited stuff here coz its causing issues sa viewprofiel
-    if (currentUser && currentUser.pfp) {
-        $(".header-buttons img[alt='Profile'], .sidebar-profile img, .post-input img")
-            .attr("src", currentUser.pfp);
-            
-        if (!window.location.pathname.startsWith("/profile/view")) {
-            $(".profile-picture").attr("src", currentUser.pfp);
-        }
-    }
-
     // Trigger hidden file input when "Change Photo" is clicked
     $("#changePfpBtn").on("click", function () {
         $("#pfpInput").click();
@@ -241,27 +177,15 @@ $(document).ready(function() {
 
     // Delete profile picture
     $("#deletePfpBtn").on("click", function () {
-
-        if (!currentUser || !currentUser.uname) {
-            showNotif("Unable to identify logged-in user.", "error");
-            return;
-        }
-
         const defaultPfp = "/img/pfps/defaultpfp.jpg";
 
         $.ajax({
             url: "/delete-pfp",
             type: "POST",
             contentType: "application/json",
-            data: JSON.stringify({
-                uname: currentUser.uname
-            }),
 
             success: function (res) {
                 if (res.success) {
-                    currentUser.pfp = defaultPfp;
-                    localStorage.setItem("rallyUser", JSON.stringify(currentUser));
-
                     $(".header-buttons img[alt='Profile'], .sidebar-profile img, .post-input img, .profile-picture")
                         .attr("src", defaultPfp);
 
@@ -278,7 +202,7 @@ $(document).ready(function() {
     // Resize image on a canvas and save to MongoDB
     $("#pfpInput").on("change", function () {
         const file = this.files[0];
-        if (!file || !currentUser || !currentUser.uname) return;
+        if (!file) return;
 
         const reader = new FileReader();
         reader.onload = function (e) {
@@ -308,13 +232,10 @@ $(document).ready(function() {
                     type: "POST",
                     contentType: "application/json",
                     data: JSON.stringify({
-                        uname: currentUser.uname,
                         pfp: compressedPfp
                     }),
                     success: function (res) {
                         if (res.success) {
-                            currentUser.pfp = res.pfp;
-                            localStorage.setItem("rallyUser", JSON.stringify(currentUser));
                             $(".header-buttons img[alt='Profile'], .sidebar-profile img, .post-input img, .profile-picture")
                                 .attr("src", res.pfp);
                             showNotif("Profile picture updated!", "success");
@@ -337,22 +258,10 @@ $(document).ready(function() {
 
     // Delete profile banner immediately using $.post()
     $("#deleteCoverBtn").on("click", function () {
-        const uname = getActiveUname();
-
-        if (!uname) {
-            showNotif("Unable to identify logged-in user.", "error");
-            return;
-        }
-
         const defaultCover = "/img/cover.jpg";
 
-        $.post("/delete-cover", { uname: uname }, function (data, status) {
+        $.post("/delete-cover", function (data, status) {
             if (status === "success" && data.success) {
-                if (currentUser) {
-                    currentUser.coverPhoto = defaultCover;
-                    localStorage.setItem("rallyUser", JSON.stringify(currentUser));
-                }
-
                 if (!window.location.pathname.startsWith("/profile/view")) {
                     $(".cover-photo img").attr("src", defaultCover);
                 }
@@ -367,8 +276,7 @@ $(document).ready(function() {
     // Resize banner on a canvas and save using $.post()
     $("#coverInput").on("change", function () {
         const file = this.files[0];
-        const uname = getActiveUname();
-        if (!file || !uname) return;
+        if (!file) return;
 
         const reader = new FileReader();
         reader.onload = function (e) {
@@ -395,12 +303,8 @@ $(document).ready(function() {
 
                 const compressedCover = canvas.toDataURL("image/jpeg", 0.8);
 
-                $.post("/update-cover", { uname: uname, coverPhoto: compressedCover }, function (data, status) {
+                $.post("/update-cover", { coverPhoto: compressedCover }, function (data, status) {
                     if (status === "success" && data.success) {
-                        if (currentUser) {
-                            currentUser.coverPhoto = data.coverPhoto;
-                            localStorage.setItem("rallyUser", JSON.stringify(currentUser));
-                        }
                         if (!window.location.pathname.startsWith("/profile/view")) {
                             $(".cover-photo img").attr("src", data.coverPhoto);
                         }
@@ -469,13 +373,9 @@ $(document).ready(function() {
 
     //edit msg
     $(".chat-messages-scroll").on("click", ".edit-btn", function() {
-        
-
         const messageRow = $(this).closest(".message-row");
         const messageID = messageRow.attr("data-message-id");
         const messageText = messageRow.find(".message-bubble p").first().text();
-
-        const uname = new URLSearchParams(window.location.search).get("uname") || currentUser.uname;
 
         if (!messageID) { //le error handling
             showNotif("MessageID is missing.", "error");
@@ -489,8 +389,7 @@ $(document).ready(function() {
             }
 
             $.ajax({
-                url: "/messages/" + encodeURIComponent(messageID) +
-                    "?uname=" + encodeURIComponent(uname || ""),
+                url: "/messages/" + encodeURIComponent(messageID),
                 type: "PUT",
                 contentType: "application/json",
 
@@ -526,7 +425,7 @@ $(document).ready(function() {
         if (!messageID) {
             showNotif("MessageID is missing.", "error");
             return;
-           }
+        }
 
         const confirmed = await showConfirm(
             "Are you sure you want to delete this message?",
@@ -535,11 +434,8 @@ $(document).ready(function() {
 
         if (!confirmed) return;
 
-        const uname = new URLSearchParams(window.location.search).get("uname");
-
         $.ajax({
-            url: "/messages/" + encodeURIComponent(messageID) +
-                 "?uname=" + encodeURIComponent(uname || ""),
+            url: "/messages/" + encodeURIComponent(messageID),
             type: "DELETE",
 
             success: function(response) {
@@ -603,14 +499,19 @@ $(document).ready(function() {
 
     $(".settings-popup").on("click", "#edit-profile", function (event) {
         event.preventDefault();
-        const u = currentUser ? "?uname=" + currentUser.uname : "";
-        window.location.href = "/profile" + u;
+        window.location.href = "/profile";
     });
 
     $(".settings-popup").on("click", "#logout", function (event) {
         event.preventDefault();
         localStorage.removeItem("rallyUser");
-        window.location.href = "/login";
+        $.ajax({
+            url: "/logout",
+            type: "POST",
+            complete: function () {
+                window.location.href = "/login";
+            }
+        });
     });
 
     //delete acc popup
@@ -649,17 +550,11 @@ $(document).ready(function() {
             return;
         }
 
-        const uname = new URLSearchParams(window.location.search).get("uname") || (currentUser && currentUser.uname);
-        if (!uname) {
-            showNotif("Unable to identify logged-in user.", "error");
-            return;
-        }
-
         const deleteBtn = $(this);
         deleteBtn.prop("disabled", true).text("Deleting...");
 
         $.ajax({
-            url: "/settings/delete-account?uname=" + encodeURIComponent(uname),
+            url: "/settings/delete-account",
             type: "DELETE",
             success: function (res) {
                 if (res.success) {
@@ -710,8 +605,6 @@ $(document).ready(function() {
         }
     });
 
-
-
     //le copy link salamat stack overflow
     $("#copyLinkBtn").click(async function() {
         const link = $("#profileLink").val();
@@ -730,7 +623,6 @@ $(document).ready(function() {
             showNotif("Unable to copy link. Please copy it manually.", "error");
         }
     });
-
 
     // Open targeted modal
     $(".open-modal-btn").click(function () {
@@ -791,7 +683,6 @@ $(document).ready(function() {
     }
 
     function recordLessonChapterProgress(lessonKey, chapterNum) {
-        const uname = getActiveUname();
         const $card = $(`.curriculum-card[data-lesson="${lessonKey}"]`);
         const currentMax = Number($card.attr("data-max-chapter")) || 0;
 
@@ -802,14 +693,11 @@ $(document).ready(function() {
         const optimisticPercent = chapterNum * 25;
         updateLessonCardUI(lessonKey, chapterNum, optimisticPercent);
 
-        if (!uname) return;
-
         $.ajax({
             url: "/lessons/progress",
             type: "POST",
             contentType: "application/json",
             data: JSON.stringify({
-                uname: uname,
                 lessonKey: lessonKey,
                 chapter: chapterNum
             }),
@@ -897,8 +785,7 @@ $(document).ready(function() {
     });
 
     $("#msgViewProfile").click(function () {
-        const u = currentUser ? "?uname=" + currentUser.uname : "";
-        window.location.href = "/profile" + u;
+        window.location.href = "/profile";
     });
 
     const tabs = $(".search-filters button");
@@ -1019,15 +906,6 @@ $(document).ready(function() {
         });
     }
 
-    function getActiveUname(fallbackBtn) {
-        return (
-            (fallbackBtn && $(fallbackBtn).attr("data-uname")) ||
-            new URLSearchParams(window.location.search).get("uname") ||
-            (currentUser && currentUser.uname) ||
-            ""
-        );
-    }
-
     // CREATE POST FUNCTIONALITY
     let selectedPhoto = null;
     let selectedVideo = null;
@@ -1089,16 +967,10 @@ $(document).ready(function() {
         }
     }
 
-    async function submitPost(triggerBtn) {
-        const uname = getActiveUname(triggerBtn);
+    async function submitPost() {
         const postTitle = $("#postTitle").val().trim();
         const postCaption = $("#postContent").val().trim();
         const communityID = $(".post-create").attr("data-community-id") || null;
-
-        if (!uname) {
-            showNotif("Unable to identify logged-in user.", "error");
-            return;
-        }
 
         if (!postTitle && !postCaption && !selectedPhoto && !selectedVideo) {
             showNotif("Please write something or attach a photo/video.", "error");
@@ -1114,7 +986,6 @@ $(document).ready(function() {
                 type: "POST",
                 contentType: "application/json",
                 data: JSON.stringify({
-                    uname: uname,
                     communityID: communityID,
                     postTitle: postTitle,
                     postCaption: postCaption,
@@ -1138,20 +1009,19 @@ $(document).ready(function() {
     }
 
     $("#postRallyBtn").on("click", function() {
-        submitPost(this);
+        submitPost();
     });
 
     // DELETE POST
     $(document).on("click", ".delete-post-btn", function() {
         const post = $(this).closest(".post");
         const postID = post.attr("data-post-id");
-        const uname = getActiveUname();
 
         showDeleteConfirm(function(confirmed) {
             if (!confirmed) return;
 
             $.ajax({
-                url: "/index/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname),
+                url: "/index/" + encodeURIComponent(postID),
                 type: "DELETE",
                 success: function(response) {
                     if (response.success) {
@@ -1170,7 +1040,6 @@ $(document).ready(function() {
     $(document).on("click", ".edit-post-btn", function () {
         const post = $(this).closest(".post");
         const postID = post.attr("data-post-id");
-        const uname = getActiveUname();
 
         if (post.find(".edit-post-box").length > 0) return;
 
@@ -1260,7 +1129,7 @@ $(document).ready(function() {
                 const videoData = await fileToDataURL(newVideoFile);
 
                 $.ajax({
-                    url: "/index/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname),
+                    url: "/index/" + encodeURIComponent(postID),
                     type: "PUT",
                     contentType: "application/json",
                     data: JSON.stringify({
@@ -1371,7 +1240,6 @@ $(document).ready(function() {
     $(".profile-tab-content").on("click", ".delete-match", function () {
 
         const id = $(this).attr("data-id");
-        const uname = $("#matchForm input[name='uname']").val();
 
         showDeleteConfirm(function(confirmed) {
             if (!confirmed) return;
@@ -1380,8 +1248,7 @@ $(document).ready(function() {
                 url: "/statistics/delete-match",
                 type: "POST",
                 data: {
-                    id: id,
-                    uname: uname
+                    id: id
                 },
 
                 success: function(response) {
@@ -1405,7 +1272,6 @@ $(document).ready(function() {
     $(".profile-tab-content").on("click", ".delete-practice", function () {
 
         const id = $(this).attr("data-id");
-        const uname = $("#practiceForm input[name='uname']").val();
 
         showDeleteConfirm(function(confirmed) {
             if (!confirmed) return;
@@ -1414,8 +1280,7 @@ $(document).ready(function() {
                 url: "/statistics/delete-practice",
                 type: "POST",
                 data: {
-                    id: id,
-                    uname: uname
+                    id: id
                 },
 
                 success: function(response) {
@@ -1444,19 +1309,16 @@ $(document).ready(function() {
         $("#commPfpInput").click();
     });
 
-
     // Set lesson progress bar widths
     $(".curriculum-progress-fill").each(function () {
         const progress = $(this).attr("data-progress");
         $(this).css("width", progress + "%");
     });
 
-
     $(document).on("change", "#commPfpInput", function () {
         const file = this.files[0];
         const communityID = $("#changeCommPfpBtn").attr("data-comm-id");
-        const uname = getActiveUname();
-        if (!file || !communityID || !uname) return;
+        if (!file || !communityID) return;
 
         const reader = new FileReader();
         reader.onload = function (e) {
@@ -1486,7 +1348,6 @@ $(document).ready(function() {
                     type: "POST",
                     contentType: "application/json",
                     data: JSON.stringify({
-                        uname: uname,
                         communityID: communityID,
                         pfp: compressedPfp
                     }),
@@ -1509,13 +1370,12 @@ $(document).ready(function() {
     // Delete Community Post
     $(document).on("click", ".delete-comm-post-btn", function () {
         const postID = $(this).closest(".post").attr("data-post-id");
-        const uname = getActiveUname();
 
         showDeleteConfirm(function(confirmed) {
             if (!confirmed) return;
 
             $.ajax({
-                url: "/community/post/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname),
+                url: "/community/post/" + encodeURIComponent(postID),
                 type: "DELETE",
                 success: function(res) {
                     if (res.success) location.reload();
@@ -1534,20 +1394,19 @@ $(document).ready(function() {
 
         const form = $(this).closest("form");
         const communityID = form.find("input[name='communityID']").val();
-        const uname = getActiveUname();
 
         showDeleteConfirm(function(confirmed) {
             if (!confirmed) return;
 
             $.ajax({
-                url: "/community/delete?uname=" + encodeURIComponent(uname),
+                url: "/community/delete",
                 type: "POST",
                 data: {
                     communityID: communityID
                 },
                 success: function() {
                     showNotif("Community deleted successfully.", "success");
-                    location.href = "/community?uname=" + encodeURIComponent(uname);
+                    location.href = "/community";
                 },
                 error: function() {
                     showNotif("Failed to delete community.", "error");
@@ -1563,13 +1422,12 @@ $(document).ready(function() {
         const form = $(this).closest("form");
         const communityID = form.find("input[name='communityID']").val();
         const targetUname = form.find("input[name='targetUname']").val();
-        const uname = getActiveUname();
 
         showDeleteConfirm(function(confirmed) {
             if (!confirmed) return;
 
             $.ajax({
-                url: "/community/kick?uname=" + encodeURIComponent(uname),
+                url: "/community/kick",
                 type: "POST",
                 data: {
                     communityID: communityID,
@@ -1586,17 +1444,12 @@ $(document).ready(function() {
     });
 
     // dis when adding fren
-
     $(document).on("click", ".connect-btn", function () {
         const button = $(this);
         const targetUname = button.attr("data-uname");
-        const urlParams = new URLSearchParams(window.location.search);
-        const currentUname = window.location.pathname.startsWith("/profile/view")
-            ? (urlParams.get("current") || (currentUser && currentUser.uname))
-            : (urlParams.get("uname") || (currentUser && currentUser.uname));
 
         $.ajax({
-            url: `/connect?uname=${encodeURIComponent(currentUname)}`,
+            url: "/connect",
             type: "POST",
             data: { targetUname: targetUname },
             success: function (res) {
@@ -1613,17 +1466,12 @@ $(document).ready(function() {
         });
     });
 
-
     $(document).on("click", ".accept-btn", function () {
         const button = $(this);
         const requesterUname = button.attr("data-uname");
-        const urlParams = new URLSearchParams(window.location.search);
-        const currentUname = window.location.pathname.startsWith("/profile/view")
-            ? (urlParams.get("current") || (currentUser && currentUser.uname))
-            : (urlParams.get("uname") || (currentUser && currentUser.uname));
 
         $.ajax({
-            url: `/accept-request?uname=${encodeURIComponent(currentUname)}`,
+            url: "/accept-request",
             type: "POST",
             data: { requesterUname: requesterUname },
             success: function (res) {
@@ -1637,102 +1485,75 @@ $(document).ready(function() {
         });
     });
 
+    $(document).on("click", ".profile-btn", function() {
+        const button = $(this);
+        const viewProfileUname = button.attr("data-uname");
+    });
 
-$(document).on("click", ".accept-btn", function() {
-    const button = $(this);
-    const requesterUname = button.attr("data-uname");
-    const urlParams = new URLSearchParams(window.location.search);
-    const currentUname = urlParams.get("uname");
-    $.ajax({
-        url: `/accept-request?uname=${currentUname}`,
-        type: "POST",
-        data: { requesterUname: requesterUname },
-        success: function(res) {
-            if (res.success) {
-                location.reload();
-            }
-        },
-        error: function() {
-            showNotif("Failed to accept friend request.", "error");
+    $(document).on("submit", "#chatForm", function(e) {
+        e.preventDefault();
+        
+        const input = $('#messageInput');
+        const content = input.val().trim();
+        const targetUname = $(this).attr('data-target');
+
+        if (content === "") {
+            return;
         }
-    });
 
+        //date and time stuffies
+        const now = new Date();
+        const timestamp = now.toLocaleTimeString([], {
+            hour: "numeric",
+            minute: "2-digit"
+        });
+        
+        //new chat elements
+        const messageRow = $("<div>").addClass("message-row sent");
+        const messageBubble = $("<div>").addClass("message-bubble");
+        const messageText = $("<p>").text(content);
+        const messageTime = $("<span>").addClass("msg-timestamp").text(timestamp);
+        
+        //le edit button
+        const editButton = $("<button>").addClass("edit-btn").text("Edit").attr("type", "button");
 
-});
+        //le delete button
+        const deleteButton = $("<button>").addClass("delete-btn").text("Delete").attr("type", "button");
+        
+        //put em together
+        messageBubble.append(messageText, messageTime, editButton, deleteButton);
+        messageRow.append(messageBubble);
 
-$(document).on("click", ".profile-btn", function() {
-    const button = $(this);
-    const viewProfileUname = button.attr("data-uname");
-    
-});
-
-    
-$(document).on("submit", "#chatForm", function(e) {
-    e.preventDefault();
-    
-    const input = $('#messageInput');
-    const content = input.val().trim();
-    const targetUname = $(this).attr('data-target');
-    const urlParams = new URLSearchParams(window.location.search);
-    const currentUname = urlParams.get('uname');
-
-    if (content === "") {
-        return;
-    }
-
-    //date and time stuffies
-    const now = new Date();
-    const timestamp = now.toLocaleTimeString([], {
-        hour: "numeric",
-        minute: "2-digit"
-    });
-    
-    //new chat elements
-    const messageRow = $("<div>").addClass("message-row sent");
-    const messageBubble = $("<div>").addClass("message-bubble");
-    const messageText = $("<p>").text(content);
-    const messageTime = $("<span>").addClass("msg-timestamp").text(timestamp);
-    
-    //le edit button
-    const editButton = $("<button>").addClass("edit-btn").text("Edit").attr("type", "button");
-
-    //le delete button
-    const deleteButton = $("<button>").addClass("delete-btn").text("Delete").attr("type", "button");
-    
-    //put em together
-    messageBubble.append(messageText, messageTime, editButton, deleteButton);
-    messageRow.append(messageBubble);
-
-    const chatContainer = $(".chat-messages-scroll");
-    chatContainer.append(messageRow);
-    
-    if (chatContainer.length) {
-        chatContainer[0].scrollTop = chatContainer[0].scrollHeight;
-    }
-    
-    //change preview sa html
-    $(".messages-item.active .messages-preview").text(content);
-
-    input.val("");
-    
-    $.ajax({
-        url: `/messages/send?uname=${currentUname}`,
-        type: 'POST',
-        contentType: 'application/json',
-        data: JSON.stringify({
-            targetUname: targetUname,
-            content: content
-        }),
-        success: function(res) {
-            if (res.success) {
-                location.reload();
-            }
-        },
-        error: function() {
-            showNotif('Failed to send message.', 'error');
+        const chatContainer = $(".chat-messages-scroll");
+        chatContainer.append(messageRow);
+        
+        if (chatContainer.length) {
+            chatContainer[0].scrollTop = chatContainer[0].scrollHeight;
         }
+        
+        //change preview sa html
+        $(".messages-item.active .messages-preview").text(content);
+
+        input.val("");
+        
+        $.ajax({
+            url: "/messages/send",
+            type: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                targetUname: targetUname,
+                content: content
+            }),
+            success: function(res) {
+                if (res.success) {
+                    location.reload();
+                }
+            },
+            error: function() {
+                showNotif('Failed to send message.', 'error');
+            }
+        });
     });
-});
 
     function escapeHtml(str) {
         return String(str || '')
@@ -1748,17 +1569,11 @@ $(document).on("submit", "#chatForm", function(e) {
         const $btn = $(this);
         const $post = $btn.closest('.post');
         const postID = $post.attr('data-post-id');
-        const uname = getActiveUname();
-
-        if (!uname) {
-            showNotif('Please log in to like posts.', 'error');
-            return;
-        }
 
         $btn.prop('disabled', true);
 
         $.ajax({
-            url: '/posts/' + encodeURIComponent(postID) + '/like?uname=' + encodeURIComponent(uname),
+            url: '/posts/' + encodeURIComponent(postID) + '/like',
             type: 'POST',
             success: function (res) {
                 if (res.success) {
@@ -1809,22 +1624,17 @@ $(document).on("submit", "#chatForm", function(e) {
         const $form = $(this);
         const $post = $form.closest('.post');
         const postID = $post.attr('data-post-id');
-        const uname = getActiveUname();
         const $input = $form.find('.comment-input');
         const commentContent = $input.val().trim();
         const replyTo = $form.attr('data-reply-to') || '';
 
-        if (!uname) {
-            showNotif('Please log in to comment.', 'error');
-            return;
-        }
         if (!commentContent) return;
 
         const $submitBtn = $form.find('.comment-submit-btn');
         $submitBtn.prop('disabled', true);
 
         $.ajax({
-            url: '/posts/' + encodeURIComponent(postID) + '/comments?uname=' + encodeURIComponent(uname),
+            url: '/posts/' + encodeURIComponent(postID) + '/comments',
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify({
@@ -1878,7 +1688,6 @@ $(document).on("submit", "#chatForm", function(e) {
         const commentID = $item.attr('data-comment-id');
         const $body = $item.find('.comment-body');
         const currentText = $body.text().trim();
-        const uname = getActiveUname();
 
         if (!commentID) {
             showNotif("Comment ID is missing.", "error");
@@ -1892,7 +1701,7 @@ $(document).on("submit", "#chatForm", function(e) {
             }
 
             $.ajax({
-                url: '/comments/' + encodeURIComponent(commentID) + '?uname=' + encodeURIComponent(uname),
+                url: '/comments/' + encodeURIComponent(commentID),
                 type: 'PUT',
                 contentType: 'application/json',
                 data: JSON.stringify({ commentContent: updatedText.trim() }),
@@ -1914,13 +1723,12 @@ $(document).on("submit", "#chatForm", function(e) {
         const $item = $(this).closest('.comment-item');
         const $post = $item.closest('.post');
         const commentID = $item.attr('data-comment-id');
-        const uname = getActiveUname();
 
         showDeleteConfirm(function(confirmed) {
             if (!confirmed) return;
 
             $.ajax({
-                url: '/comments/' + encodeURIComponent(commentID) + '?uname=' + encodeURIComponent(uname),
+                url: '/comments/' + encodeURIComponent(commentID),
                 type: 'DELETE',
                 success: function(res) {
                     if (res.success) {
@@ -1957,12 +1765,6 @@ $(document).on("submit", "#chatForm", function(e) {
     let activeShareBtn = null;
 
     $(document).on('click', '.share-post-btn', function () {
-        const uname = getActiveUname();
-        if (!uname) {
-            showNotif('Please log in to share posts.', 'error');
-            return;
-        }
-
         const $btn = $(this);
         const $post = $btn.closest('.post');
         activeSharePostID = $post.attr('data-post-id');
@@ -1998,15 +1800,14 @@ $(document).on("submit", "#chatForm", function(e) {
     });
 
     $(document).on('click', '#confirmRepostBtn', function () {
-        const uname = getActiveUname();
-        if (!uname || !activeSharePostID) return;
+        if (!activeSharePostID) return;
 
         const $confirmBtn = $(this);
         const shareCaption = $('#rallyShareCaptionInput').val().trim();
         $confirmBtn.prop('disabled', true).text('Sharing...');
 
         $.ajax({
-            url: '/posts/' + encodeURIComponent(activeSharePostID) + '/share?uname=' + encodeURIComponent(uname),
+            url: '/posts/' + encodeURIComponent(activeSharePostID) + '/share',
             type: 'POST',
             contentType: 'application/json',
             data: JSON.stringify({ shareCaption: shareCaption }),
@@ -2035,24 +1836,15 @@ $(document).on("submit", "#chatForm", function(e) {
     $(".settings-popup").on("click", "#apply-coach", function (event) {
         event.preventDefault();
         const $btn = $(this);
-        const uname = getActiveUname();
-
-        if (!uname) {
-            showNotif("Unable to identify logged-in user.", "error");
-            return;
-        }
+        $btn.prop("disabled", true);
 
         $.ajax({
             url: "/settings/apply-coach",
             type: "POST",
             contentType: "application/json",
-            data: JSON.stringify({ uname: uname }),
+            data: JSON.stringify({}),
             success: function (res) {
                 if (res.success) {
-                    if (currentUser) {
-                        currentUser.accountType = res.accountType || "coach";
-                        localStorage.setItem("rallyUser", JSON.stringify(currentUser));
-                    }
                     $btn.text("Coach Active");
                     showNotif("Your account is now a coach account!", "success");
                 } else {

@@ -17,7 +17,7 @@
 </head>
 <body>
     <header class="navbar">
-        <a href="/index?uname={{uname}}">
+        <a href="/index">
             <div class="logo">
                 <img src="/img/logo.png" alt="Rally Logo" class="nav-logo" />
                 <div>
@@ -30,7 +30,7 @@
 
     <div class="edit-form-container">
         <h2>Edit Profile Information</h2>
-        <form action="/edit-profile?uname={{uname}}" method="POST">
+        <form action="/edit-profile" method="POST">
 
             <div class="form-group">
                 <label>First Name</label>
@@ -105,7 +105,7 @@
 
             <div class="form-actions">
                 <button type="submit" class="btn-save">Save Changes</button>
-                <a href="/profile?uname={{uname}}" class="btn-cancel">Cancel</a>
+                <a href="/profile" class="btn-cancel">Cancel</a>
             </div>
 
         </form>

@@ -12,7 +12,7 @@ const searchController = {
     */
 
 	getSearch: async function (request, response) {
-		var currentUname = request.query.uname;
+		var currentUname = request.session && request.session.uname;
 
 		if (!currentUname) {
 			return response.redirect('/login');
@@ -100,7 +100,7 @@ const searchController = {
 
 	postConnect: async function (request, response) {
 		// when someone follows someone
-		var currentUname = request.query.uname;
+		var currentUname = request.session && request.session.uname;
 		var targetUname = request.body.targetUname;
 		try {
 			await db.updateOne('users', { uname: currentUname}, { $addToSet: {requestSent: targetUname} });
@@ -149,7 +149,7 @@ const searchController = {
     */
 
 	postAcceptRequest: async function (request, response) {
-		var currentUname = request.query.uname;
+		var currentUname = request.session && request.session.uname;
 		var requesterUname = request.body.requesterUname;
 
 		try {
@@ -189,10 +189,14 @@ const searchController = {
     */
 
 	getViewProfile: async function (request, response) {
-		var currentUname = request.query.current;
+		var currentUname = request.session && request.session.uname;
 		var targetUname = request.query.uname;
 
-		if (!targetUname || !currentUname) {
+		if (!targetUname) {
+			return response.redirect('/index');
+		}
+
+		if (!currentUname) {
 			return response.redirect('/login');
 		}
 

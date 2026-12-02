@@ -12,7 +12,7 @@ const successController = {
     */
 
     getIndex: async function (request, response) {
-        var uname = request.query.uname;
+        var uname = request.session && request.session.uname;
 
         if (!uname) {
             return response.redirect('/login');

@@ -73,11 +73,11 @@
                 <aside class="left-panel">
                     <div class="messages-community-switch">
                         {{#if isRequestsTab}}
-                        <a href="/messages?uname={{currentUser.uname}}" class="switch-btn">Messages</a>
-                        <a href="/messages?uname={{currentUser.uname}}&tab=requests" class="switch-btn active">Requests</a>
+                        <a href="/messages" class="switch-btn">Messages</a>
+                        <a href="/messages?tab=requests" class="switch-btn active">Requests</a>
                         {{else}}
-                        <a href="/messages?uname={{currentUser.uname}}" class="switch-btn active">Messages</a>
-                        <a href="/messages?uname={{currentUser.uname}}&tab=requests" class="switch-btn">Requests</a>
+                        <a href="/messages" class="switch-btn active">Messages</a>
+                        <a href="/messages?tab=requests" class="switch-btn">Requests</a>
                         {{/if}}
                     </div>
 
@@ -85,7 +85,7 @@
                         {{#if isRequestsTab}}
                         {{#if requestList.length}}
                         {{#each requestList}}
-                        <a href="/messages?uname={{../currentUser.uname}}&to={{uname}}&tab=requests" class="messages-item {{#if isActiveChat}}active{{/if}}">
+                        <a href="/messages?to={{uname}}&tab=requests" class="messages-item {{#if isActiveChat}}active{{/if}}">
                             <div class="messages-pfp">
                                 <img src="{{pfp}}" alt="{{fName}} {{lName}}" />
                             </div>
@@ -103,7 +103,7 @@
                         {{else}}
                         {{#if chatList.length}}
                         {{#each chatList}}
-                        <a href="/messages?uname={{../currentUser.uname}}&to={{uname}}" class="messages-item {{#if isActiveChat}}active{{/if}}">
+                        <a href="/messages?to={{uname}}" class="messages-item {{#if isActiveChat}}active{{/if}}">
                             <div class="messages-pfp">
                                 <img src="{{pfp}}" alt="{{fName}} {{lName}}" />
                             </div>
@@ -173,7 +173,7 @@
                         <h2>{{activeTargetUser.fName}} {{activeTargetUser.lName}}</h2>
                         <span class="profile-handle">@{{activeTargetUser.uname}}</span>
                         <p class="profile-bio">{{#if activeTargetUser.bio}}{{activeTargetUser.bio}}{{else}}Ready to rally!{{/if}}</p>
-                        <a href="/profile/view?uname={{activeTargetUser.uname}}&current={{currentUser.uname}}">
+                        <a href="/profile/view?uname={{activeTargetUser.uname}}">
                             <button class="action-btn text-muted" type="button">View Profile</button>
                         </a>
                     </div>

@@ -11,7 +11,7 @@ const messagesController = {
     */
 
     getMessages: async function (request, response) {
-        var currentUname = request.query.uname;
+        var currentUname = request.session && request.session.uname;
         var targetUname = request.query.to;
         var activeTab = request.query.tab || 'messages';
 
@@ -144,12 +144,12 @@ const messagesController = {
     */
 
     postSendMessage: async function (request, response) {
-        var currentUname = request.query.uname;
+        var currentUname = request.session && request.session.uname;
         var targetUname = request.body.targetUname;
         var content = request.body.content;
 
         if (!currentUname || !targetUname || !content) {
-            return response.status(400).json({ success: false, error: 'Missing required fields' });
+            return response.status(!currentUname ? 401 : 400).json({ success: false, error: !currentUname ? 'Unauthorized' : 'Missing required fields' });
         }
 
         try {
@@ -203,9 +203,18 @@ const messagesController = {
 
     editMessage: async function(req, res) {
         try {
+            const currentUname = req.session && req.session.uname;
+
+            if(!currentUname){
+                return res.status(401).json({
+                    success: false,
+                    message: 'Unauthorized'
+                });
+            }
+
             const existingMsg = await Message.findOne({
                 messageID: req.params.messageID,
-                senderID: req.query.uname
+                senderID: currentUname
             });
 
             if (!existingMsg) {
@@ -238,9 +247,17 @@ const messagesController = {
     //recycle editMessage and just change the mongoose func
     deleteMessage: async function(req, res) {
         try {
+            const currentUname = req.session && req.session.uname;
+            if(!currentUname){
+                return res.status(401).json({
+                    success: false,
+                    message: 'Unauthorized'
+                });
+            }
+
             const message = await Message.findOneAndDelete({
                 messageID: req.params.messageID,
-                senderID: req.query.uname
+                senderID: currentUname
             });
 
             if(!message)

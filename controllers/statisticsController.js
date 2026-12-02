@@ -10,7 +10,7 @@ const statisticsController = {
     */
 
     getStatistics: async function (request, response) {
-        const username = request.query.uname;
+        const username = request.session && request.session.uname;
 
         if (!username) {
             return response.redirect('/login');
@@ -64,9 +64,17 @@ const statisticsController = {
     */
 
     createMatch: async function (request, response) {
-        const { uname, opponent, score, result, date } = request.body;
+        const uname = request.session && request.session.uname;
+        const { opponent, score, result, date } = request.body;
 
-        if (!uname || !opponent || !score || !result || !date) {
+        if(!uname) {
+            return response.status(401).json({
+                success: false,
+                message: 'Unauthorized'
+            });
+        }
+
+        if (!opponent || !score || !result || !date) {
             return response.status(400).json({
                 success: false,
                 message: 'Please complete all match fields.'
@@ -113,9 +121,17 @@ const statisticsController = {
     */
 
     createPractice: async function (request, response) {
-        const { uname, drill, duration, accuracy, date } = request.body;
+        const uname = request.session && request.session.uname;
+        const { drill, duration, accuracy, date } = request.body;
 
-        if (!uname || !drill || !duration || accuracy === undefined || !date) {
+        if(!uname) {
+            return response.status(401).json({
+                success: false,
+                message: 'Unauthorized'
+            });
+        }
+
+        if (!drill || !duration || accuracy === undefined || !date) {
             return response.status(400).json({
                 success: false,
                 message: 'Please complete all practice fields.'
@@ -162,9 +178,17 @@ const statisticsController = {
     */
 
     deleteMatch: async function (request, response) {
-        const { id, uname } = request.body;
+        const uname = request.session && request.session.uname;
+        const { id } = request.body;
 
-        if (!id || !uname || !ObjectId.isValid(id)) {
+        if(!uname) {
+            return response.status(401).json({
+                success: false,
+                message: 'Unauthorized'
+            });
+        }
+
+        if (!id || !ObjectId.isValid(id)) {
             return response.status(400).json({
                 success: false,
                 message: 'Invalid match ID or username.'
@@ -205,9 +229,17 @@ const statisticsController = {
     */
 
     deletePractice: async function (request, response) {
-        const { id, uname } = request.body;
+        const uname = request.session && request.session.uname;
+        const { id } = request.body;
 
-        if (!id || !uname || !ObjectId.isValid(id)) {
+        if(!uname) {
+            return response.status(401).json({
+                success: false,
+                message: 'Unauthorized'
+            });
+        }
+
+        if (!id || !ObjectId.isValid(id)) {
             return response.status(400).json({
                 success: false,
                 message: 'Invalid practice ID or username.'

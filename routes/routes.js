@@ -14,6 +14,7 @@ const profileController = require('../controllers/profileController.js');
 const postController = require('../controllers/postController.js');
 const editProfileController = require('../controllers/editProfileController.js');
 const statisticsController = require('../controllers/statisticsController.js');
+const logoutController = require('../controllers/logoutController.js');
 
 const app = express();
 
@@ -22,6 +23,8 @@ app.get('/rally', function (req, res) {res.render('rally');});
 
 app.get('/login', loginController.getLogin);
 app.post('/login', loginController.postLogin);
+
+app.post('/logout', logoutController.postLogout);
 
 app.get('/password', loginController.getPassword);
 app.post('/password', loginController.postPassword);
@@ -32,8 +35,6 @@ app.post('/register', registerController.postRegister);
 app.get('/success', successController.getIndex);
 
 app.get('/search', searchController.getSearch);
-app.get('/messages', messagesController.getMessages);
-app.get('/community', communityController.getCommunity);
 app.get('/lessons', lessonsController.getLessons);
 app.post('/lessons/progress', lessonsController.updateLessonProgress);
 

@@ -9,7 +9,10 @@ const indexController = {
     */
 
 	getIndex: function (request, response) {
-		response.render('index');
+		if(request.session && request.session.uname) {
+			return response.redirect('index');
+		}
+		response.render('/index', {flag: false})
 	}
 };
 

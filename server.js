@@ -4,6 +4,8 @@ const bodyParser = require('body-parser');
 const path = require('path');
 const hbs = require('hbs');
 const mongoose = require('mongoose');
+const session = require('express-session');
+const { MongoStore } = require('connect-mongo');
 
 var user = process.env.DB_USER;
 var pw = process.env.DB_PW;
@@ -28,8 +30,15 @@ app.use(express.static('public'));
 app.set('view engine', 'hbs');
 
 dotenv.config();
+
+app.use(session({
+	secret: process.env.SECRET,
+	resave: false,
+	saveUninitialized: false,
+	store: MongoStore.create({ client: mongoose.connection.getClient() }}
+}));
+
 port = process.env.PORT;
-hostname = process.env.HOSTNAME;
 
 app.use('/', routes);
 

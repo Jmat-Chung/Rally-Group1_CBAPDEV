@@ -11,7 +11,7 @@ const profileController = {
     */
 
     getProfile: async function (request, response) {
-        const username = request.query.uname;
+        const username = request.session && request.session.uname;
 
         if (!username) {
             return response.redirect('/login');
@@ -123,7 +123,8 @@ const profileController = {
     */
 
     updatePfp: async function (request, response) {
-        const { uname, pfp } = request.body;
+        const uname = request.session && request.session.uname;
+        const { pfp } = request.body;
 
         if (!uname || !pfp) {
             return response.status(400).json({ success: false, message: 'Missing username or image.' });
@@ -139,7 +140,7 @@ const profileController = {
     },
 
     deletePfp: async function (request, response) {
-        const { uname } = request.body;
+        const uname = request.session && request.session.uname;
 
         if (!uname) {
             return response.status(400).json({
@@ -171,7 +172,8 @@ const profileController = {
     },
 
     updateCover: async function (request, response) {
-        const { uname, coverPhoto } = request.body;
+        const uname = request.session && request.session.uname;
+        const { coverPhoto } = request.body;
 
         if (!uname || !coverPhoto) {
             return response.status(400).json({ success: false, message: 'Missing username or banner image.' });
@@ -187,7 +189,7 @@ const profileController = {
     },
 
     deleteCover: async function (request, response) {
-        const { uname } = request.body;
+        const uname = request.session && request.session.uname;
 
         if (!uname) {
             return response.status(400).json({

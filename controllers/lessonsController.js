@@ -9,7 +9,7 @@ const lessonsController = {
     */
 
 	getLessons: async function (request, response) {
-		const uname = request.query.uname;
+		const uname = request.session && request.session.uname;
 
 		// Default structure if visiting without ?uname
 		const defaultProgress = {
@@ -52,6 +52,7 @@ const lessonsController = {
 			const completedCount = Object.values(lessons).filter(l => l.isCompleted).length;
 
 			response.render('lessons', {
+				flag: Boolean(user),
 				uname: user ? user.uname : '',
 				fName: user ? user.fName : 'Guest',
 				lName: user ? user.lName : '',
@@ -72,11 +73,19 @@ const lessonsController = {
     */
 
 	updateLessonProgress: async function (request, response) {
-		const { uname, lessonKey, chapter } = request.body;
+		const uname = request.session && request.session.uname;
+		const { lessonKey, chapter } = request.body;
 		const validLessons = ['lesson1', 'lesson2', 'lesson3', 'lesson4', 'lesson5'];
 		const targetChapter = Number(chapter);
 
-		if (!uname || !validLessons.includes(lessonKey) || isNaN(targetChapter) || targetChapter < 1 || targetChapter > 4) {
+		if(!uname){
+			return response.status(401).json({
+				success: false,
+				message: 'Unauthorized'
+			});
+		}
+
+		if (!validLessons.includes(lessonKey) || isNaN(targetChapter) || targetChapter < 1 || targetChapter > 4) {
 			return response.status(400).json({ success: false, message: 'Invalid lesson progress payload.' });
 		}
 

@@ -12,7 +12,7 @@ const communityController = {
     */
 
     getCommunity: async function (request, response) {
-        var currentUname = request.query.uname;
+        var currentUname = request.session && request.session.uname;
         var targetCommunityID = request.query.id;
         var activeTab = request.query.tab || 'communities';
 
@@ -163,7 +163,7 @@ const communityController = {
     */
 
     postCreateCommunity: async function (request, response) {
-        var currentUname = request.query.uname;
+        var currentUname = request.session && request.session.uname;
         var { communityName, communityID, description } = request.body;
 
         if (!currentUname) {
@@ -172,7 +172,7 @@ const communityController = {
 
         if (!communityName || !communityID) {
             console.log("Missing community name or ID!");
-            return response.redirect('/community?uname=' + currentUname + '&tab=options');
+            return response.redirect('/community?tab=options');
         }
 
         try {
@@ -180,7 +180,7 @@ const communityController = {
             const existing = await Community.findOne({ communityID: communityID.trim() });
             if (existing) {
                 console.log("Community ID already exists:", communityID);
-                return response.redirect('/community?uname=' + currentUname + '&tab=options');
+                return response.redirect('/community?tab=options');
             }
 
             // creating the stuff for community databsae
@@ -197,11 +197,11 @@ const communityController = {
             await newCommunity.save();
             console.log("Community added to the database"); // confirm gets added
 
-            return response.redirect('/community?uname=' + currentUname + '&id=' + newCommunity.communityID + '&tab=communities');
+            return response.redirect('/community?id=' + communityID);
 
         } catch (err) {
             console.error('DETAILED ERROR creating community:', err);
-            return response.redirect('/community?uname=' + currentUname + '&tab=options');
+            return response.redirect('/community');
         }
     },
 
@@ -212,7 +212,7 @@ const communityController = {
     */
 
     postJoinCommunity: async function (request, response) {
-        var currentUname = request.query.uname;
+        var currentUname = request.session && request.session.uname;
         var communityID = request.body.communityID;
 
         if (!currentUname || !communityID) return response.redirect('/login');
@@ -229,10 +229,10 @@ const communityController = {
                     );
                 }
             }
-            return response.redirect('/community?uname=' + currentUname + '&id=' + communityID + '&tab=options');
+            return response.redirect('/community?id=' + communityID + '&tab=options');
         } catch (err) {
             console.error('Error requesting to join community:', err);
-            return response.redirect('/community?uname=' + currentUname);
+            return response.redirect('/community');
         }
     },
 
@@ -243,7 +243,7 @@ const communityController = {
     */
 
     postLeaveCommunity: async function (request, response) {
-        var currentUname = request.query.uname;
+        var currentUname = request.session && request.session.uname;
         var communityID = request.body.communityID;
 
         if (!currentUname || !communityID) return response.redirect('/login');
@@ -253,10 +253,10 @@ const communityController = {
                 { communityID: communityID },
                 { $pull: { members: { uname: currentUname } } }
             );
-            return response.redirect('/community?uname=' + currentUname + '&tab=communities');
+            return response.redirect('/community?tab=communities');
         } catch (err) {
             console.error('Error leaving community:', err);
-            return response.redirect('/community?uname=' + currentUname);
+            return response.redirect('/community');
         }
     },
 
@@ -267,8 +267,12 @@ const communityController = {
     */
 
     postEditCommunity: async function (request, response) {
-        var currentUname = request.query.uname;
+        var currentUname = request.session && request.session.uname;
         var { communityID, communityName, description, guidelines } = request.body;
+
+        if(!currentUname){
+            return response.redirect('/login');
+        }
 
         try {
             const comm = await Community.findOne({ communityID: communityID });
@@ -289,10 +293,10 @@ const communityController = {
                     }
                 );
             }
-            return response.redirect('/community?uname=' + currentUname + '&id=' + communityID);
+            return response.redirect('/community?&id=' + communityID);
         } catch (err) {
             console.error('Error editing community:', err);
-            return response.redirect('/community?uname=' + currentUname);
+            return response.redirect('/community');
         }
     },
 
@@ -304,7 +308,16 @@ const communityController = {
 
     postUpdateCommunityPfp: async function (req, res) {
         try {
-            const { uname, communityID, pfp } = req.body;
+            const uname = req.session && req.session.uname;
+            const { communityID, pfp } = req.body;
+
+            if(!uname){
+                return res.status(401).json({
+                    success: false,
+                    message: 'Unauthorized'
+                });
+            }
+
             const comm = await Community.findOne({ communityID: communityID });
 
             if (!comm || comm.admin !== uname) {
@@ -328,8 +341,12 @@ const communityController = {
     */
 
     postCreateCommunityPost: async function (request, response) {
-        var currentUname = request.query.uname;
+        var currentUname = request.session && request.session.uname;
         var { communityID, postTitle, postCaption } = request.body;
+
+        if(!currentUname){
+            return response.redirect('/login');
+        }
 
         try {
             const newPost = new Post({
@@ -362,8 +379,12 @@ const communityController = {
     */
 
     postAcceptMember: async function (request, response) {
-        var currentUname = request.query.uname;
+        var currentUname = request.session && request.session.uname;
         var { communityID, targetUname } = request.body;
+
+        if(!currentUname){
+            return response.redirect('/login');
+        }
 
         try {
             const comm = await Community.findOne({ communityID: communityID });
@@ -376,10 +397,10 @@ const communityController = {
                     }
                 );
             }
-            return response.redirect('/community?uname=' + currentUname + '&id=' + communityID);
+            return response.redirect('/community?id=' + communityID);
         } catch (err) {
             console.error('Error accepting member:', err);
-            return response.redirect('/community?uname=' + currentUname);
+            return response.redirect('/community');
         }
     },
 
@@ -390,8 +411,12 @@ const communityController = {
     */
 
     postRejectMember: async function (request, response) {
-        var currentUname = request.query.uname;
+        var currentUname = request.session && request.session.uname;
         var { communityID, targetUname } = request.body;
+
+        if(!currentUname){
+            return response.redirect('/login');
+        }
 
         try {
             const comm = await Community.findOne({ communityID: communityID });
@@ -401,10 +426,10 @@ const communityController = {
                     { $pull: { joinRequests: { uname: targetUname } } }
                 );
             }
-            return response.redirect('/community?uname=' + currentUname + '&id=' + communityID);
+            return response.redirect('/community?&id=' + communityID);
         } catch (err) {
             console.error('Error rejecting member:', err);
-            return response.redirect('/community?uname=' + currentUname);
+            return response.redirect('/community');
         }
     },
 
@@ -415,8 +440,12 @@ const communityController = {
     */
 
     postKickMember: async function (request, response) {
-        var currentUname = request.query.uname;
+        var currentUname = request.session && request.session.uname;
         var { communityID, targetUname } = request.body;
+
+        if(!currentUname){
+            return response.redirect('/login');
+        }
 
         try {
             const comm = await Community.findOne({ communityID: communityID });
@@ -426,10 +455,10 @@ const communityController = {
                     { $pull: { members: { uname: targetUname } } }
                 );
             }
-            return response.redirect('/community?uname=' + currentUname + '&id=' + communityID);
+            return response.redirect('/community?&id=' + communityID);
         } catch (err) {
             console.error('Error kicking member:', err);
-            return response.redirect('/community?uname=' + currentUname);
+            return response.redirect('/community');
         }
     },
 
@@ -440,7 +469,7 @@ const communityController = {
     */
 
     postDeleteCommunity: async function (request, response) {
-        var currentUname = request.query.uname;
+        var currentUname = request.session && request.session.uname;
         var { communityID } = request.body;
 
         try {
@@ -451,10 +480,10 @@ const communityController = {
                 }
                 await Community.deleteOne({ communityID: communityID });
             }
-            return response.redirect('/community?uname=' + currentUname + '&tab=communities');
+            return response.redirect('/community?tab=communities');
         } catch (err) {
             console.error('Error deleting community:', err);
-            return response.redirect('/community?uname=' + currentUname);
+            return response.redirect('/community);
         }
     },
 
@@ -466,7 +495,15 @@ const communityController = {
 
     editCommunityPost: async function (req, res) {
         try {
-            const uname = req.query.uname;
+            const uname = req.session && req.session.uname;
+
+            if(!uname){
+                return res.status(401).json({
+                    success: false,
+                    message: 'Unauthorized'
+                });
+            }
+
             const { postTitle, postCaption } = req.body;
             const post = await Post.findOne({ postID: req.params.postID, uname: uname });
 
@@ -493,7 +530,15 @@ const communityController = {
 
     deleteCommunityPost: async function (req, res) {
         try {
-            const uname = req.query.uname;
+            const uname = req.session && req.session.uname;
+
+            if(!uname){
+                return res.status(401).json({
+                    success: false,
+                    message: 'Unauthorized'
+                });
+            }
+
             const post = await Post.findOne({ postID: req.params.postID });
 
             if (!post) {

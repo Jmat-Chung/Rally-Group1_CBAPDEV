@@ -13,6 +13,9 @@ const registerController = {
     */
 
 	getRegister: function (request, response) {
+		if(request.session && request.session.uname) {
+			return response.redirect('/index');
+		}
 		response.render('register');
 	},
 

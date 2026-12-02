@@ -74,11 +74,11 @@
                 <aside class="left-panel">
                     <div class="messages-community-switch">
                         {{#if isOptionsTab}}
-                        <a href="/community?uname={{currentUser.uname}}&tab=communities" class="switch-btn">Communities</a>
-                        <a href="/community?uname={{currentUser.uname}}&tab=options" class="switch-btn active">Join/Create</a>
+                        <a href="/community?tab=communities" class="switch-btn">Communities</a>
+                        <a href="/community?tab=options" class="switch-btn active">Join/Create</a>
                         {{else}}
-                        <a href="/community?uname={{currentUser.uname}}&tab=communities" class="switch-btn active">Communities</a>
-                        <a href="/community?uname={{currentUser.uname}}&tab=options" class="switch-btn">Join/Create</a>
+                        <a href="/community?tab=communities" class="switch-btn active">Communities</a>
+                        <a href="/community?&tab=options" class="switch-btn">Join/Create</a>
                         {{/if}}
                     </div>
 
@@ -87,7 +87,7 @@
                         {{#if isOptionsTab}}
                         <!-- means its in the right/"explore" page, show communities not part of -->
                         {{#each discoverCommunities}}
-                        <a href="/community?uname={{../currentUser.uname}}&tab=options&id={{this.communityID}}" class="community-item {{#if this.isActiveCommunity}}active{{/if}}">
+                        <a href="/community?tab=options&id={{this.communityID}}" class="community-item {{#if this.isActiveCommunity}}active{{/if}}">
                             {{#if this.pfp}}
                             <img src="{{this.pfp}}" alt="{{this.communityName}}" class="community-photo">
                             {{else}}
@@ -106,7 +106,7 @@
                         {{else}}
                         <!-- communities user is part of -->
                         {{#each joinedCommunities}}
-                        <a href="/community?uname={{../currentUser.uname}}&tab=communities&id={{this.communityID}}" class="community-item {{#if this.isActiveCommunity}}active{{/if}}">
+                        <a href="/community?tab=communities&id={{this.communityID}}" class="community-item {{#if this.isActiveCommunity}}active{{/if}}">
                             {{#if this.pfp}}
                             <img src="{{this.pfp}}" alt="{{this.communityName}}" class="community-photo">
                             {{else}}

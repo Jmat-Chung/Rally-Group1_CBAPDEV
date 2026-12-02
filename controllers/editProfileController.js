@@ -9,10 +9,10 @@ const editProfileController = {
     */
 
 	getEditProfile: async function (request, response) {
-		var currentUname = request.query.uname;
+		var currentUname = request.session && request.session.uname;
 
 		if(!currentUname) {
-			return response.redirect('login');
+			return response.redirect('/login');
 		}
 
 		try{
@@ -36,7 +36,7 @@ const editProfileController = {
 			});
 		} catch (err) {
 			console.error('Error loading edit profile page:', err);
-            response.redirect('/profile?uname=' + currentUname);
+            response.redirect('/profile');
 		}
 	},
 
@@ -47,19 +47,20 @@ const editProfileController = {
     */
 
 	postEditProfile: async function (request, response) {
-		var currentUname = request.query.uname;
+		var currentUname = request.session && request.session.uname;
 		const { fName, lName, newUname, rating, pfp, bio, location, playingLevel, playingStyle, favoriteShot } = request.body;
 
 		if(!currentUname) {
-			return response.redirect('login');
+			return response.redirect('/login');
 		}
 
 		try{
+			const updatedUname = (newUname && newUname.trim()) || currentUname;
 			await db.updateOne('users', { uname: currentUname }, {
                 $set: {
                     fName: fName,
                     lName: lName,
-                    uname: newUname || currentUname,
+                    uname: updatedUname,
                     rating: rating,
                     //pfp: pfp,
                     bio: bio,
@@ -70,11 +71,12 @@ const editProfileController = {
                 }
             });
 
-			const redirectUname = newUname || currentUname;
-            response.redirect('/profile?uname=' + redirectUname);
+			request.session.uname = updatedUname;
+
+            response.redirect('/profile');
 		} catch (err) {
 			console.error('Error updating profile:', err);
-            response.redirect('/profile?uname=' + currentUname);
+            response.redirect('/profile');
 		}
 	
 	}

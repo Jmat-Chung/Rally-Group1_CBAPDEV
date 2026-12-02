@@ -19,7 +19,7 @@
 <body>
     <!-- universal navbar start -->
     <header class="navbar">
-        <a href="/index?uname={{currentUser.uname}}">
+        <a href="/index">
             <div class="logo">
                 <img src="/img/logo.png" alt="Rally Logo" class="nav-logo" />
                 <div>
@@ -30,13 +30,13 @@
         </a>
 
         <div class="header-buttons">
-            <a href="/messages?uname={{currentUser.uname}}">
+            <a href="/messages">
                 <button>Messages</button>
             </a>
-            <a href="/settings?uname={{currentUser.uname}}">
+            <a href="/settings">
                 <button>Settings</button>
             </a>
-            <a href="/profile?uname={{currentUser.uname}}">
+            <a href="/profile">
                 <img src="{{currentUser.pfp}}" alt="Profile" />
             </a>
         </div>
@@ -47,12 +47,12 @@
         <!-- universal sidebar start -->
         <aside class="sidebar">
             <nav>
-                <a href="/search?uname={{currentUser.uname}}">Search</a>
-                <a href="/messages?uname={{currentUser.uname}}">Messages</a>
-                <a href="/community?uname={{currentUser.uname}}">Community</a>
-                <a href="/lessons?uname={{currentUser.uname}}">Lessons</a>
+                <a href="/search">Search</a>
+                <a href="/messages">Messages</a>
+                <a href="/community">Community</a>
+                <a href="/lessons">Lessons</a>
             </nav>
-            <a href="/profile?uname={{currentUser.uname}}" class="sidebar-profile" data-pfp="{{currentUser.pfp}}">
+            <a href="/profile" class="sidebar-profile" data-pfp="{{currentUser.pfp}}">
                 <img src="{{currentUser.pfp}}" alt="Profile">
                 <div>
                     <p>{{currentUser.fName}} {{currentUser.lName}}</p>
@@ -101,7 +101,7 @@
                             {{/if}}
                             {{/if}}
                             {{/if}}
-                            <a href="/messages?uname={{currentUser.uname}}&to={{uname}}">
+                            <a href="/messages?to={{uname}}">
                                 <button class="btn-secondary">Message</button>
                             </a>
                         </div>
