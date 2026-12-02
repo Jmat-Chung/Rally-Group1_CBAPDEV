@@ -516,3 +516,10 @@
     background-color: #dc2626;
     color: #ffffff;
 }
+
+.no-posts {
+    text-align: center;
+    color: var(--color-text-muted);
+    padding: 20px;
+}
+
