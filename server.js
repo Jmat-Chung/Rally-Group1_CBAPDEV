@@ -5,7 +5,14 @@ const path = require('path');
 const hbs = require('hbs');
 const mongoose = require('mongoose');
 
-mongoose.connect('mongodb://127.0.0.1:27017/rallydb')
+var user = process.env.DB_USER;
+var pw = process.env.DB_PW;
+var cluster = process.env.DB_CLUSTER;
+var dbName = process.env.DB_NAME;
+
+const url = 'mongodb+srv://' + user + ':' + pw + '@' + cluster + '/' + dbName;
+
+mongoose.connect(url)
     .then(() => console.log('Mongoose connected'))
     .catch(err => console.error('Mongoose error:', err));
 
