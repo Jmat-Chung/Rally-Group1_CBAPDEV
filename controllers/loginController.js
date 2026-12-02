@@ -1,5 +1,8 @@
+const bcrypt = require('bcrypt');
 const db = require('../models/db.js');
 const User = require('../models/userModel.js');
+
+const saltRounds = 10;
 
 const loginController = {
 
@@ -27,8 +30,8 @@ const loginController = {
 				email: email,
 				pw: pw
 			});
-
-			if (user) {
+			const isMatch = await bcrypt.compare(pw, user.pw);
+			if (isMatch) {
 				console.log('Login successful');
 				return response.redirect('/success?fName=' + encodeURIComponent(user.fName || '') + '&lName=' + encodeURIComponent(user.lName || '') + '&uname=' + encodeURIComponent(user.uname));
 			} else {
@@ -74,8 +77,10 @@ const loginController = {
 				return response.render('password.hbs', { error: 'No account found with that email address.' });
 			}
 
+			const hashedPw = await bcrypt.hash(pw, saltRounds);
+
 			await db.updateOne('users', { email: email }, {
-				$set: { pw: pw }
+				$set: { pw: hashedPw }
 			});
 
 			console.log('Password updated successfully for:', email);

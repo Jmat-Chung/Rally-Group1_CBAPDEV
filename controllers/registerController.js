@@ -1,5 +1,8 @@
+const bcrypt = require('bcrypt');
 const db = require('../models/db.js');
 const User = require('../models/userModel.js');
+
+const saltRounds = 10;
 
 const registerController = {
 
@@ -47,11 +50,13 @@ const registerController = {
 				return response.render('register.hbs', { error: 'Username is already taken.' });
 			}
 
+			const hashedPw = await bcrypt.hash(pw, saltRounds);
+
 			// Insert new user into MongoDB
 			await db.insertOne('users', {
 				uname: uname,
 				email: email,
-				pw: pw,
+				pw: hashedPw,
 				fName: fName,
 				lName: lName,
 				bday: bday,
