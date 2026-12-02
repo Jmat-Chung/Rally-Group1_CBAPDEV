@@ -43,7 +43,7 @@ const loginController = {
 
 				return request.session.save(function (err){
 					if(err){
-						console.error('Session save error:' err);
+						console.error('Session save error:', err);
 						return response.render('login.hbs', {error: 'Something went wrong. Please tru again.'});
 					}
 					return response.redirect('/index');
