@@ -22,18 +22,24 @@ const loginController = {
     */
 
 	postLogin: async function (request, response) {
-		var email = request.body.email.trim();
+		var email = (request.body.email || '').trim();
 		var pw = request.body.password;
 
 		try {
-			const user = await db.findOne('users', {
-				email: email,
-				pw: pw
-			});
+			const user = await db.findOne('users', { email: email });
+
+			if (!user || !user.pw) {
+				return response.render('login.hbs', { error: 'Invalid email or password.' });
+			}
+
 			const isMatch = await bcrypt.compare(pw, user.pw);
 			if (isMatch) {
 				console.log('Login successful');
-				return response.redirect('/success?fName=' + encodeURIComponent(user.fName || '') + '&lName=' + encodeURIComponent(user.lName || '') + '&uname=' + encodeURIComponent(user.uname));
+				return response.redirect(
+					'/success?fName=' + encodeURIComponent(user.fName || '') +
+					'&lName=' + encodeURIComponent(user.lName || '') +
+					'&uname=' + encodeURIComponent(user.uname)
+				);
 			} else {
 				return response.render('login.hbs', { error: 'Invalid email or password.' });
 			}
