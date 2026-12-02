@@ -182,7 +182,7 @@ $(document).ready(function() {
     }
 
 
-    // Save to localStorage right after login (/success?fname=...&lname=...&uname=...)
+    // Save to localStorage right after login (/success?fName=...&lName=...&uname=...)
     if (urlUname && (urlFname || !currentUser)) {
         currentUser = {
             uname: urlUname,
@@ -499,12 +499,12 @@ $(document).ready(function() {
         const email = $("#email").val().trim();
         const password = $("#password").val().trim();
         const cpassword = $("#cpassword").val().trim();
-        const fname = $("#fname").val().trim();
-        const lname = $("#lname").val().trim();
+        const fName = $("#fName").val().trim();
+        const lName = $("#lName").val().trim();
         const birthday = $("#birthday").val().trim();
         const username = $("#username").val().trim();
 
-        if (email === "" || password === "" || cpassword === "" || fname === "" || lname === "" || birthday === "" || username === "") {
+        if (email === "" || password === "" || cpassword === "" || fName === "" || lName === "" || birthday === "" || username === "") {
             event.preventDefault();
             showNotif("Please fill in all fields.", "error");
             return;

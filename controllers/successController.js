@@ -24,8 +24,8 @@ const successController = {
                 return response.redirect('/login');
             }
 
-            const fname = user.fName || '';
-            const lname = user.lName || '';
+            const fName = user.fName || '';
+            const lName = user.lName || '';
 
             let posts = [];
             let drafts = [];
@@ -121,8 +121,8 @@ const successController = {
             const requestReceived = Array.isArray(user.requestReceived) ? user.requestReceived : [];
 
             response.render('index', {
-                fname: fname,
-                lname: lname,
+                fName: fName,
+                lName: lName,
                 uname: uname,
                 pfp: user.pfp || '/img/pfps/jmat.jpg',
                 rating: user.rating,

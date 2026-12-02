@@ -38,8 +38,8 @@ const settingsController = {
 
 			return response.render('settings', {
 				uname: user.uname,
-				fname: user.fName,
-				lname: user.lName,
+				fName: user.fName,
+				lName: user.lName,
 				pfp: user.pfp || './img/pfps/jmat.jpg',
 				accountType: user.accountType
 			});

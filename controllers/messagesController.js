@@ -57,8 +57,8 @@ const messagesController = {
 
                 let chatItem = {
                     uname: otherUser.uname,
-                    fname: otherUser.fName,
-                    lname: otherUser.lName,
+                    fName: otherUser.fName,
+                    lName: otherUser.lName,
                     pfp: otherUser.pfp || '/img/pfps/jmat.jpg',
                     lastMessage: lastMessagePreview,
                     lastMessageTimeNum: lastMessageTimeNum,

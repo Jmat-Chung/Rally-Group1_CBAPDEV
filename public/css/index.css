@@ -235,3 +235,18 @@
     margin-left: auto;
 }
 
+.post-controls .delete-comm-post-btn {
+    background-color: #ef4444;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+    .post-controls .delete-comm-post-btn:hover {
+        background-color: #dc2626;
+        color: #ffffff;
+    }
