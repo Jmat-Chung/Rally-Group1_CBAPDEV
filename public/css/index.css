@@ -216,13 +216,6 @@
     margin: 0;
 }
 
-.post-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--color-text-main);
-    margin: 12px 0 8px;
-}
-
 .post-info {
     display: flex;
     align-items: center;

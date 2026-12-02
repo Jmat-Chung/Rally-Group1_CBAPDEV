@@ -286,31 +286,17 @@
     font-weight: 700;
 }
 
+.no-match {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    padding: 8px 0;
+}
+
 .posts-section {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
-
-.posts-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-    .posts-heading h3 {
-        font-size: 16px;
-        font-weight: 700;
-    }
-
-    .posts-heading button {
-        background-color: var(--color-primary-light);
-        color: var(--color-primary);
-        padding: 8px 13px;
-        border-radius: 8px;
-        font-size: 12px;
-        font-weight: 600;
-    }
 
 .post-card {
     background-color: #ffffff;
@@ -319,20 +305,6 @@
     border-radius: 14px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
-
-.post-author {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-
-    .post-author img {
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        object-fit: cover;
-    }
 
     .post-author h4 {
         font-size: 13px;
@@ -344,6 +316,12 @@
         font-size: 11px;
         color: var(--color-text-muted);
     }
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
 .post-interactions {
     display: flex;

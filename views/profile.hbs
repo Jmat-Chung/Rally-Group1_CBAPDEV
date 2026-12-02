@@ -202,7 +202,7 @@
                                 </div>
                             </div>
                             {{else}}
-                            <p style="color: var(--color-text-muted); font-size: 13px; padding: 8px 0;">
+                            <p class="no-match">
                                 No matches recorded yet. Log a match in the Statistics tab to see your latest highlight!
                             </p>
                             {{/if}}
@@ -216,9 +216,9 @@
                             {{#if posts.length}}
                             {{#each posts}}
                             <article class="post post-card" data-post-id="{{postID}}" data-photo="{{photo}}" data-video="{{video}}">
-                                <div class="post-author" style="display: flex; justify-content: space-between; align-items: center;">
-                                    <div style="display: flex; align-items: center; gap: 10px;">
-                                        <img src="{{../pfp}}" alt="Profile">
+                                <div class="post-author">
+                                    <div class="post-header">
+                                        <img src="{{../pfp}}" alt="Profile" class="post-author-img">
                                         <div>
                                             <h4>{{../fName}} {{../lName}}</h4>
                                             <p>{{formattedTime}}</p>
@@ -237,7 +237,7 @@
 
                                 {{#if isShared}}
                                 <div class="shared-post-banner">
-                                    🔁 <strong>@{{uname}}</strong> shared <strong>@{{sharedFrom.originalAuthor}}</strong>'s post
+                                    <strong>@{{uname}}</strong> shared <strong>@{{sharedFrom.originalAuthor}}</strong>'s post
                                 </div>
                                 {{/if}}
 

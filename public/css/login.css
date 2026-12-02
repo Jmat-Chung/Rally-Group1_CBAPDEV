@@ -182,6 +182,18 @@ body {
     margin-bottom: 32px;
 }
 
+.form-error {
+    color: #e63946;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.form-success {
+    color: #16a34a;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
 .login-register-form {
     display: flex;
     flex-direction: column;

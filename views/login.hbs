@@ -55,11 +55,11 @@
                 </p>
 
                 {{#if error}}
-                <p style="color: #e63946; font-weight: 600; margin-bottom: 12px;">{{error}}</p>
+                <p class="form-error">{{error}}</p>
                 {{/if}}
 
                 {{#if success}}
-                <p style="color: #16a34a; font-weight: 600; margin-bottom: 12px;">{{success}}</p>
+                <p class="form-success">{{success}}</p>
                 {{/if}}
 
                 <form id="login-form" class="login-register-form" action="/login" method="POST">
