@@ -35,7 +35,7 @@ app.use(session({
 	secret: process.env.SECRET,
 	resave: false,
 	saveUninitialized: false,
-	store: MongoStore.create({ client: mongoose.connection.getClient() }}
+	store: MongoStore.create({ client: mongoose.connection.getClient() })
 }));
 
 port = process.env.PORT;
