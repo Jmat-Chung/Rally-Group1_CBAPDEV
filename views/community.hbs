@@ -89,7 +89,7 @@
                         {{#each discoverCommunities}}
                         <a href="/community?uname={{../currentUser.uname}}&tab=options&id={{this.communityID}}" class="community-item {{#if this.isActiveCommunity}}active{{/if}}">
                             {{#if this.pfp}}
-                            <img src="{{this.pfp}}" alt="{{this.communityName}}" class="community-photo" style="object-fit: cover;">
+                            <img src="{{this.pfp}}" alt="{{this.communityName}}" class="community-photo">
                             {{else}}
                             <div class="community-photo">{{this.initials}}</div>
                             {{/if}}
@@ -108,7 +108,7 @@
                         {{#each joinedCommunities}}
                         <a href="/community?uname={{../currentUser.uname}}&tab=communities&id={{this.communityID}}" class="community-item {{#if this.isActiveCommunity}}active{{/if}}">
                             {{#if this.pfp}}
-                            <img src="{{this.pfp}}" alt="{{this.communityName}}" class="community-photo" style="object-fit: cover;">
+                            <img src="{{this.pfp}}" alt="{{this.communityName}}" class="community-photo">
                             {{else}}
                             <div class="community-photo">{{this.initials}}</div>
                             {{/if}}
@@ -138,7 +138,7 @@
                         </div>
                     </header>
                     <div class="posts-scroll-feed">
-                        <div class="middle-panel-noselect-box" style="margin: auto;">
+                        <div class="middle-panel-noselect-box">
                             <h3>Private Community Feed</h3>
                             <p class="middle-panel-liltext">
                                 Join <strong>{{activeCommunity.communityName}}</strong> to view posts, like, comment, and share with members.
@@ -150,7 +150,7 @@
                 <aside class="right-panel">
                     <div class="community-profile">
                         {{#if activeCommunity.pfp}}
-                        <img src="{{activeCommunity.pfp}}" alt="{{activeCommunity.communityName}}" id="activeCommPfpImg" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;">
+                        <img src="{{activeCommunity.pfp}}" alt="{{activeCommunity.communityName}}" id="active-comm-pfp-img">
                         {{/if}}
                         <h2>{{activeCommunity.communityName}}</h2>
                         <span class="community-category">Community Hub</span>
@@ -255,7 +255,7 @@
 
                         {{#each communityPosts}}
                         <article class="post" data-post-id="{{this.postID}}" data-photo="{{this.photo}}" data-video="{{this.video}}">
-                            <div class="post-info" style="display: flex; align-items: center; gap: 12px;">
+                            <div class="post-info">
                                 <span class="post-author">@{{this.uname}}</span>
                                 <span class="post-time">{{this.formattedTime}}</span>
 

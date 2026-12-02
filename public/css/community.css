@@ -23,8 +23,6 @@
     flex-direction: column;
 }
 
-
-
 .messages-community-switch {
     display: flex;
     padding: 16px;
@@ -96,6 +94,7 @@
     font-weight: 800;
     font-size: 14px;
     flex-shrink: 0;
+    object-fit: cover;
 }
 
 .community-info {
@@ -155,6 +154,12 @@
     flex-direction: column;
     gap: 16px;
     background-color: #fafafa;
+}
+
+.post-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .app-layout {
@@ -295,6 +300,7 @@
 .middle-panel-noselect-box {
     text-align: center;
     padding: 40px;
+    margin: auto;
 }
 
 .middle-panel-liltext {
@@ -427,6 +433,14 @@
     padding: 24px;
     min-width: 0;
     overflow-y: auto;
+}
+
+#active-comm-pfp-img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
 }
 
 .create-community-card {
