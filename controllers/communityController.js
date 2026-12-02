@@ -103,10 +103,31 @@ const communityController = {
                             .sort((a, b) => new Date(b.postTime) - new Date(a.postTime));
 
                         const enrichedCommPosts = await postController.enrichPostsWithInteractions(activeCommPosts, currentUname);
-                        communityPosts = enrichedCommPosts.map(post => ({
-                            ...post,
-                            communityName: foundComm.communityName
-                        }));
+
+                        const authorUnames = [...new Set(enrichedCommPosts.map(p => p.uname).filter(Boolean))];
+                        const authorMap = new Map();
+
+                        for (const authorUname of authorUnames) {
+                            const authorDoc = await db.findOne('users', { uname: authorUname });
+                            if (authorDoc) {
+                                authorMap.set(authorUname, {
+                                    pfp: authorDoc.pfp || '/img/pfps/jmat.jpg',
+                                    fName: authorDoc.fName || '',
+                                    lName: authorDoc.lName || ''
+                                });
+                            }
+                        }
+
+                        communityPosts = enrichedCommPosts.map(post => {
+                            const authorInfo = authorMap.get(post.uname) || {};
+                            return {
+                                ...post,
+                                pfp: post.pfp || authorInfo.pfp || '/img/pfps/jmat.jpg',
+                                fName: post.fName || authorInfo.fName || '',
+                                lName: post.lName || authorInfo.lName || '',
+                                communityName: foundComm.communityName
+                            };
+                        });
                     }
                 }
             }

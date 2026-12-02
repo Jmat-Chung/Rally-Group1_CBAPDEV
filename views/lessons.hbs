@@ -33,9 +33,6 @@
             <a href="/messages">
                 <button>Messages</button>
             </a>
-            <a href="/index">
-                <button>Create +</button>
-            </a>
             <a href="/settings">
                 <button>Settings</button>
             </a>
@@ -124,6 +121,7 @@
                                 {{/if}}
                             </div>
                             <div class="curriculum-card-content">
+                                <span class="lesson-duration">Approx. 10 mins • 4 Chapters</span>
                                 <h3 class="curriculum-title">Introduction to Pickleball</h3>
                                 <p class="curriculum-desc">Learn the basics of pickleball, including non-volley zone rules, equipment, and fundamental scoring techniques.</p>
                                 <div class="curriculum-progress-block">
@@ -131,7 +129,7 @@
                                         <span class="progress-text-highlight">{{lessons.lesson1.percent}}% Completed</span>
                                     </div>
                                     <div class="curriculum-progress-track">
-                                        <div class="curriculum-progress-fill" style="width: {{lessons.lesson1.percent}}%;"></div>
+                                        <div class="curriculum-progress-fill" data-progress="{{lessons.lesson1.percent}}%"></div>
                                     </div>
                                 </div>
                                 <button class="card-btn {{#if lessons.lesson1.isCompleted}}secondary-card-btn{{else}}outline-card-btn{{/if}} open-modal-btn" data-target="#modal-lesson-1" data-lesson="lesson1">
@@ -153,6 +151,7 @@
                                 {{/if}}
                             </div>
                             <div class="curriculum-card-content">
+                                <span class="lesson-duration"> Approx. 8 mins • 4 Chapters</span>
                                 <h3 class="curriculum-title">Serving Techniques</h3>
                                 <p class="curriculum-desc">Learn the proper techniques for serving in pickleball, including underhand mechanics and deep serves.</p>
                                 <div class="curriculum-progress-block">
@@ -160,7 +159,7 @@
                                         <span class="progress-text-highlight">{{lessons.lesson2.percent}}% Completed</span>
                                     </div>
                                     <div class="curriculum-progress-track">
-                                        <div class="curriculum-progress-fill" style="width: {{lessons.lesson2.percent}}%;"></div>
+                                        <div class="curriculum-progress-fill" data-progress="{{lessons.lesson2.percent}}%"></div>
                                     </div>
                                 </div>
                                 <button class="card-btn {{#if lessons.lesson2.isCompleted}}secondary-card-btn{{else}}outline-card-btn{{/if}} open-modal-btn" data-target="#modal-lesson-2" data-lesson="lesson2">
@@ -182,6 +181,7 @@
                                 {{/if}}
                             </div>
                             <div class="curriculum-card-content">
+                                <span class="lesson-duration"> Approx. 9 mins • 4 Chapters</span>
                                 <h3 class="curriculum-title">Returning the Ball</h3>
                                 <p class="curriculum-desc">Learn the proper techniques for returning the ball, court positioning after serve, and deep baseline placement.</p>
                                 <div class="curriculum-progress-block">
@@ -189,7 +189,7 @@
                                         <span class="progress-text-highlight">{{lessons.lesson3.percent}}% Completed</span>
                                     </div>
                                     <div class="curriculum-progress-track">
-                                        <div class="curriculum-progress-fill" style="width: {{lessons.lesson3.percent}}%;"></div>
+                                        <div class="curriculum-progress-fill" data-progress="{{lessons.lesson3.percent}}%"></div>
                                     </div>
                                 </div>
                                 <button class="card-btn {{#if lessons.lesson3.isCompleted}}secondary-card-btn{{else}}outline-card-btn{{/if}} open-modal-btn" data-target="#modal-lesson-3" data-lesson="lesson3">
@@ -211,6 +211,7 @@
                                 {{/if}}
                             </div>
                             <div class="curriculum-card-content">
+                                <span class="lesson-duration">Approx. 12 mins • 4 Chapters</span>
                                 <h3 class="curriculum-title">Forehand Shots</h3>
                                 <p class="curriculum-desc">Learn the proper techniques for executing forehand shots, top-spin drives, and kitchen-line control.</p>
                                 <div class="curriculum-progress-block">
@@ -218,7 +219,7 @@
                                         <span class="progress-text-highlight">{{lessons.lesson4.percent}}% Completed</span>
                                     </div>
                                     <div class="curriculum-progress-track">
-                                        <div class="curriculum-progress-fill" style="width: {{lessons.lesson4.percent}}%;"></div>
+                                        <div class="curriculum-progress-fill" data-progress="{{lessons.lesson4.percent}}%"></div>
                                     </div>
                                 </div>
                                 <button class="card-btn {{#if lessons.lesson4.isCompleted}}secondary-card-btn{{else}}outline-card-btn{{/if}} open-modal-btn" data-target="#modal-lesson-4" data-lesson="lesson4">
@@ -240,6 +241,7 @@
                                 {{/if}}
                             </div>
                             <div class="curriculum-card-content">
+                                <span class="lesson-duration"> Approx. 11 mins • 4 Chapters</span>
                                 <h3 class="curriculum-title">Backhand Shots</h3>
                                 <p class="curriculum-desc">Learn the proper techniques for executing backhand shots, two-handed resets, and soft kitchen drops.</p>
                                 <div class="curriculum-progress-block">
@@ -247,7 +249,7 @@
                                         <span class="progress-text-highlight">{{lessons.lesson5.percent}}% Completed</span>
                                     </div>
                                     <div class="curriculum-progress-track">
-                                        <div class="curriculum-progress-fill" style="width: {{lessons.lesson5.percent}}%;"></div>
+                                        <div class="curriculum-progress-fill" data-progress="{{lessons.lesson5.percent}}%"></div>
                                     </div>
                                 </div>
                                 <button class="card-btn {{#if lessons.lesson5.isCompleted}}secondary-card-btn{{else}}outline-card-btn{{/if}} open-modal-btn" data-target="#modal-lesson-5" data-lesson="lesson5">
@@ -267,7 +269,7 @@
     <div id="modal-lesson-1" class="share-modal lesson-chapter-modal" data-lesson="lesson1" data-current-chapter="1">
         <div class="share-modal-content lesson-modal-content">
             <button class="share-close">&times;</button>
-            <div class="lesson-chapter-indicator" style="font-size: 12px; font-weight: 700; color: #16a34a; margin-bottom: 4px;">CHAPTER 1 OF 4</div>
+            <div class="lesson-chapter-indicator">CHAPTER 1 OF 4</div>
             <h2 class="lesson-modal-title">Lesson 1: Introduction to Pickleball</h2>
 
             <!-- Chapter 1: Intro & What to Expect -->
@@ -287,19 +289,19 @@
             </div>
 
             <!-- Chapter 2: Video -->
-            <div class="lesson-chapter-pane" data-chapter="2" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="2">
                 <div class="lesson-section">
                     <h3>Chapter 2: Video Walkthrough</h3>
-                    <video controls style="width: 100%; height: 220px; border-radius: 10px; object-fit: cover; margin-top: 8px;">
+                    <video controls class="lesson-video">
                         <source src="./mp4/Introduction.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
-                    <p style="margin-top: 8px; font-size: 13px; color: #64748b;">Watch how rallies begin, how players respect the two-bounce rule, and how court positioning shifts toward the kitchen line.</p>
+                    <p class="lesson-video-description">
                 </div>
             </div>
 
             <!-- Chapter 3: How to Perform & Things to Remember -->
-            <div class="lesson-chapter-pane" data-chapter="3" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="3">
                 <div class="lesson-section">
                     <h3>Chapter 3: Core Rules &amp; How to Perform</h3>
                     <p>Every point begins with an underhand serve diagonally across the court. Both the return of serve and the serving team's third shot must bounce once before either side can volley out of the air.</p>
@@ -315,7 +317,7 @@
             </div>
 
             <!-- Chapter 4: When to Apply & Skill Variations -->
-            <div class="lesson-chapter-pane" data-chapter="4" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="4">
                 <div class="lesson-section">
                     <h3>Chapter 4: When to Apply &amp; Skill Levels</h3>
                     <p>Apply court positioning and the two-bounce rule on every single point to prevent unforced faults and take control of the net.</p>
@@ -329,9 +331,9 @@
                 </div>
             </div>
 
-            <div class="lesson-chapter-nav" style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
-                <button type="button" class="card-btn outline-card-btn prev-chapter-btn" style="width: auto; padding: 8px 16px;" disabled>← Previous Chapter</button>
-                <button type="button" class="card-btn secondary-card-btn next-chapter-btn" style="width: auto; padding: 8px 16px;">Next Chapter →</button>
+            <div class="lesson-chapter-nav">
+                <button type="button" class="card-btn outline-card-btn chapter-nav-btn prev-chapter-btn" disabled>← Previous Chapter</button>
+                <button type="button" class="card-btn secondary-card-btn chapter-nav-btn next-chapter-btn">Next Chapter →</button>
             </div>
         </div>
     </div>
@@ -340,7 +342,7 @@
     <div id="modal-lesson-2" class="share-modal lesson-chapter-modal" data-lesson="lesson2" data-current-chapter="1">
         <div class="share-modal-content lesson-modal-content">
             <button class="share-close">&times;</button>
-            <div class="lesson-chapter-indicator" style="font-size: 12px; font-weight: 700; color: #16a34a; margin-bottom: 4px;">CHAPTER 1 OF 4</div>
+            <div class="lesson-chapter-indicator">CHAPTER 1 OF 4</div>
             <h2 class="lesson-modal-title">Lesson 2: Serving Techniques</h2>
 
             <!-- Chapter 1: Intro & What to Expect -->
@@ -360,10 +362,10 @@
             </div>
 
             <!-- Chapter 2: Video -->
-            <div class="lesson-chapter-pane" data-chapter="2" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="2">
                 <div class="lesson-section">
                     <h3>Chapter 2: Video Demonstration</h3>
-                    <video controls style="width: 100%; height: 220px; border-radius: 10px; object-fit: cover; margin-top: 8px;">
+                    <video controls class="lesson-video">
                         <source src="./mp4/ServeLesson.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
@@ -371,7 +373,7 @@
             </div>
 
             <!-- Chapter 3: How to Perform & Things to Remember -->
-            <div class="lesson-chapter-pane" data-chapter="3" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="3">
                 <div class="lesson-section">
                     <h3>Chapter 3: How to Perform the Serve</h3>
                     <p>Stand behind the baseline with feet shoulder-width apart. Drop the ball cleanly, swing your paddle in a smooth low-to-high arc below your waist, and finish past your opposite shoulder.</p>
@@ -387,7 +389,7 @@
             </div>
 
             <!-- Chapter 4: When to Apply & Skill Variations -->
-            <div class="lesson-chapter-pane" data-chapter="4" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="4">
                 <div class="lesson-section">
                     <h3>Chapter 4: When to Apply &amp; Skill Variations</h3>
                     <p>Use deep serves on every service turn to push returners behind their baseline, making their third-shot transition harder.</p>
@@ -401,9 +403,9 @@
                 </div>
             </div>
 
-            <div class="lesson-chapter-nav" style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
-                <button type="button" class="card-btn outline-card-btn prev-chapter-btn" style="width: auto; padding: 8px 16px;" disabled>← Previous Chapter</button>
-                <button type="button" class="card-btn secondary-card-btn next-chapter-btn" style="width: auto; padding: 8px 16px;">Next Chapter →</button>
+            <div class="lesson-chapter-nav">
+                <button type="button" class="card-btn outline-card-btn chapter-nav-btn prev-chapter-btn" disabled>← Previous Chapter</button>
+                <button type="button" class="card-btn secondary-card-btn chapter-nav-btn next-chapter-btn">Next Chapter →</button>
             </div>
         </div>
     </div>
@@ -412,7 +414,7 @@
     <div id="modal-lesson-3" class="share-modal lesson-chapter-modal" data-lesson="lesson3" data-current-chapter="1">
         <div class="share-modal-content lesson-modal-content">
             <button class="share-close">&times;</button>
-            <div class="lesson-chapter-indicator" style="font-size: 12px; font-weight: 700; color: #16a34a; margin-bottom: 4px;">CHAPTER 1 OF 4</div>
+            <div class="lesson-chapter-indicator">CHAPTER 1 OF 4</div>
             <h2 class="lesson-modal-title">Lesson 3: Returning the Ball</h2>
 
             <!-- Chapter 1: Intro & What to Expect -->
@@ -432,10 +434,10 @@
             </div>
 
             <!-- Chapter 2: Video -->
-            <div class="lesson-chapter-pane" data-chapter="2" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="2">
                 <div class="lesson-section">
                     <h3>Chapter 2: Video Demonstration</h3>
-                    <video controls style="width: 100%; height: 220px; border-radius: 10px; object-fit: cover; margin-top: 8px;">
+                    <video controls class="lesson-video">
                         <source src="./mp4/ReturnLesson.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
@@ -443,7 +445,7 @@
             </div>
 
             <!-- Chapter 3: How to Perform & Things to Remember -->
-            <div class="lesson-chapter-pane" data-chapter="3" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="3">
                 <div class="lesson-section">
                     <h3>Chapter 3: How to Perform the Return</h3>
                     <p>Start 2–3 feet behind the baseline. Step forward into the bounce with a compact backswing, lift the ball deep toward the opponent's baseline, and follow your shot to the kitchen line.</p>
@@ -459,7 +461,7 @@
             </div>
 
             <!-- Chapter 4: When to Apply & Skill Variations -->
-            <div class="lesson-chapter-pane" data-chapter="4" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="4">
                 <div class="lesson-section">
                     <h3>Chapter 4: When to Apply &amp; Skill Variations</h3>
                     <p>Use the deep return-and-rush tactic on every receiving point to establish net dominance before the serving team can advance.</p>
@@ -473,9 +475,9 @@
                 </div>
             </div>
 
-            <div class="lesson-chapter-nav" style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
-                <button type="button" class="card-btn outline-card-btn prev-chapter-btn" style="width: auto; padding: 8px 16px;" disabled>← Previous Chapter</button>
-                <button type="button" class="card-btn secondary-card-btn next-chapter-btn" style="width: auto; padding: 8px 16px;">Next Chapter →</button>
+            <div class="lesson-chapter-nav">
+                <button type="button" class="card-btn outline-card-btn chapter-nav-btn prev-chapter-btn" disabled>← Previous Chapter</button>
+                <button type="button" class="card-btn secondary-card-btn chapter-nav-btn next-chapter-btn">Next Chapter →</button>
             </div>
         </div>
     </div>
@@ -484,7 +486,7 @@
     <div id="modal-lesson-4" class="share-modal lesson-chapter-modal" data-lesson="lesson4" data-current-chapter="1">
         <div class="share-modal-content lesson-modal-content">
             <button class="share-close">&times;</button>
-            <div class="lesson-chapter-indicator" style="font-size: 12px; font-weight: 700; color: #16a34a; margin-bottom: 4px;">CHAPTER 1 OF 4</div>
+            <div class="lesson-chapter-indicator">CHAPTER 1 OF 4</div>
             <h2 class="lesson-modal-title">Lesson 4: Forehand Shots</h2>
 
             <!-- Chapter 1: Intro & What to Expect -->
@@ -504,10 +506,10 @@
             </div>
 
             <!-- Chapter 2: Video -->
-            <div class="lesson-chapter-pane" data-chapter="2" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="2">
                 <div class="lesson-section">
                     <h3>Chapter 2: Video Demonstration</h3>
-                    <video controls style="width: 100%; height: 220px; border-radius: 10px; object-fit: cover; margin-top: 8px;">
+                    <video controls class="lesson-video">
                         <source src="./mp4/ForehandLesson.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
@@ -515,7 +517,7 @@
             </div>
 
             <!-- Chapter 3: How to Perform & Things to Remember -->
-            <div class="lesson-chapter-pane" data-chapter="3" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="3">
                 <div class="lesson-section">
                     <h3>Chapter 3: How to Perform Forehand Shots</h3>
                     <p>Turn your shoulders early, keep a low-to-high swing path, and strike the ball out in front of your lead hip with a firm wrist.</p>
@@ -531,7 +533,7 @@
             </div>
 
             <!-- Chapter 4: When to Apply & Skill Variations -->
-            <div class="lesson-chapter-pane" data-chapter="4" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="4">
                 <div class="lesson-section">
                     <h3>Chapter 4: When to Apply &amp; Skill Variations</h3>
                     <p>Use forehand drives to pressure deep opponents, and switch to soft forehand dinks once both teams reach the kitchen line.</p>
@@ -545,9 +547,9 @@
                 </div>
             </div>
 
-            <div class="lesson-chapter-nav" style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
-                <button type="button" class="card-btn outline-card-btn prev-chapter-btn" style="width: auto; padding: 8px 16px;" disabled>← Previous Chapter</button>
-                <button type="button" class="card-btn secondary-card-btn next-chapter-btn" style="width: auto; padding: 8px 16px;">Next Chapter →</button>
+            <div class="lesson-chapter-nav">
+                <button type="button" class="card-btn outline-card-btn chapter-nav-btn prev-chapter-btn" disabled>← Previous Chapter</button>
+                <button type="button" class="card-btn secondary-card-btn chapter-nav-btn next-chapter-btn">Next Chapter →</button>
             </div>
         </div>
     </div>
@@ -556,7 +558,7 @@
     <div id="modal-lesson-5" class="share-modal lesson-chapter-modal" data-lesson="lesson5" data-current-chapter="1">
         <div class="share-modal-content lesson-modal-content">
             <button class="share-close">&times;</button>
-            <div class="lesson-chapter-indicator" style="font-size: 12px; font-weight: 700; color: #16a34a; margin-bottom: 4px;">CHAPTER 1 OF 4</div>
+            <div class="lesson-chapter-indicator">CHAPTER 1 OF 4</div>
             <h2 class="lesson-modal-title">Lesson 5: Backhand Shots</h2>
 
             <!-- Chapter 1: Intro & What to Expect -->
@@ -576,10 +578,10 @@
             </div>
 
             <!-- Chapter 2: Video -->
-            <div class="lesson-chapter-pane" data-chapter="2" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="2">
                 <div class="lesson-section">
                     <h3>Chapter 2: Video Demonstration</h3>
-                    <video controls style="width: 100%; height: 220px; border-radius: 10px; object-fit: cover; margin-top: 8px;">
+                    <video controls class="lesson-video">
                         <source src="./mp4/BackhandLesson.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
@@ -587,7 +589,7 @@
             </div>
 
             <!-- Chapter 3: How to Perform & Things to Remember -->
-            <div class="lesson-chapter-pane" data-chapter="3" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="3">
                 <div class="lesson-section">
                     <h3>Chapter 3: How to Perform Backhand Shots</h3>
                     <p>Turn your non-dominant shoulder toward the net early, keep your elbow tucked, and push smoothly through the ball with a steady paddle angle.</p>
@@ -603,7 +605,7 @@
             </div>
 
             <!-- Chapter 4: When to Apply & Skill Variations -->
-            <div class="lesson-chapter-pane" data-chapter="4" style="display: none;">
+            <div class="lesson-chapter-pane" data-chapter="4">
                 <div class="lesson-section">
                     <h3>Chapter 4: When to Apply &amp; Skill Variations</h3>
                     <p>Use backhand resets when pinned in the transition zone, and cross-court backhand dinks to move opponents wide off the court.</p>
@@ -617,9 +619,9 @@
                 </div>
             </div>
 
-            <div class="lesson-chapter-nav" style="display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
-                <button type="button" class="card-btn outline-card-btn prev-chapter-btn" style="width: auto; padding: 8px 16px;" disabled>← Previous Chapter</button>
-                <button type="button" class="card-btn secondary-card-btn next-chapter-btn" style="width: auto; padding: 8px 16px;">Next Chapter →</button>
+            <div class="lesson-chapter-nav">
+                <button type="button" class="card-btn outline-card-btn chapter-nav-btn prev-chapter-btn" disabled>← Previous Chapter</button>
+                <button type="button" class="card-btn secondary-card-btn chapter-nav-btn next-chapter-btn">Next Chapter →</button>
             </div>
         </div>
     </div>

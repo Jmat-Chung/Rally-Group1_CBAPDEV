@@ -34,9 +34,6 @@
             <a href="/messages">
                 <button>Messages</button>
             </a>
-            <a href="/index">
-                <button>Create +</button>
-            </a>
             <a href="/settings">
                 <button>Settings</button>
             </a>
@@ -92,7 +89,7 @@
                         {{#each discoverCommunities}}
                         <a href="/community?uname={{../currentUser.uname}}&tab=options&id={{this.communityID}}" class="community-item {{#if this.isActiveCommunity}}active{{/if}}">
                             {{#if this.pfp}}
-                            <img src="{{this.pfp}}" alt="{{this.communityName}}" class="community-photo" style="object-fit: cover;">
+                            <img src="{{this.pfp}}" alt="{{this.communityName}}" class="community-photo">
                             {{else}}
                             <div class="community-photo">{{this.initials}}</div>
                             {{/if}}
@@ -104,14 +101,14 @@
                             </div>
                         </a>
                         {{else}}
-                        <p class="middle-panel-liltext">No new communities to discover.</p>
+                        <p class="no-something">No new communities to discover.</p>
                         {{/each}}
                         {{else}}
                         <!-- communities user is part of -->
                         {{#each joinedCommunities}}
                         <a href="/community?uname={{../currentUser.uname}}&tab=communities&id={{this.communityID}}" class="community-item {{#if this.isActiveCommunity}}active{{/if}}">
                             {{#if this.pfp}}
-                            <img src="{{this.pfp}}" alt="{{this.communityName}}" class="community-photo" style="object-fit: cover;">
+                            <img src="{{this.pfp}}" alt="{{this.communityName}}" class="community-photo">
                             {{else}}
                             <div class="community-photo">{{this.initials}}</div>
                             {{/if}}
@@ -123,7 +120,7 @@
                             </div>
                         </a>
                         {{else}}
-                        <p class="middle-panel-liltext">You haven't joined any communities yet.</p>
+                        <p class="no-something">You haven't joined any communities yet.</p>
                         {{/each}}
                         {{/if}}
                     </div>
@@ -141,7 +138,7 @@
                         </div>
                     </header>
                     <div class="posts-scroll-feed">
-                        <div class="middle-panel-noselect-box" style="margin: auto;">
+                        <div class="middle-panel-noselect-box">
                             <h3>Private Community Feed</h3>
                             <p class="middle-panel-liltext">
                                 Join <strong>{{activeCommunity.communityName}}</strong> to view posts, like, comment, and share with members.
@@ -153,7 +150,7 @@
                 <aside class="right-panel">
                     <div class="community-profile">
                         {{#if activeCommunity.pfp}}
-                        <img src="{{activeCommunity.pfp}}" alt="{{activeCommunity.communityName}}" id="activeCommPfpImg" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;">
+                        <img src="{{activeCommunity.pfp}}" alt="{{activeCommunity.communityName}}" id="active-comm-pfp-img">
                         {{/if}}
                         <h2>{{activeCommunity.communityName}}</h2>
                         <span class="community-category">Community Hub</span>
@@ -257,10 +254,15 @@
                         </section>
 
                         {{#each communityPosts}}
-                        <article class="post" data-post-id="{{this.postID}}" data-photo="{{this.photo}}" data-video="{{this.video}}">
-                            <div class="post-info" style="display: flex; align-items: center; gap: 12px;">
-                                <span class="post-author">@{{this.uname}}</span>
-                                <span class="post-time">{{this.formattedTime}}</span>
+                        <article class="post post-card" data-post-id="{{this.postID}}" data-photo="{{this.photo}}" data-video="{{this.video}}">
+                            <div class="post-author">
+                                <div class="post-header">
+                                    <img src="{{#if this.pfp}}{{this.pfp}}{{else}}{{../pfp}}{{/if}}" alt="Profile" class="post-author-img">
+                                    <div>
+                                        <h4>{{#if this.fName}}{{this.fName}} {{this.lName}}{{else}}@{{this.uname}}{{/if}}</h4>
+                                        <p>{{this.formattedTime}}</p>
+                                    </div>
+                                </div>
 
                                 {{#if this.isOwner}}
                                 <div class="post-controls">
@@ -277,38 +279,40 @@
                             </div>
 
                             {{#if this.postTitle}}
-                            <h3 class="post-title">{{this.postTitle}}</h3>
+                            <h4 class="post-title">{{this.postTitle}}</h4>
                             {{else}}
-                            <h3 class="post-title" style="display:none;"></h3>
+                            <h4 class="post-title is-hidden"></h4>
                             {{/if}}
 
-                            <p class="post-description">{{this.postCaption}}</p>
+                            {{#if this.postCaption}}
+                            <p class="post-content post-description">{{this.postCaption}}</p>
+                            {{/if}}
 
                             <div class="post-media-container">
                                 {{#if this.photo}}
-                                <img src="{{this.photo}}" alt="Post photo" class="post-media-img" style="max-width: 100%; border-radius: 10px; margin-top: 10px;" />
+                                <img src="{{this.photo}}" alt="Post photo" class="post-media-img" />
                                 {{/if}}
                                 {{#if this.video}}
-                                <video src="{{this.video}}" controls class="post-media-video" style="max-width: 100%; border-radius: 10px; margin-top: 10px;"></video>
+                                <video src="{{this.video}}" controls class="post-media-video"></video>
                                 {{/if}}
                             </div>
 
                             <div class="post-interactions-bar">
                                 <button type="button" class="post-action-btn like-post-btn {{#if this.isLiked}}liked{{/if}}">
-                                    👍 <span class="like-label">{{#if this.isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{this.likeCount}}</span>)
+                                    <span class="like-label">{{#if this.isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{this.likeCount}}</span>)
                                 </button>
                                 <button type="button" class="post-action-btn toggle-comments-btn">
-                                    💬 Comment (<span class="comment-count">{{this.commentCount}}</span>)
+                                    Comment (<span class="comment-count">{{this.commentCount}}</span>)
                                 </button>
                                 <button type="button" class="post-action-btn share-post-btn"
                                         data-author="{{this.uname}}"
                                         data-title="{{this.postTitle}}"
                                         data-caption="{{this.postCaption}}">
-                                    🔁 Share (<span class="share-count">{{this.sharesCount}}</span>)
+                                    Share (<span class="share-count">{{this.sharesCount}}</span>)
                                 </button>
                             </div>
 
-                            <div class="post-comments-section" style="display: none;">
+                            <div class="post-comments-section is-hidden">
                                 <div class="comments-list">
                                     {{#each this.comments}}
                                     <div class="comment-item" data-comment-id="{{this.commentID}}">
@@ -338,7 +342,7 @@
                                 </div>
 
                                 <form class="comment-form">
-                                    <div class="replying-banner" style="display: none;">
+                                    <div class="replying-banner is-hidden">
                                         <span>Replying to <strong class="replying-to-user"></strong></span>
                                         <button type="button" class="cancel-reply-btn">Cancel</button>
                                     </div>
@@ -349,11 +353,9 @@
                                 </form>
                             </div>
                         </article>
-                        {{else}}
-                        <p class="middle-panel-liltext">No posts in this community yet.</p>
                         {{/each}}
                         {{else}}
-                        <div class="middle-panel-noselect-box" style="margin: auto;">
+                        <div class="middle-panel-noselect-box centered-panel">
                             <h3>Private Community Feed</h3>
                             <p class="middle-panel-liltext">You must be a member to view posts and interact in this community.</p>
                         </div>
@@ -364,7 +366,7 @@
                 <aside class="right-panel">
                     <div class="community-profile">
                         {{#if activeCommunity.pfp}}
-                        <img src="{{activeCommunity.pfp}}" alt="{{activeCommunity.communityName}}" id="activeCommPfpImg" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;">
+                        <img src="{{activeCommunity.pfp}}" alt="{{activeCommunity.communityName}}" id="activeCommPfpImg" class="community-profile-picture">
                         {{/if}}
                         <h2>{{activeCommunity.communityName}}</h2>
                         <span class="community-category">Community Hub</span>
@@ -386,10 +388,10 @@
                     <div class="community-actions">
                         {{#if activeCommunity.isAdmin}}
                         <input type="file" id="commPfpInput" accept="image/*" hidden>
-                        <button type="button" id="changeCommPfpBtn" data-comm-id="{{activeCommunity.communityID}}" class="btn-secondary btn-full">Change Community Picture</button>
-                        <button type="button" id="toggleEditCommBtn" class="btn-secondary btn-full">Edit Details & Guidelines</button>
+                        <button type="button" id="changeCommPfpBtn" data-comm-id="{{activeCommunity.communityID}}" class="btn-edit btn-full">Change Community Picture</button>
+                        <button type="button" id="toggleEditCommBtn" class="btn-edit btn-full">Edit Details & Guidelines</button>
 
-                        <form id="editCommForm" action="/community/edit?uname={{currentUser.uname}}" method="POST" class="edit-community-form" style="display:none; margin-top: 10px;">
+                        <form id="editCommForm" action="/community/edit?uname={{currentUser.uname}}" method="POST" class="edit-community-form is-hidden edit-community-form-spacing">
                             <input type="hidden" name="communityID" value="{{activeCommunity.communityID}}">
                             <div class="form-group">
                                 <label>Community Name</label>
@@ -406,7 +408,7 @@
                             <button type="submit" class="btn-primary btn-full">Save Changes</button>
                         </form>
 
-                        <form action="/community/delete?uname={{currentUser.uname}}" method="POST" style="margin-top: 8px;" onsubmit="return confirm('Are you sure you want to permanently delete this community and all its posts?');">
+                        <form action="/community/delete?uname={{currentUser.uname}}" method="POST" class="delete-community-form community-delete-form">
                             <input type="hidden" name="communityID" value="{{activeCommunity.communityID}}">
                             <button type="submit" class="btn-danger btn-full">Delete Community</button>
                         </form>
@@ -420,42 +422,42 @@
 
                     <!-- Pending Join Requests (Admin Only) -->
                     {{#if activeCommunity.isAdmin}}
-                    <div class="community-guidelines" style="margin-top: 16px;">
+                    <div class="community-guidelines community-section-spacing">
                         <h3>Join Requests ({{activeCommunity.joinRequests.length}})</h3>
                         {{#each activeCommunity.joinRequests}}
-                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #e2e8f0;">
+                        <div class="community-list-row">
                             <span>@{{this.uname}}</span>
-                            <div style="display: flex; gap: 4px;">
-                                <form action="/community/accept?uname={{../currentUser.uname}}" method="POST" style="margin:0;">
+                            <div class="community-request-actions">
+                                <form action="/community/accept?uname={{../currentUser.uname}}" method="POST" class="community-inline-form">
                                     <input type="hidden" name="communityID" value="{{../activeCommunity.communityID}}">
                                     <input type="hidden" name="targetUname" value="{{this.uname}}">
-                                    <button type="submit" class="btn-primary" style="padding: 4px 8px; font-size: 12px;">Accept</button>
+                                    <button type="submit" class="btn-primary community-small-action-btn">Accept</button>
                                 </form>
-                                <form action="/community/reject?uname={{../currentUser.uname}}" method="POST" style="margin:0;">
+                                <form action="/community/reject?uname={{../currentUser.uname}}" method="POST" class="community-inline-form">
                                     <input type="hidden" name="communityID" value="{{../activeCommunity.communityID}}">
                                     <input type="hidden" name="targetUname" value="{{this.uname}}">
-                                    <button type="submit" class="btn-danger" style="padding: 4px 8px; font-size: 12px;">Decline</button>
+                                    <button type="submit" class="btn-danger community-small-action-btn">Decline</button>
                                 </form>
                             </div>
                         </div>
                         {{else}}
-                        <p style="font-size: 13px; color: #64748b;">No pending requests.</p>
+                        <p class="community-empty-note">No pending requests.</p>
                         {{/each}}
                     </div>
                     {{/if}}
 
                     <!-- Members List & Kick Button -->
-                    <div class="community-guidelines" style="margin-top: 16px;">
+                    <div class="community-guidelines community-section-spacing">
                         <h3>Members ({{activeCommunity.memberCount}})</h3>
                         {{#each activeCommunity.membersList}}
-                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #e2e8f0;">
+                        <div class="community-list-row">
                             <span>@{{this.uname}} {{#if this.isAdminUser}}<strong>(Admin)</strong>{{/if}}</span>
                             {{#if ../activeCommunity.isAdmin}}
                             {{#unless this.isAdminUser}}
-                            <form action="/community/kick?uname={{../currentUser.uname}}" method="POST" style="margin:0;" onsubmit="return confirm('Remove @{{this.uname}} from the community?');">
+                            <form action="/community/kick?uname={{../currentUser.uname}}" method="POST" class="kick-member-form community-inline-form">
                                 <input type="hidden" name="communityID" value="{{../activeCommunity.communityID}}">
                                 <input type="hidden" name="targetUname" value="{{this.uname}}">
-                                <button type="submit" class="btn-danger" style="padding: 4px 8px; font-size: 12px;">Remove</button>
+                                <button type="submit" class="btn-danger community-small-action-btn">Remove</button>
                             </form>
                             {{/unless}}
                             {{/if}}

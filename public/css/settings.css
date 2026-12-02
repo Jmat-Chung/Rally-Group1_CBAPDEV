@@ -4,19 +4,19 @@
     margin-bottom: 24px;
 }
 
-.settings-header h2 {
-    font-family: "Inter", sans-serif;
-    font-size: 24px;
-    font-weight: 800;
-    color: var(--color-primary);
-    letter-spacing: -0.5px;
-    margin-bottom: 4px;
-}
+    .settings-header h2 {
+        font-family: "Inter", sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--color-primary);
+        letter-spacing: -0.5px;
+        margin-bottom: 4px;
+    }
 
-.settings-header p {
-    color: var(--color-text-muted);
-    font-size: 13px;
-}
+    .settings-header p {
+        color: var(--color-text-muted);
+        font-size: 13px;
+    }
 
 /* Grid Layout for Settings Cards */
 .settings-grid {
@@ -34,13 +34,13 @@
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
-.settings-card h3 {
-    font-family: "Inter", sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--color-text-main);
-    margin-bottom: 2px;
-}
+    .settings-card h3 {
+        font-family: "Inter", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--color-text-main);
+        margin-bottom: 2px;
+    }
 
 .section-desc {
     font-size: 12px;
@@ -86,33 +86,33 @@
     color: #ffffff;
 }
 
-.edit-btn:hover {
-    background-color: var(--color-primary-hover);
-}
+    .edit-btn:hover {
+        background-color: var(--color-primary-hover);
+    }
 
 .logout-btn {
     background-color: var(--color-primary-light);
     color: var(--color-primary);
 }
 
-.logout-btn:hover {
-    background-color: #d1eadc;
-}
+    .logout-btn:hover {
+        background-color: #d1eadc;
+    }
 
 .danger-card {
     border-color: rgba(220, 38, 38, 0.25);
 }
 
 .delete-btn {
-    background-color: #fef2f2;
-    color: #dc2626;
-    border: 1px solid rgba(220, 38, 38, 0.2);
+    background-color: #ef4444;
+    color: #ffffff;
+    border: none;
 }
 
-.delete-btn:hover {
-    background-color: #dc2626;
-    color: #ffffff;
-}
+    .delete-btn:hover {
+        background-color: #dc2626;
+        color: #ffffff;
+    }
 
 /* Toggle Switch Control */
 .toggle-switch {
@@ -123,11 +123,11 @@
     flex-shrink: 0;
 }
 
-.toggle-switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
+    .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
 
 .slider {
     position: absolute;
@@ -138,25 +138,25 @@
     border-radius: 22px;
 }
 
-.slider:before {
-    position: absolute;
-    content: "";
-    height: 16px;
-    width: 16px;
-    left: 3px;
-    bottom: 3px;
-    background-color: #ffffff;
-    transition: 0.25s;
-    border-radius: 50%;
-}
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 3px;
+        bottom: 3px;
+        background-color: #ffffff;
+        transition: 0.25s;
+        border-radius: 50%;
+    }
 
 input:checked + .slider {
     background-color: var(--color-primary);
 }
 
-input:checked + .slider:before {
-    transform: translateX(20px);
-}
+    input:checked + .slider:before {
+        transform: translateX(20px);
+    }
 
 /* delete stuff */
 .settings-confirm-overlay {
@@ -170,9 +170,9 @@ input:checked + .slider:before {
     padding: 20px;
 }
 
-.settings-confirm-overlay.is-open {
-    display: flex;
-}
+    .settings-confirm-overlay.is-open {
+        display: flex;
+    }
 
 .settings-confirm-box {
     width: 100%;
@@ -184,23 +184,23 @@ input:checked + .slider:before {
     box-sizing: border-box;
 }
 
-.settings-confirm-box h3 {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 14px;
-    color: var(--color-text-main);
-}
+    .settings-confirm-box h3 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 14px;
+        color: var(--color-text-main);
+    }
 
-.settings-confirm-box p {
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--color-text-muted);
-    margin-bottom: 14px;
-}
+    .settings-confirm-box p {
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--color-text-muted);
+        margin-bottom: 14px;
+    }
 
-.settings-confirm-box strong {
-    color: #dc2626;
-}
+    .settings-confirm-box strong {
+        color: #dc2626;
+    }
 
 /* CONFIRM INPUT */
 
@@ -214,10 +214,10 @@ input:checked + .slider:before {
     box-sizing: border-box;
 }
 
-#deleteConfirmInput:focus {
-    outline: none;
-    border-color: var(--color-primary);
-}
+    #deleteConfirmInput:focus {
+        outline: none;
+        border-color: var(--color-primary);
+    }
 
 /* POPUP BUTTONS */
 
@@ -228,13 +228,13 @@ input:checked + .slider:before {
     margin-top: 24px;
 }
 
-.settings-confirm-actions button {
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-}
+    .settings-confirm-actions button {
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
 
 .confirm-cancel-btn {
     background-color: #f3f4f6;
@@ -246,11 +246,11 @@ input:checked + .slider:before {
     color: #ffffff;
 }
 
-.confirm-delete-btn:hover:not(:disabled) {
-    background-color: #b91c1c;
-}
+    .confirm-delete-btn:hover:not(:disabled) {
+        background-color: #b91c1c;
+    }
 
-.confirm-delete-btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-}
+    .confirm-delete-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }

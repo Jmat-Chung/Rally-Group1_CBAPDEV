@@ -33,9 +33,6 @@
             <a href="/messages?uname={{currentUser.uname}}">
                 <button>Messages</button>
             </a>
-            <a href="/index?uname={{currentUser.uname}}">
-                <button>Create +</button>
-            </a>
             <a href="/settings?uname={{currentUser.uname}}">
                 <button>Settings</button>
             </a>
@@ -69,7 +66,7 @@
             <div class="main-content">
                 <section class="profile-header">
                     <div class="cover-photo">
-                        <img src="/img/cover.jpg" alt="Profile Cover Photo">
+                        <img src="{{coverPhoto}}" alt="Profile Cover Photo">
                     </div>
 
                     <div class="profile-info">
@@ -97,7 +94,11 @@
                             {{#if isRequested}}
                             <button class="btn-secondary" disabled>Following</button>
                             {{else}}
+                            {{#if hasReceivedRequest}}
+                            <button class="btn-primary accept-btn" data-uname="{{uname}}">Accept</button>
+                            {{else}}
                             <button class="btn-primary connect-btn" data-uname="{{uname}}">Follow</button>
+                            {{/if}}
                             {{/if}}
                             {{/if}}
                             <a href="/messages?uname={{currentUser.uname}}&to={{uname}}">
@@ -167,7 +168,7 @@
                                 </div>
                             </div>
                             {{else}}
-                            <p style="color: var(--color-text-muted); font-size: 13px; padding: 8px 0;">
+                            <p class="no-match">
                                 No matches recorded yet.
                             </p>
                             {{/if}}
@@ -180,9 +181,9 @@
                             {{#if posts.length}}
                             {{#each posts}}
                             <article class="post post-card" data-post-id="{{postID}}" data-photo="{{photo}}" data-video="{{video}}">
-                                <div class="post-author" style="display: flex; justify-content: space-between; align-items: center;">
-                                    <div style="display: flex; align-items: center; gap: 10px;">
-                                        <img src="{{../pfp}}" alt="Profile">
+                                <div class="post-author">
+                                    <div class="post-header">
+                                        <img src="{{../pfp}}" alt="Profile" class="post-author-img">
                                         <div>
                                             <h4>{{../fName}} {{../lName}}</h4>
                                             <p>{{formattedTime}}</p>
@@ -206,9 +207,9 @@
                                 {{/if}}
 
                                 {{#if postTitle}}
-                                <h4 class="post-title" style="margin: 8px 0 6px; font-size: 15px;">{{postTitle}}</h4>
+                                <h4 class="post-title">{{postTitle}}</h4>
                                 {{else}}
-                                <h4 class="post-title" style="display:none;"></h4>
+                                <h4 class="post-title is-hidden"></h4>
                                 {{/if}}
 
                                 {{#if postCaption}}
@@ -233,39 +234,39 @@
                                     <p class="shared-embed-caption">{{sharedFrom.originalCaption}}</p>
                                     {{/if}}
                                     {{#if sharedFrom.originalPhoto}}
-                                    <img src="{{sharedFrom.originalPhoto}}" alt="Shared photo" style="max-width: 100%; border-radius: 8px; margin-top: 8px;" />
+                                    <img src="{{sharedFrom.originalPhoto}}" alt="Shared photo" class="shared-embed-media" />
                                     {{/if}}
                                     {{#if sharedFrom.originalVideo}}
-                                    <video src="{{sharedFrom.originalVideo}}" controls style="max-width: 100%; border-radius: 8px; margin-top: 8px;"></video>
+                                    <video src="{{sharedFrom.originalVideo}}" controls class="shared-embed-media"></video>
                                     {{/if}}
                                 </div>
                                 {{/if}}
 
                                 <div class="post-media-container">
                                     {{#if photo}}
-                                    <img src="{{photo}}" alt="Post photo" class="post-media-img" style="max-width: 100%; border-radius: 10px; margin-top: 10px;" />
+                                    <img src="{{photo}}" alt="Post photo" class="post-media-img" />
                                     {{/if}}
                                     {{#if video}}
-                                    <video src="{{video}}" controls class="post-media-video" style="max-width: 100%; border-radius: 10px; margin-top: 10px;"></video>
+                                    <video src="{{video}}" controls class="post-media-video"></video>
                                     {{/if}}
                                 </div>
 
                                 <div class="post-interactions-bar">
                                     <button type="button" class="post-action-btn like-post-btn {{#if isLiked}}liked{{/if}}">
-                                        👍 <span class="like-label">{{#if isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{likeCount}}</span>)
+                                        <span class="like-label">{{#if isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{likeCount}}</span>)
                                     </button>
                                     <button type="button" class="post-action-btn toggle-comments-btn">
-                                        💬 Comment (<span class="comment-count">{{commentCount}}</span>)
+                                        Comment (<span class="comment-count">{{commentCount}}</span>)
                                     </button>
                                     <button type="button" class="post-action-btn share-post-btn"
                                             data-author="{{#if isShared}}{{sharedFrom.originalAuthor}}{{else}}{{uname}}{{/if}}"
                                             data-title="{{#if isShared}}{{sharedFrom.originalTitle}}{{else}}{{postTitle}}{{/if}}"
                                             data-caption="{{#if isShared}}{{sharedFrom.originalCaption}}{{else}}{{postCaption}}{{/if}}">
-                                        🔁 Share (<span class="share-count">{{sharesCount}}</span>)
+                                        Share (<span class="share-count">{{sharesCount}}</span>)
                                     </button>
                                 </div>
 
-                                <div class="post-comments-section" style="display: none;">
+                                <div class="post-comments-section is-hidden">
                                     <div class="comments-list">
                                         {{#each comments}}
                                         <div class="comment-item" data-comment-id="{{commentID}}">
@@ -295,7 +296,7 @@
                                     </div>
 
                                     <form class="comment-form">
-                                        <div class="replying-banner" style="display: none;">
+                                        <div class="replying-banner is-hidden">
                                             <span>Replying to <strong class="replying-to-user"></strong></span>
                                             <button type="button" class="cancel-reply-btn">Cancel</button>
                                         </div>
@@ -308,7 +309,7 @@
                             </article>
                             {{/each}}
                             {{else}}
-                            <p style="text-align: center; color: var(--color-text-muted); padding: 20px;">No posts yet from this user.</p>
+                            <p class="no-posts">No posts yet from this user.</p>
                             {{/if}}
                         </section>
                     </div>

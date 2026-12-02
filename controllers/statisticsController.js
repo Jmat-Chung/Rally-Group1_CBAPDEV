@@ -36,8 +36,8 @@ const statisticsController = {
             );
 
             response.render('statistics', {
-                fname: user.fName || user.fname,
-                lname: user.lName || user.lname,
+                fName: user.fName,
+                lName: user.lName,
                 uname: user.uname,
                 pfp: user.pfp || '/img/pfps/jmat.jpg',
 

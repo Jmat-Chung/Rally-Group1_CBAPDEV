@@ -218,6 +218,7 @@ const searchController = {
 			targetProfile.fName = targetUser.fName || '';
 			targetProfile.lName = targetUser.lName || '';
 			targetProfile.pfp = normalizePath(targetUser.pfp, '/img/pfps/jmat.jpg');
+			targetProfile.coverPhoto = normalizePath(targetUser.coverPhoto, '/img/cover.jpg');
 
 			const friendsCount = targetUser.friends ? targetUser.friends.length : 0;
 			const requestReceivedCount = targetUser.requestReceived ? targetUser.requestReceived.length : 0;

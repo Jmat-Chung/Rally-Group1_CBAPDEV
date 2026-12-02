@@ -185,9 +185,9 @@
     font-weight: bold;
 }
 
-.syllabus-link:hover {
-    text-decoration: underline;
-}
+    .syllabus-link:hover {
+        text-decoration: underline;
+    }
 
 .curriculum-card-grid {
     display: grid;
@@ -202,10 +202,10 @@
     transition: transform 0.2s, border-color 0.2s;
 }
 
-.curriculum-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--brand-green);
-}
+    .curriculum-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--brand-green);
+    }
 
 .curriculum-media-wrapper {
     position: relative;
@@ -279,12 +279,12 @@
     border: 1px solid var(--brand-green);
 }
 
-.active-card-btn:hover,
-.outline-card-btn:hover {
-    background-color: var(--brand-green-hover);
-    color: #ffffff;
-    border-color: var(--brand-green-hover);
-}
+    .active-card-btn:hover,
+    .outline-card-btn:hover {
+        background-color: var(--brand-green-hover);
+        color: #ffffff;
+        border-color: var(--brand-green-hover);
+    }
 
 .secondary-card-btn {
     background-color: var(--input-bg);
@@ -292,9 +292,9 @@
     border: 1px solid var(--border-color);
 }
 
-.secondary-card-btn:hover {
-    background-color: var(--border-color);
-}
+    .secondary-card-btn:hover {
+        background-color: var(--border-color);
+    }
 
 /* Lesson modals */
 .share-modal {
@@ -319,26 +319,26 @@
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
 }
 
-.share-modal-content::-webkit-scrollbar {
-    width: 6px;
-}
+    .share-modal-content::-webkit-scrollbar {
+        width: 6px;
+    }
 
-.share-modal-content::-webkit-scrollbar-thumb {
-    background-color: #cbd5e1;
-    border-radius: 3px;
-}
+    .share-modal-content::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1;
+        border-radius: 3px;
+    }
 
-.share-modal-content h2 {
-    font-size: 20px;
-    margin-bottom: 10px;
-    color: var(--text);
-}
+    .share-modal-content h2 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: var(--text);
+    }
 
-.share-modal-content p {
-    font-size: 13px;
-    color: var(--secondary-color);
-    margin-bottom: 20px;
-}
+    .share-modal-content p {
+        font-size: 13px;
+        color: var(--secondary-color);
+        margin-bottom: 20px;
+    }
 
 .share-close {
     position: absolute;
@@ -361,10 +361,10 @@
     transition: all 0.2s ease;
 }
 
-.share-close:hover {
-    background-color: var(--input-bg);
-    color: var(--text);
-}
+    .share-close:hover {
+        background-color: var(--input-bg);
+        color: var(--text);
+    }
 
 /* Chapter content */
 .lesson-modal-title {
@@ -380,20 +380,20 @@
     border-bottom: 1px solid var(--border-color);
 }
 
-.lesson-section h3 {
-    font-size: 15px;
-    color: var(--brand-green);
-    margin: 0 0 8px 0;
-    font-weight: 600;
-}
+    .lesson-section h3 {
+        font-size: 15px;
+        color: var(--brand-green);
+        margin: 0 0 8px 0;
+        font-weight: 600;
+    }
 
-.lesson-section p {
-    font-size: 14px;
-    color: var(--text);
-    line-height: 1.5;
-    margin: 0;
-    font-weight: 400;
-}
+    .lesson-section p {
+        font-size: 14px;
+        color: var(--text);
+        line-height: 1.5;
+        margin: 0;
+        font-weight: 400;
+    }
 
 .lesson-tips-list {
     margin: 0;
@@ -404,9 +404,9 @@
     font-weight: 400;
 }
 
-.lesson-tips-list li {
-    margin-bottom: 4px;
-}
+    .lesson-tips-list li {
+        margin-bottom: 4px;
+    }
 
 .share-modal-content video,
 .share-modal-content iframe {
@@ -426,4 +426,56 @@
 
 .progress-info-row {
     margin-bottom: 8px;
+}
+
+/* Lesson card details */
+.lesson-duration {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    display: inline-block;
+    margin-bottom: 4px;
+}
+
+/* Chapter indicator */
+.lesson-chapter-indicator {
+    font-size: 12px;
+    font-weight: 700;
+    color: #16a34a;
+    margin-bottom: 4px;
+}
+
+/* Hidden lesson chapters */
+.is-hidden {
+    display: none;
+}
+
+/* Lesson videos */
+.lesson-video {
+    width: 100%;
+    height: 220px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-top: 8px;
+}
+
+.lesson-video-description {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Chapter navigation */
+.lesson-chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.chapter-nav-btn {
+    width: auto;
+    padding: 8px 16px;
 }

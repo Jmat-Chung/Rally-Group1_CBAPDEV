@@ -22,8 +22,8 @@ const editProfileController = {
 			}
 			response.render('editProfile', {
 				uname: user.uname,
-				fname: user.fName,
-				lname: user.lName,
+				fName: user.fName,
+				lName: user.lName,
 				rating: user.rating || '',
 				pfp: user.pfp || 'img/pfps/jmat.jpg',
 				bio: user.bio || '',
@@ -48,7 +48,7 @@ const editProfileController = {
 
 	postEditProfile: async function (request, response) {
 		var currentUname = request.query.uname;
-		const { fname, lname, newUname, rating, pfp, bio, location, playingLevel, playingStyle, favoriteShot } = request.body;
+		const { fName, lName, newUname, rating, pfp, bio, location, playingLevel, playingStyle, favoriteShot } = request.body;
 
 		if(!currentUname) {
 			return response.redirect('login');
@@ -57,8 +57,8 @@ const editProfileController = {
 		try{
 			await db.updateOne('users', { uname: currentUname }, {
                 $set: {
-                    fName: fname,
-                    lName: lname,
+                    fName: fName,
+                    lName: lName,
                     uname: newUname || currentUname,
                     rating: rating,
                     //pfp: pfp,

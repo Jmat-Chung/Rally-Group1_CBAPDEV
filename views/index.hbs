@@ -34,9 +34,6 @@
             <a href="/messages?uname={{uname}}">
                 <button>Messages</button>
             </a>
-            <a href="/index">
-                <button>Create +</button>
-            </a>
             <a href="/settings?uname={{uname}}">
                 <button>Settings</button>
             </a>
@@ -61,7 +58,7 @@
             <a href="/profile?uname={{uname}}" class="sidebar-profile" data-pfp="{{pfp}}">
                 <img src="./img/pfps/jmat.jpg" alt="Profile">
                 <div>
-                    <p>{{fname}} {{lname}}</p>
+                    <p>{{fName}} {{lName}}</p>
                     <p>Profile Information</p>
                 </div>
             </a>
@@ -84,7 +81,7 @@
                                 <span class="banner-icon"></span>
                             </div>
 
-                            <h1>Welcome back, {{fname}}!</h1>
+                            <h1>Welcome back, {{fName}}!</h1>
 
                             <p>
                                 Keep practicing and building your game.
@@ -97,7 +94,7 @@
                             </div>
 
                             <div class="progress-bar">
-                                <div class="progress" style="width: {{avgDrillAccuracy}}%;"></div>
+                                <div class="progress" data-progress="{{avgDrillAccuracy}}%"></div>
                             </div>
 
                             <p class="progress-message">
@@ -130,11 +127,31 @@
                         </section>
 
                         {{#each posts}}
-                        <article class="post" data-post-id="{{postID}}" data-photo="{{photo}}" data-video="{{video}}">
-                            <div class="post-info">
-                                <span class="post-author">@{{uname}}</span>
-                                <span class="post-time">{{formattedTime}}</span>
+                        <article class="post post-card" data-post-id="{{postID}}" data-photo="{{photo}}" data-video="{{video}}">
+                            <div class="post-author">
+                                <div class="post-header">
+                                    <img src="{{#if pfp}}{{pfp}}{{else}}{{../pfp}}{{/if}}" alt="Profile" class="post-author-img">
+                                    <div>
+                                        <h4>
+                                            {{#if fName}}{{fName}} {{lName}}{{else}}@{{uname}}{{/if}}
+                                            {{#if community}}
+                                            <span class="post-community-badge">• in {{communityName}}</span>
+                                            {{/if}}
+                                        </h4>
+                                        <p>{{formattedTime}}</p>
+                                    </div>
+                                </div>
 
+                                {{#if community}}
+                                {{#if canDeleteCommPost}}
+                                <div class="post-controls">
+                                    {{#if isOwner}}
+                                    <button type="button" class="edit-post-btn">Edit</button>
+                                    {{/if}}
+                                    <button type="button" class="delete-comm-post-btn">Delete</button>
+                                </div>
+                                {{/if}}
+                                {{else}}
                                 {{#if isOwner}}
                                 <div class="post-controls">
                                     {{#unless isShared}}
@@ -143,22 +160,23 @@
                                     <button type="button" class="delete-post-btn">Delete</button>
                                 </div>
                                 {{/if}}
+                                {{/if}}
                             </div>
 
                             {{#if isShared}}
                             <div class="shared-post-banner">
-                                🔁 <strong>@{{uname}}</strong> shared <strong>@{{sharedFrom.originalAuthor}}</strong>'s post
+                                <strong>@{{uname}}</strong> shared <strong>@{{sharedFrom.originalAuthor}}</strong>'s post
                             </div>
                             {{/if}}
 
                             {{#if postTitle}}
-                            <h3 class="post-title">{{postTitle}}</h3>
+                            <h4 class="post-title">{{postTitle}}</h4>
                             {{else}}
-                            <h3 class="post-title" style="display:none;"></h3>
+                            <h4 class="post-title is-hidden"></h4>
                             {{/if}}
 
                             {{#if postCaption}}
-                            <p class="post-description">{{postCaption}}</p>
+                            <p class="post-content post-description">{{postCaption}}</p>
                             {{/if}}
 
                             {{#if isShared}}
@@ -179,20 +197,20 @@
                                 <p class="shared-embed-caption">{{sharedFrom.originalCaption}}</p>
                                 {{/if}}
                                 {{#if sharedFrom.originalPhoto}}
-                                <img src="{{sharedFrom.originalPhoto}}" alt="Shared photo" style="max-width: 100%; border-radius: 8px; margin-top: 8px;" />
+                                <img src="{{sharedFrom.originalPhoto}}" alt="Shared photo" class="shared-embed-media" />
                                 {{/if}}
                                 {{#if sharedFrom.originalVideo}}
-                                <video src="{{sharedFrom.originalVideo}}" controls style="max-width: 100%; border-radius: 8px; margin-top: 8px;"></video>
+                                <video src="{{sharedFrom.originalVideo}}" controls class="shared-embed-media"></video>
                                 {{/if}}
                             </div>
                             {{/if}}
 
                             <div class="post-media-container">
                                 {{#if photo}}
-                                <img src="{{photo}}" alt="Post photo" class="post-media-img" style="max-width: 100%; border-radius: 10px; margin-top: 10px;" />
+                                <img src="{{photo}}" alt="Post photo" class="post-media-img" />
                                 {{/if}}
                                 {{#if video}}
-                                <video src="{{video}}" controls class="post-media-video" style="max-width: 100%; border-radius: 10px; margin-top: 10px;"></video>
+                                <video src="{{video}}" controls class="post-media-video"></video>
                                 {{/if}}
                             </div>
 
@@ -201,17 +219,17 @@
                                     <span class="like-label">{{#if isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{likeCount}}</span>)
                                 </button>
                                 <button type="button" class="post-action-btn toggle-comments-btn">
-                                     Comment (<span class="comment-count">{{commentCount}}</span>)
+                                    Comment (<span class="comment-count">{{commentCount}}</span>)
                                 </button>
                                 <button type="button" class="post-action-btn share-post-btn"
                                         data-author="{{#if isShared}}{{sharedFrom.originalAuthor}}{{else}}{{uname}}{{/if}}"
                                         data-title="{{#if isShared}}{{sharedFrom.originalTitle}}{{else}}{{postTitle}}{{/if}}"
                                         data-caption="{{#if isShared}}{{sharedFrom.originalCaption}}{{else}}{{postCaption}}{{/if}}">
-                                     Share (<span class="share-count">{{sharesCount}}</span>)
+                                    Share (<span class="share-count">{{sharesCount}}</span>)
                                 </button>
                             </div>
 
-                            <div class="post-comments-section" style="display: none;">
+                            <div class="post-comments-section is-hidden">
                                 <div class="comments-list">
                                     {{#each comments}}
                                     <div class="comment-item" data-comment-id="{{commentID}}">
@@ -241,7 +259,7 @@
                                 </div>
 
                                 <form class="comment-form">
-                                    <div class="replying-banner" style="display: none;">
+                                    <div class="replying-banner is-hidden">
                                         <span>Replying to <strong class="replying-to-user"></strong></span>
                                         <button type="button" class="cancel-reply-btn">Cancel</button>
                                     </div>
@@ -262,22 +280,22 @@
                             <h3>Your Progress</h3>
 
                             <div class="progress-section">
-                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div class="progress-info-row">
                                     <p>Match Win Rate</p>
-                                    <span style="font-size: 13px; font-weight: 600;">{{winRate}}% ({{matchWin}}W - {{matchLose}}L)</span>
+                                    <span class="progress-value">{{winRate}}% ({{matchWin}}W - {{matchLose}}L)</span>
                                 </div>
                                 <div class="progress-bar">
-                                    <div class="progress" style="width: {{winRate}}%;"></div>
+                                    <div class="progress" data-progress="{{winRate}}%"></div>
                                 </div>
                             </div>
 
                             <div class="progress-section">
-                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div class="progress-info-row">
                                     <p>Lessons Finished</p>
-                                    <span style="font-size: 13px; font-weight: 600;">{{lessonsCompleted}} / {{totalLessons}}</span>
+                                    <span class="progress-value">{{lessonsCompleted}} / {{totalLessons}}</span>
                                 </div>
                                 <div class="progress-bar">
-                                    <div class="progress" style="width: {{lessonsPercent}}%;"></div>
+                                    <div class="progress" data-progress="{{lessonsPercent}}%"></div>
                                 </div>
                             </div>
                         </section>

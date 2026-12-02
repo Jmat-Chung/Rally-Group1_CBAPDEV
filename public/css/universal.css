@@ -248,11 +248,11 @@ img {
     box-sizing: border-box;
 }
 
-.edit-post-title:focus {
-    border-color: var(--color-primary);
-    background-color: white;
-    box-shadow: 0 0 0 4px rgba(15, 82, 51, 0.08);
-}
+    .edit-post-title:focus {
+        border-color: var(--color-primary);
+        background-color: white;
+        box-shadow: 0 0 0 4px rgba(15, 82, 51, 0.08);
+    }
 
 .edit-post-textarea {
     width: 100%;
@@ -267,10 +267,10 @@ img {
     box-sizing: border-box;
 }
 
-.edit-post-textarea:focus {
-    outline: none;
-    border-color: var(--color-primary);
-}
+    .edit-post-textarea:focus {
+        outline: none;
+        border-color: var(--color-primary);
+    }
 
 /* button styles */
 
@@ -305,8 +305,7 @@ img {
         color: white;
     }
 
-.edit-post-btn,
-.load-draft-btn {
+.edit-post-btn {
     padding: 6px 12px;
     background-color: transparent;
     color: var(--color-primary);
@@ -316,13 +315,11 @@ img {
     cursor: pointer;
 }
 
-    .edit-post-btn:hover,
-    .load-draft-btn:hover {
+    .edit-post-btn:hover {
         background-color: var(--color-primary-light);
     }
 
-.delete-post-btn,
-.delete-draft-btn {
+.delete-post-btn {
     padding: 6px 12px;
     background-color: transparent;
     color: #dc2626;
@@ -332,23 +329,8 @@ img {
     cursor: pointer;
 }
 
-    .delete-post-btn:hover,
-    .delete-draft-btn:hover {
+    .delete-post-btn:hover {
         background-color: #fee2e2;
-    }
-
-.publish-draft-btn {
-    padding: 6px 12px;
-    background-color: #14532D;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-    .publish-draft-btn:hover {
-        background-color: #0F4224;
     }
 
 .save-post-btn,
@@ -582,3 +564,36 @@ img {
     .rally-confirm-yes:hover {
         background: #0a3d25;
     }
+
+
+
+.rally-edit-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+    .rally-edit-modal .rally-confirm-box {
+        background: #FFFFFF;
+        width: 90%;
+        max-width: 450px;
+        padding: 25px;
+        border-radius: 12px;
+    }
+
+.rally-edit-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}

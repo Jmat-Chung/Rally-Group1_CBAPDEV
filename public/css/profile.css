@@ -286,31 +286,17 @@
     font-weight: 700;
 }
 
+.no-match {
+    color: var(--color-text-muted);
+    font-size: 13px;
+    padding: 8px 0;
+}
+
 .posts-section {
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
-
-.posts-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-    .posts-heading h3 {
-        font-size: 16px;
-        font-weight: 700;
-    }
-
-    .posts-heading button {
-        background-color: var(--color-primary-light);
-        color: var(--color-primary);
-        padding: 8px 13px;
-        border-radius: 8px;
-        font-size: 12px;
-        font-weight: 600;
-    }
 
 .post-card {
     background-color: #ffffff;
@@ -320,30 +306,22 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
 }
 
-.post-author {
+.post-author h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.post-author p {
+    font-size: 11px;
+    color: var(--color-text-muted);
+}
+
+.post-header {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 15px;
 }
-
-    .post-author img {
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        object-fit: cover;
-    }
-
-    .post-author h4 {
-        font-size: 13px;
-        font-weight: 700;
-        margin-bottom: 4px;
-    }
-
-    .post-author p {
-        font-size: 11px;
-        color: var(--color-text-muted);
-    }
 
 .post-interactions {
     display: flex;
@@ -417,30 +395,30 @@
     gap: 10px;
 }
 
-.share-link-box input {
-    flex: 1;
-    min-width: 0;
-    padding: 12px;
-    border: 1px solid var(--color-border);
-    border-radius: 8px;
-    background-color: var(--color-input-bg);
-    font-size: 12px;
-}
+    .share-link-box input {
+        flex: 1;
+        min-width: 0;
+        padding: 12px;
+        border: 1px solid var(--color-border);
+        border-radius: 8px;
+        background-color: var(--color-input-bg);
+        font-size: 12px;
+    }
 
-.share-link-box button {
-    padding: 12px 15px;
-    background-color: var(--color-primary);
-    color: white;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-}
+    .share-link-box button {
+        padding: 12px 15px;
+        background-color: var(--color-primary);
+        color: white;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+    }
 
-.share-link-box button:hover {
-    background-color: var(--color-primary-hover);
-}
+        .share-link-box button:hover {
+            background-color: var(--color-primary-hover);
+        }
 
 /* Profile Tab Sections */
 .profile-tab-content {
@@ -459,41 +437,41 @@
     gap: 10px;
 }
 
-#matchForm label,
-#practiceForm label {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-text);
-}
+    #matchForm label,
+    #practiceForm label {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--color-text);
+    }
 
-#matchForm input,
-#matchForm select,
-#practiceForm input {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: 14px;
-    box-sizing: border-box;
-}
+    #matchForm input,
+    #matchForm select,
+    #practiceForm input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
 
-#matchForm button,
-#practiceForm button {
-    padding: 10px;
-    background-color: #0f5233;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 5px;
-}
+    #matchForm button,
+    #practiceForm button {
+        padding: 10px;
+        background-color: #0f5233;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 5px;
+    }
 
-#matchForm button:hover,
-#practiceForm button:hover {
-    background-color: #0a3d25;
-}
+        #matchForm button:hover,
+        #practiceForm button:hover {
+            background-color: #0a3d25;
+        }
 
 /* Match and Practice History */
 .history-card {
@@ -505,43 +483,42 @@
     border-bottom: 1px solid #e5e7eb;
 }
 
-.history-card h4 {
-    margin: 0 0 6px;
-    font-size: 15px;
-}
+    .history-card h4 {
+        margin: 0 0 6px;
+        font-size: 15px;
+    }
 
-.history-card p {
-    margin: 4px 0;
-    font-size: 13px;
-    color: var(--color-text-muted);
-}
+    .history-card p {
+        margin: 4px 0;
+        font-size: 13px;
+        color: var(--color-text-muted);
+    }
 
-.history-card span {
-    font-weight: 600;
-}
+    .history-card span {
+        font-weight: 600;
+    }
 
 /* Delete Record Buttons */
 .delete-match,
 .delete-practice {
-    padding: 7px 12px;
-    background-color: #fee2e2;
-    color: #b91c1c;
+    background-color: #ef4444;
+    color: #ffffff;
     border: none;
-    border-radius: 5px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 8px;
     cursor: pointer;
-    font-weight: 600;
 }
 
-.delete-match:hover,
-.delete-practice:hover {
-    background-color: #fecaca;
-}
+    .delete-match:hover,
+    .delete-practice:hover {
+        background-color: #dc2626;
+        color: #ffffff;
+    }
 
-.draft-actions {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    flex-wrap: nowrap;
-    gap: 8px;
-    flex: 0 0 auto;
+.no-posts {
+    text-align: center;
+    color: var(--color-text-muted);
+    padding: 20px;
 }

@@ -1,5 +1,6 @@
 const db = require('../models/db.js');
 const Post = require('../models/postModel.js');
+const Community = require('../models/communityModel.js');
 const postController = require('./postController.js');
 
 const successController = {
@@ -23,26 +24,78 @@ const successController = {
                 return response.redirect('/login');
             }
 
-            const fname = user.fName || '';
-            const lname = user.lName || '';
+            const fName = user.fName || '';
+            const lName = user.lName || '';
 
             let posts = [];
             let drafts = [];
             let postCount = 0;
 
             try {
+                const userCommunities = await Community.find({
+                    $or: [
+                        { admin: uname },
+                        { 'members.uname': uname }
+                    ]
+                }).lean();
+
+                const joinedCommIds = userCommunities.map(c => c.communityID);
+                const commMap = {};
+                for (const c of userCommunities) {
+                    commMap[c.communityID] = c;
+                }
+
                 const rawPosts = await Post.find({
                     isDraft: { $ne: true },
                     isDeleted: { $ne: true },
                     $or: [
                         { community: { $exists: false } },
                         { community: null },
-                        { community: "" }
+                        { community: "" },
+                        { community: { $in: joinedCommIds } }
                     ]
                 }).sort({ postTime: -1 }).lean();
 
-                postCount = rawPosts.filter(post => post.uname === uname).length;
-                posts = await postController.enrichPostsWithInteractions(rawPosts, uname);
+                postCount = rawPosts.filter(
+                    post => post.uname === uname && !post.community
+                ).length;
+
+                const enriched = await postController.enrichPostsWithInteractions(rawPosts, uname);
+
+                const authorUnames = [
+                    ...new Set(
+                        enriched
+                            .flatMap(p => [p.uname, p.sharedFrom && p.sharedFrom.originalAuthor])
+                            .filter(Boolean)
+                    )
+                ];
+                const authorMap = new Map();
+
+                for (const authorUname of authorUnames) {
+                    const authorDoc = await db.findOne('users', { uname: authorUname });
+                    if (authorDoc) {
+                        authorMap.set(authorUname, {
+                            pfp: authorDoc.pfp || '/img/pfps/jmat.jpg',
+                            fName: authorDoc.fName || '',
+                            lName: authorDoc.lName || ''
+                        });
+                    }
+                }
+
+                posts = enriched.map(post => {
+                    const comm = post.community ? commMap[post.community] : null;
+                    const isCommAdmin = Boolean(comm && comm.admin === uname);
+                    const authorInfo = authorMap.get(post.uname) || {};
+
+                    return {
+                        ...post,
+                        pfp: post.pfp || authorInfo.pfp || '/img/pfps/jmat.jpg',
+                        fName: post.fName || authorInfo.fName || '',
+                        lName: post.lName || authorInfo.lName || '',
+                        communityName: comm ? comm.communityName : (post.community || null),
+                        canDeleteCommPost: Boolean(post.community && (post.isOwner || isCommAdmin))
+                    };
+                });
             } catch (postErr) {
                 console.error('Error loading posts:', postErr);
             }
@@ -94,8 +147,8 @@ const successController = {
             const requestReceived = Array.isArray(user.requestReceived) ? user.requestReceived : [];
 
             response.render('index', {
-                fname: fname,
-                lname: lname,
+                fName: fName,
+                lName: lName,
                 uname: uname,
                 pfp: user.pfp || '/img/pfps/jmat.jpg',
                 rating: user.rating,

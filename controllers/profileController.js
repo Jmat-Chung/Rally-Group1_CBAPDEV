@@ -88,6 +88,7 @@ const profileController = {
                 location: user.location || '',
                 bio: user.bio || '',
                 pfp: user.pfp || '/img/pfps/jmat.jpg',
+                coverPhoto: user.coverPhoto || '/img/cover.jpg',
                 playingLevel: user.playingLevel,
                 playingStyle: user.playingStyle,
                 favoriteShot: user.favoriteShot,
@@ -165,6 +166,52 @@ const profileController = {
             return response.status(500).json({
                 success: false,
                 message: 'Failed to delete profile picture.'
+            });
+        }
+    },
+
+    updateCover: async function (request, response) {
+        const { uname, coverPhoto } = request.body;
+
+        if (!uname || !coverPhoto) {
+            return response.status(400).json({ success: false, message: 'Missing username or banner image.' });
+        }
+
+        try {
+            await db.updateOne('users', { uname: uname }, { $set: { coverPhoto: coverPhoto } });
+            return response.status(200).json({ success: true, coverPhoto: coverPhoto });
+        } catch (error) {
+            console.error("Error updating profile banner:", error);
+            return response.status(500).json({ success: false, message: 'Failed to update profile banner.' });
+        }
+    },
+
+    deleteCover: async function (request, response) {
+        const { uname } = request.body;
+
+        if (!uname) {
+            return response.status(400).json({
+                success: false,
+                message: 'Missing username.'
+            });
+        }
+
+        try {
+            await db.updateOne(
+                'users',
+                { uname: uname },
+                { $unset: { coverPhoto: "" } }
+            );
+
+            return response.status(200).json({
+                success: true,
+                coverPhoto: '/img/cover.jpg'
+            });
+        } catch (error) {
+            console.error("Error deleting profile banner:", error);
+            return response.status(500).json({
+                success: false,
+                message: 'Failed to delete profile banner.'
             });
         }
     }

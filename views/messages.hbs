@@ -33,9 +33,6 @@
             <a href="/messages">
                 <button>Messages</button>
             </a>
-            <a href="/index">
-                <button>Create +</button>
-            </a>
             <a href="/settings">
                 <button>Settings</button>
             </a>
@@ -90,11 +87,11 @@
                         {{#each requestList}}
                         <a href="/messages?uname={{../currentUser.uname}}&to={{uname}}&tab=requests" class="messages-item {{#if isActiveChat}}active{{/if}}">
                             <div class="messages-pfp">
-                                <img src="{{pfp}}" alt="{{fname}} {{lname}}" />
+                                <img src="{{pfp}}" alt="{{fName}} {{lName}}" />
                             </div>
                             <div class="messages-info">
                                 <div class="messages-header-row">
-                                    <span class="messages-name">{{fname}} {{lname}}</span>
+                                    <span class="messages-name">{{fName}} {{lName}}</span>
                                 </div>
                                 <p class="messages-preview">{{lastMessage}}</p>
                             </div>
@@ -108,11 +105,11 @@
                         {{#each chatList}}
                         <a href="/messages?uname={{../currentUser.uname}}&to={{uname}}" class="messages-item {{#if isActiveChat}}active{{/if}}">
                             <div class="messages-pfp">
-                                <img src="{{pfp}}" alt="{{fname}} {{lname}}" />
+                                <img src="{{pfp}}" alt="{{fName}} {{lName}}" />
                             </div>
                             <div class="messages-info">
                                 <div class="messages-header-row">
-                                    <span class="messages-name">{{fname}} {{lname}}</span>
+                                    <span class="messages-name">{{fName}} {{lName}}</span>
                                 </div>
                                 <p class="messages-preview">{{lastMessage}}</p>
                             </div>
@@ -145,16 +142,16 @@
                             {{#unless isSent}}
                             <img src="{{../activeTargetUser.pfp}}" alt="Avatar" class="msg-avatar" />
                             {{/unless}}
-                        <div class="message-bubble">
-                            <p>{{messageContent}}</p>
-                            <span class="msg-timestamp">{{formattedTime}}</span>
-                            {{#if isSent}}
-                            {{#if canEdit}}
-                            <button class="edit-btn" type="button">Edit</button>
-                            {{/if}}
-                            <button class="delete-btn" type="button">Delete</button>
-                            {{/if}}
-                        </div>
+                            <div class="message-bubble">
+                                <p>{{messageContent}}</p>
+                                <span class="msg-timestamp">{{formattedTime}}</span>
+                                {{#if isSent}}
+                                {{#if canEdit}}
+                                <button class="edit-btn" type="button">Edit</button>
+                                {{/if}}
+                                <button class="delete-btn" type="button">Delete</button>
+                                {{/if}}
+                            </div>
                         </div>
                         {{/each}}
                         {{/if}}

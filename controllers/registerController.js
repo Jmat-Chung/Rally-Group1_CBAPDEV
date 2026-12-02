@@ -23,8 +23,8 @@ const registerController = {
 		var email = request.body.email.trim();
 		var pw = request.body.password;
 		var cpw = request.body.cpassword;
-		var fname = request.body.fname.trim();
-		var lname = request.body.lname.trim();
+		var fName = request.body.fName.trim();
+		var lName = request.body.lName.trim();
 		var bday = request.body.birthday;
 		var uname = request.body.username.trim();
 		var accountType = request.body.accountType || 'player';
@@ -52,8 +52,8 @@ const registerController = {
 				uname: uname,
 				email: email,
 				pw: pw,
-				fName: fname,
-				lName: lname,
+				fName: fName,
+				lName: lName,
 				bday: bday,
 				accountType: 'player'
 			});

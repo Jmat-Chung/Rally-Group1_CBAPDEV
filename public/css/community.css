@@ -23,8 +23,6 @@
     flex-direction: column;
 }
 
-
-
 .messages-community-switch {
     display: flex;
     padding: 16px;
@@ -96,6 +94,7 @@
     font-weight: 800;
     font-size: 14px;
     flex-shrink: 0;
+    object-fit: cover;
 }
 
 .community-info {
@@ -155,6 +154,12 @@
     flex-direction: column;
     gap: 16px;
     background-color: #fafafa;
+}
+
+.post-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .app-layout {
@@ -295,6 +300,7 @@
 .middle-panel-noselect-box {
     text-align: center;
     padding: 40px;
+    margin: auto;
 }
 
 .middle-panel-liltext {
@@ -406,18 +412,20 @@
     margin-top: 5px;
 }
 
-.delete-comm-post-btn {
-    padding: 6px 12px;
-    background-color: transparent;
-    color: #dc2626;
-    border: 1px solid #dc2626;
-    border-radius: 8px;
+.post-controls .delete-comm-post-btn {
+    background-color: #ef4444;
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
     font-size: 12px;
+    font-weight: 700;
+    border-radius: 8px;
     cursor: pointer;
 }
 
-    .delete-comm-post-btn:hover {
-        background-color: #fee2e2;
+    .post-controls .delete-comm-post-btn:hover {
+        background-color: #dc2626;
+        color: #ffffff;
     }
 
 .create-community-panel {
@@ -425,6 +433,14 @@
     padding: 24px;
     min-width: 0;
     overflow-y: auto;
+}
+
+#active-comm-pfp-img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
 }
 
 .create-community-card {
@@ -473,4 +489,87 @@
     border-radius: 10px;
     cursor: pointer;
     transition: background-color 0.2s;
+}
+
+.btn-edit {
+    background-color: #ffffff;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 400;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+    .btn-edit:hover {
+        background-color: var(--color-primary-light);
+        color: var(--color-primary);
+    }
+
+.no-something {
+    padding: 20px;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+.is-hidden {
+    display: none;
+}
+
+.post-media-fit {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.centered-panel {
+    margin: auto;
+}
+
+.community-profile-picture {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.edit-community-form-spacing {
+    margin-top: 10px;
+}
+
+.community-delete-form {
+    margin-top: 8px;
+}
+
+.community-section-spacing {
+    margin-top: 16px;
+}
+
+.community-list-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.community-request-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.community-inline-form {
+    margin: 0;
+}
+
+.community-small-action-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.community-empty-note {
+    font-size: 13px;
+    color: #64748b;
 }

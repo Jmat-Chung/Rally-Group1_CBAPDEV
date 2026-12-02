@@ -44,6 +44,10 @@ var userSchema = new mongoose.Schema({
 		type: String,
         default: '/img/pfps/jmat.jpg' //CHANGE DEFAULT PFP TO SOMETHING ELSE LATER hahaha but like we can keep jmat too
 	},
+	coverPhoto: {
+		type: String,
+		default: '/img/cover.jpg'
+	},
 	location: {
 		type: String,
 		required: false

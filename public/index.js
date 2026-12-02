@@ -87,14 +87,13 @@ $(document).ready(function() {
         });
     }
 
-    function showPostDeleteConfirm(callback) {
+    function showDeleteConfirm(callback) {
         $(".rally-confirm-modal").remove();
 
         const modal = $(`
         <div class="rally-confirm-modal">
             <div class="rally-confirm-box">
-                <h3>Delete Post</h3>
-                <p>What would you like to do with this post?</p>
+                <h3>Are you sure you want to delete?</h3>
 
                 <div class="rally-confirm-actions">
                     <button type="button" class="rally-confirm-cancel">Cancel</button>
@@ -132,7 +131,58 @@ $(document).ready(function() {
         });
     }
 
-    // Save to localStorage right after login (/success?fname=...&lname=...&uname=...)
+    function showEditModal(currentText, callback) {
+        $(".rally-edit-modal").remove();
+
+        const modal = $(`
+        <div class="rally-edit-modal">
+            <div class="rally-confirm-box">
+                <h3>Edit Message</h3>
+                <textarea class="rally-edit-input"></textarea>
+
+                <div class="rally-confirm-actions">
+                    <button type="button" class="rally-edit-cancel">Cancel</button>
+                    <button type="button" class="rally-edit-save">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    `);
+
+        $("body").append(modal);
+
+        modal.find(".rally-edit-input").val(currentText).focus();
+
+        function closeModal(result) {
+            modal.remove();
+            callback(result);
+        }
+
+        modal.find(".rally-edit-cancel").on("click", function() {
+            closeModal(null);
+        });
+
+        modal.find(".rally-edit-save").on("click", function() {
+            const editedText = modal.find(".rally-edit-input").val().trim();
+
+            if (editedText === "") {
+                showNotif("Message cannot be empty.", "error");
+                return;
+            }
+
+            closeModal(editedText);
+        });
+
+        modal.on("click", function(event) {
+            if (event.target === this) closeModal(null);
+        });
+
+        $(document).one("keydown.editModal", function(event) {
+            if (event.key === "Escape") closeModal(null);
+        });
+    }
+
+
+    // Save to localStorage right after login (/success?fName=...&lName=...&uname=...)
     if (urlUname && (urlFname || !currentUser)) {
         currentUser = {
             uname: urlUname,
@@ -280,6 +330,92 @@ $(document).ready(function() {
         reader.readAsDataURL(file);
     });
 
+    // Trigger hidden file input when "Change Banner" is clicked
+    $("#changeCoverBtn").on("click", function () {
+        $("#coverInput").click();
+    });
+
+    // Delete profile banner immediately using $.post()
+    $("#deleteCoverBtn").on("click", function () {
+        const uname = getActiveUname();
+
+        if (!uname) {
+            showNotif("Unable to identify logged-in user.", "error");
+            return;
+        }
+
+        const defaultCover = "/img/cover.jpg";
+
+        $.post("/delete-cover", { uname: uname }, function (data, status) {
+            if (status === "success" && data.success) {
+                if (currentUser) {
+                    currentUser.coverPhoto = defaultCover;
+                    localStorage.setItem("rallyUser", JSON.stringify(currentUser));
+                }
+
+                if (!window.location.pathname.startsWith("/profile/view")) {
+                    $(".cover-photo img").attr("src", defaultCover);
+                }
+
+                showNotif("Profile banner deleted!", "success");
+            } else {
+                showNotif("Failed to delete profile banner.", "error");
+            }
+        });
+    });
+
+    // Resize banner on a canvas and save using $.post()
+    $("#coverInput").on("change", function () {
+        const file = this.files[0];
+        const uname = getActiveUname();
+        if (!file || !uname) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            const img = new Image();
+            img.onload = function () {
+                const maxWidth = 1200;
+                const maxHeight = 400;
+                let width = img.width;
+                let height = img.height;
+
+                if (width > maxWidth) {
+                    height = Math.round((height * maxWidth) / width);
+                    width = maxWidth;
+                }
+                if (height > maxHeight) {
+                    width = Math.round((width * maxHeight) / height);
+                    height = maxHeight;
+                }
+
+                const canvas = document.createElement("canvas");
+                canvas.width = width;
+                canvas.height = height;
+                canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+
+                const compressedCover = canvas.toDataURL("image/jpeg", 0.8);
+
+                $.post("/update-cover", { uname: uname, coverPhoto: compressedCover }, function (data, status) {
+                    if (status === "success" && data.success) {
+                        if (currentUser) {
+                            currentUser.coverPhoto = data.coverPhoto;
+                            localStorage.setItem("rallyUser", JSON.stringify(currentUser));
+                        }
+                        if (!window.location.pathname.startsWith("/profile/view")) {
+                            $(".cover-photo img").attr("src", data.coverPhoto);
+                        }
+                        showNotif("Profile banner updated!", "success");
+                    } else {
+                        showNotif("Failed to update profile banner.", "error");
+                    }
+                });
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+        $(this).val("");
+    });
+
     //create msg
     /*
     $("#chatForm").on("submit", function(event) {
@@ -338,42 +474,42 @@ $(document).ready(function() {
         const messageRow = $(this).closest(".message-row");
         const messageID = messageRow.attr("data-message-id");
         const messageText = messageRow.find(".message-bubble p").first().text();
-        //const messageBubble = $(this).closest(".message-bubble"); //get the msg bubble to edit
-        //const messageText = messageBubble.find("p").text(); //get msg
-        const editedMessage = prompt("Edit:", messageText); //prompt for new msg
 
         const uname = new URLSearchParams(window.location.search).get("uname") || currentUser.uname;
-
-        
-        //no empty or cancelled edits
-        if (editedMessage === null || editedMessage.trim() === "") { 
-            return;
-        }
 
         if (!messageID) { //le error handling
             showNotif("MessageID is missing.", "error");
             return;
         }
 
-        $.ajax({
-            url: "/messages/" + encodeURIComponent(messageID) +
-             "?uname=" + encodeURIComponent(uname || ""),
-            type: "PUT",
-            contentType: "application/json",
+        showEditModal(messageText, function(editedMessage) {
 
-            data: JSON.stringify({
-                content: editedMessage.trim()
-            }),
-
-            success: function(response) {
-                if (response.success) {
-                    location.reload();
-                }
-            },
-
-            error: function(xhr) {
-                showNotif(xhr.responseJSON?.message || "Failed to edit message.", "error");
+            if (editedMessage === null) {
+                return;
             }
+
+            $.ajax({
+                url: "/messages/" + encodeURIComponent(messageID) +
+                    "?uname=" + encodeURIComponent(uname || ""),
+                type: "PUT",
+                contentType: "application/json",
+
+                data: JSON.stringify({
+                    content: editedMessage.trim()
+                }),
+
+                success: function(response) {
+                    if (response.success) {
+                        messageRow.find(".message-bubble p").first().text(editedMessage);
+
+                        showNotif("Message edited successfully!", "success");
+                    }
+                },
+
+                error: function(xhr) {
+                    showNotif(xhr.responseJSON?.message || "Failed to edit message.", "error");
+                }
+            });
         });
     });
 
@@ -449,12 +585,12 @@ $(document).ready(function() {
         const email = $("#email").val().trim();
         const password = $("#password").val().trim();
         const cpassword = $("#cpassword").val().trim();
-        const fname = $("#fname").val().trim();
-        const lname = $("#lname").val().trim();
+        const fName = $("#fName").val().trim();
+        const lName = $("#lName").val().trim();
         const birthday = $("#birthday").val().trim();
         const username = $("#username").val().trim();
 
-        if (email === "" || password === "" || cpassword === "" || fname === "" || lname === "" || birthday === "" || username === "") {
+        if (email === "" || password === "" || cpassword === "" || fName === "" || lName === "" || birthday === "" || username === "") {
             event.preventDefault();
             showNotif("Please fill in all fields.", "error");
             return;
@@ -506,7 +642,6 @@ $(document).ready(function() {
         $("#confirmDeleteBtn").prop("disabled", true);
     });
 
-    //confirm delete
     //confirm delete
     $("#confirmDeleteBtn").click(function () {
 
@@ -615,8 +750,15 @@ $(document).ready(function() {
         }
     });
 
-   
-    // Interactive 4 Chapter Lesson Flow and Progress
+    // Open Court Details Modal in Search page
+    $(document).on("click", ".view-court-btn", function () {
+        const $btn = $(this);
+        $("#courtModalName").text($btn.attr("data-name") || "");
+        $("#courtModalBadge").text($btn.attr("data-badge") || "");
+        $("#courtModalAddress").text($btn.attr("data-address") || "");
+        $("#courtModalImg").attr("src", $btn.attr("data-image") || "");
+        $("#courtModal").css("display", "flex");
+    });
     
     function pauseModalVideos($modal) {
         $modal.find("video").each(function () {
@@ -848,17 +990,23 @@ $(document).ready(function() {
     // Court location filter
     function filterCourts() {
         const location = $("#locationFilter").val();
+        const type = $("#courtTypeFilter").val();
 
         $(".court-card").each(function () {
             const courtLocation = $(this).attr("data-location");
+            const courtType = $(this).attr("data-type");
 
-            $(this).toggle(
-                location === "all" || location === courtLocation
-            );
+            const matchLocation =
+                location === "all" || location === courtLocation;
+
+            const matchType =
+                type === "all" || type === courtType;
+
+            $(this).toggle(matchLocation && matchType);
         });
     }
 
-    $("#locationFilter").on("change", filterCourts);
+    $("#locationFilter, #courtTypeFilter").on("change", filterCourts);
 
     // Helper to convert File to Base64 Data URL
     function fileToDataURL(file) {
@@ -880,7 +1028,7 @@ $(document).ready(function() {
         );
     }
 
-    // CREATE POST & DRAFTS FUNCTIONALITY
+    // CREATE POST FUNCTIONALITY
     let selectedPhoto = null;
     let selectedVideo = null;
     let previewUrls = [];
@@ -999,7 +1147,7 @@ $(document).ready(function() {
         const postID = post.attr("data-post-id");
         const uname = getActiveUname();
 
-        showPostDeleteConfirm(function(confirmed) {
+        showDeleteConfirm(function(confirmed) {
             if (!confirmed) return;
 
             $.ajax({
@@ -1225,30 +1373,30 @@ $(document).ready(function() {
         const id = $(this).attr("data-id");
         const uname = $("#matchForm input[name='uname']").val();
 
-        if (!confirm("Are you sure you want to delete this match?")) {
-            return;
-        }
+        showDeleteConfirm(function(confirmed) {
+            if (!confirmed) return;
 
-        $.ajax({
-            url: "/statistics/delete-match",
-            type: "POST",
-            data: {
-                id: id,
-                uname: uname
-            },
+            $.ajax({
+                url: "/statistics/delete-match",
+                type: "POST",
+                data: {
+                    id: id,
+                    uname: uname
+                },
 
-            success: function (response) {
-                if (response.success) {
-                    showNotif("Match deleted successfully!", "success");
-                    location.reload();
-                } else {
-                    showNotif(response.message, "error");
+                success: function(response) {
+                    if (response.success) {
+                        showNotif("Match deleted successfully!", "success");
+                        location.reload();
+                    } else {
+                        showNotif(response.message, "error");
+                    }
+                },
+
+                error: function(xhr) {
+                    showNotif(xhr.responseJSON?.message || "Failed to delete match.", "error");
                 }
-            },
-
-            error: function (xhr) {
-                showNotif(xhr.responseJSON?.message || "Failed to delete match.", "error");
-            }
+            });
         });
     });
 
@@ -1259,30 +1407,30 @@ $(document).ready(function() {
         const id = $(this).attr("data-id");
         const uname = $("#practiceForm input[name='uname']").val();
 
-        if (!confirm("Are you sure you want to delete this practice record?")) {
-            return;
-        }
+        showDeleteConfirm(function(confirmed) {
+            if (!confirmed) return;
 
-        $.ajax({
-            url: "/statistics/delete-practice",
-            type: "POST",
-            data: {
-                id: id,
-                uname: uname
-            },
+            $.ajax({
+                url: "/statistics/delete-practice",
+                type: "POST",
+                data: {
+                    id: id,
+                    uname: uname
+                },
 
-            success: function (response) {
-                if (response.success) {
-                    showNotif("Practice deleted successfully!", "success");
-                    location.reload();
-                } else {
-                    showNotif(response.message, "error");
+                success: function(response) {
+                    if (response.success) {
+                        showNotif("Practice deleted successfully!", "success");
+                        location.reload();
+                    } else {
+                        showNotif(response.message, "error");
+                    }
+                },
+
+                error: function(xhr) {
+                    showNotif(xhr.responseJSON?.message || "Failed to delete practice.", "error");
                 }
-            },
-
-            error: function (xhr) {
-                showNotif(xhr.responseJSON?.message || "Failed to delete practice.", "error");
-            }
+            });
         });
     });
 
@@ -1295,6 +1443,14 @@ $(document).ready(function() {
     $(document).on("click", "#changeCommPfpBtn", function () {
         $("#commPfpInput").click();
     });
+
+
+    // Set lesson progress bar widths
+    $(".curriculum-progress-fill").each(function () {
+        const progress = $(this).attr("data-progress");
+        $(this).css("width", progress + "%");
+    });
+
 
     $(document).on("change", "#commPfpInput", function () {
         const file = this.files[0];
@@ -1355,45 +1511,131 @@ $(document).ready(function() {
         const postID = $(this).closest(".post").attr("data-post-id");
         const uname = getActiveUname();
 
-        if (!confirm("Delete this post?")) return;
+        showDeleteConfirm(function(confirmed) {
+            if (!confirmed) return;
+
+            $.ajax({
+                url: "/community/post/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname),
+                type: "DELETE",
+                success: function(res) {
+                    if (res.success) location.reload();
+                    showNotif("Community post deleted successfully.", "success");
+                },
+                error: function() {
+                    showNotif("Failed to delete community post.", "error");
+                }
+            });
+        });
+    });
+
+    // Delete Community
+    $(document).on("click", ".delete-community-form button[type='submit']", function(event) {
+        event.preventDefault();
+
+        const form = $(this).closest("form");
+        const communityID = form.find("input[name='communityID']").val();
+        const uname = getActiveUname();
+
+        showDeleteConfirm(function(confirmed) {
+            if (!confirmed) return;
+
+            $.ajax({
+                url: "/community/delete?uname=" + encodeURIComponent(uname),
+                type: "POST",
+                data: {
+                    communityID: communityID
+                },
+                success: function() {
+                    showNotif("Community deleted successfully.", "success");
+                    location.href = "/community?uname=" + encodeURIComponent(uname);
+                },
+                error: function() {
+                    showNotif("Failed to delete community.", "error");
+                }
+            });
+        });
+    });
+
+    // Remove Community Member
+    $(document).on("click", ".kick-member-form button[type='submit']", function(event) {
+        event.preventDefault();
+
+        const form = $(this).closest("form");
+        const communityID = form.find("input[name='communityID']").val();
+        const targetUname = form.find("input[name='targetUname']").val();
+        const uname = getActiveUname();
+
+        showDeleteConfirm(function(confirmed) {
+            if (!confirmed) return;
+
+            $.ajax({
+                url: "/community/kick?uname=" + encodeURIComponent(uname),
+                type: "POST",
+                data: {
+                    communityID: communityID,
+                    targetUname: targetUname
+                },
+                success: function() {
+                    showNotif("Member removed successfully.", "success");
+                },
+                error: function() {
+                    showNotif("Failed to remove member.", "error");
+                }
+            });
+        });
+    });
+
+    // dis when adding fren
+
+    $(document).on("click", ".connect-btn", function () {
+        const button = $(this);
+        const targetUname = button.attr("data-uname");
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentUname = window.location.pathname.startsWith("/profile/view")
+            ? (urlParams.get("current") || (currentUser && currentUser.uname))
+            : (urlParams.get("uname") || (currentUser && currentUser.uname));
 
         $.ajax({
-            url: "/community/post/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname),
-            type: "DELETE",
+            url: `/connect?uname=${encodeURIComponent(currentUname)}`,
+            type: "POST",
+            data: { targetUname: targetUname },
             success: function (res) {
-                if (res.success) location.reload();
+                if (res.success) {
+                    button.text("Following")
+                        .removeClass("btn-primary connect-btn")
+                        .addClass("btn-secondary")
+                        .prop("disabled", true);
+                }
             },
             error: function () {
-                showNotif("Failed to delete community post.", "error");
+                showNotif("Failed to send friend request.", "error");
             }
         });
     });
 
-// dis when adding fren
 
-$(document).on("click", ".connect-btn", function() {
-    const button = $(this);
-    const targetUname = button.attr("data-uname");
-    const urlParams = new URLSearchParams(window.location.search);
-    const currentUname = urlParams.get("uname");
+    $(document).on("click", ".accept-btn", function () {
+        const button = $(this);
+        const requesterUname = button.attr("data-uname");
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentUname = window.location.pathname.startsWith("/profile/view")
+            ? (urlParams.get("current") || (currentUser && currentUser.uname))
+            : (urlParams.get("uname") || (currentUser && currentUser.uname));
 
-    $.ajax({
-        url: `/connect?uname=${currentUname}`,
-        type: "POST",
-        data: { targetUname: targetUname },
-        success: function(res) {
-            if (res.success) {
-                button.text("Following")
-                      .removeClass("btn-primary connect-btn")
-                      .addClass("btn-secondary")
-                      .prop("disabled", true);
+        $.ajax({
+            url: `/accept-request?uname=${encodeURIComponent(currentUname)}`,
+            type: "POST",
+            data: { requesterUname: requesterUname },
+            success: function (res) {
+                if (res.success) {
+                    location.reload();
+                }
+            },
+            error: function () {
+                showNotif("Failed to accept friend request.", "error");
             }
-        },
-        error: function() {
-            showNotif("Failed to send friend request.", "error");
-        }
+        });
     });
-});
 
 
 $(document).on("click", ".accept-btn", function() {
@@ -1491,9 +1733,6 @@ $(document).on("submit", "#chatForm", function(e) {
         }
     });
 });
-    // =========================================================================
-    // LIKES, COMMENTS (WITH REPLIES), & SHARE / REPOST FUNCTIONALITY
-    // =========================================================================
 
     function escapeHtml(str) {
         return String(str || '')
@@ -1504,7 +1743,7 @@ $(document).on("submit", "#chatForm", function(e) {
             .replace(/'/g, '&#039;');
     }
 
-    // 1. LIKE / UNLIKE POST
+    // LIKE / UNLIKE POST
     $(document).on('click', '.like-post-btn', function () {
         const $btn = $(this);
         const $post = $btn.closest('.post');
@@ -1537,7 +1776,7 @@ $(document).on("submit", "#chatForm", function(e) {
         });
     });
 
-    // 2. TOGGLE COMMENTS DRAWER
+    // TOGGLE COMMENTS
     $(document).on('click', '.toggle-comments-btn', function () {
         const $post = $(this).closest('.post');
         const $section = $post.find('.post-comments-section');
@@ -1548,7 +1787,7 @@ $(document).on("submit", "#chatForm", function(e) {
         });
     });
 
-    // 3. REPLY TO A COMMENT
+    // REPLY TO A COMMENT
     $(document).on('click', '.reply-comment-btn', function () {
         const replyToUname = $(this).attr('data-reply-to');
         const $form = $(this).closest('.post-comments-section').find('.comment-form');
@@ -1564,7 +1803,7 @@ $(document).on("submit", "#chatForm", function(e) {
         $form.find('.replying-banner').hide();
     });
 
-    // 4. SUBMIT NEW COMMENT
+    // SUBMIT NEW COMMENT
     $(document).on('submit', '.comment-form', function (e) {
         e.preventDefault();
         const $form = $(this);
@@ -1633,7 +1872,7 @@ $(document).on("submit", "#chatForm", function(e) {
         });
     });
 
-    // 5. EDIT COMMENT
+    // EDIT COMMENT
     $(document).on('click', '.edit-comment-btn', function () {
         const $item = $(this).closest('.comment-item');
         const commentID = $item.attr('data-comment-id');
@@ -1641,52 +1880,62 @@ $(document).on("submit", "#chatForm", function(e) {
         const currentText = $body.text().trim();
         const uname = getActiveUname();
 
-        const updatedText = prompt('Edit comment:', currentText);
-        if (updatedText === null || updatedText.trim() === '' || updatedText.trim() === currentText) {
+        if (!commentID) {
+            showNotif("Comment ID is missing.", "error");
             return;
         }
 
-        $.ajax({
-            url: '/comments/' + encodeURIComponent(commentID) + '?uname=' + encodeURIComponent(uname),
-            type: 'PUT',
-            contentType: 'application/json',
-            data: JSON.stringify({ commentContent: updatedText.trim() }),
-            success: function (res) {
-                if (res.success && res.comment) {
-                    $body.text(res.comment.commentContent);
-                }
-            },
-            error: function (xhr) {
-                showNotif(xhr.responseJSON?.message || 'Failed to edit comment.', 'error');
+        showEditModal(currentText, function(updatedText) {
+
+            if (updatedText === null || updatedText === currentText) {
+                return;
             }
+
+            $.ajax({
+                url: '/comments/' + encodeURIComponent(commentID) + '?uname=' + encodeURIComponent(uname),
+                type: 'PUT',
+                contentType: 'application/json',
+                data: JSON.stringify({ commentContent: updatedText.trim() }),
+                success: function(res) {
+                    if (res.success && res.comment) {
+                        $body.text(res.comment.commentContent);
+                        showNotif("Comment edited successfully", "success");
+                    }
+                },
+                error: function(xhr) {
+                    showNotif(xhr.responseJSON?.message || 'Failed to edit comment.', 'error');
+                }
+            });
         });
     });
 
-    // 6. DELETE COMMENT
+    // DELETE COMMENT
     $(document).on('click', '.delete-comment-btn', function () {
         const $item = $(this).closest('.comment-item');
         const $post = $item.closest('.post');
         const commentID = $item.attr('data-comment-id');
         const uname = getActiveUname();
 
-        if (!confirm('Delete this comment?')) return;
+        showDeleteConfirm(function(confirmed) {
+            if (!confirmed) return;
 
-        $.ajax({
-            url: '/comments/' + encodeURIComponent(commentID) + '?uname=' + encodeURIComponent(uname),
-            type: 'DELETE',
-            success: function (res) {
-                if (res.success) {
-                    $item.remove();
-                    $post.find('.comment-count').text(res.commentCount);
+            $.ajax({
+                url: '/comments/' + encodeURIComponent(commentID) + '?uname=' + encodeURIComponent(uname),
+                type: 'DELETE',
+                success: function(res) {
+                    if (res.success) {
+                        $item.remove();
+                        $post.find('.comment-count').text(res.commentCount);
+                    }
+                },
+                error: function(xhr) {
+                    showNotif(xhr.responseJSON?.message || 'Failed to delete comment.', 'error');
                 }
-            },
-            error: function (xhr) {
-                showNotif(xhr.responseJSON?.message || 'Failed to delete comment.', 'error');
-            }
+            });
         });
     });
 
-    // 7. SHARE / REPOST MODAL & SUBMISSION
+    // SHARE / REPOST MODAL & SUBMISSION
     if ($('.share-post-btn').length > 0 && $('#rallyRepostModal').length === 0) {
         $('body').append(`
             <div id="rallyRepostModal" class="rally-share-modal">

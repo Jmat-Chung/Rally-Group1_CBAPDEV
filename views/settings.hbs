@@ -6,7 +6,7 @@
     <title>Rally - Settings</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./css/universal.css"> 
+    <link rel="stylesheet" href="./css/universal.css">
     <link rel="stylesheet" href="./css/settings.css">
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" type="text/javascript"></script>
@@ -21,7 +21,7 @@
                 <img src="./img/logo.png" alt="Rally Logo" class="nav-logo" />
                 <div>
                     <h2>Rally</h2>
-                    <p>Learn � Track � Connect</p>
+                    <p>Learn • Track • Connect</p>
                 </div>
             </div>
         </a>
@@ -29,9 +29,6 @@
         <div class="header-buttons">
             <a href="/messages">
                 <button>Messages</button>
-            </a>
-            <a href="/index">
-                <button>Create +</button>
             </a>
             <a href="/settings">
                 <button>Settings</button>
@@ -93,41 +90,19 @@
                                 <strong>Apply as Coach</strong>
                                 <p>Turn your account into a coach account, making it easier for people to reach out to you.</p>
                             </div>
+                            {{#if isCoach}}
+                            <button class="settings-option edit-btn" type="button">
+                                Coach Active
+                            </button>
+                            {{else}}
                             <button class="settings-option edit-btn" id="apply-coach" type="button">
                                 Apply Coach
                             </button>
+                            {{/if}}
                         </div>
                     </section>
 
-                    <!-- Card 2: Notifications -->
-                    <section class="settings-card">
-                        <h3>Preferences</h3>
-                        <p class="section-desc">Manage your notification alerts and curriculum updates.</p>
-
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <strong>Message Notifications</strong>
-                                <p>Receive direct alerts when messaged.</p>
-                            </div>
-                            <label class="toggle-switch">
-                                <input type="checkbox" checked>
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <strong>Drill Reminders</strong>
-                                <p>Get weekly prompts to log drills.</p>
-                            </div>
-                            <label class="toggle-switch">
-                                <input type="checkbox" checked>
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                    </section>
-
-                    <!-- Card 3: Account Actions -->
+                    <!-- Card 2: Account Actions -->
                     <section class="settings-card danger-card">
                         <h3>Account Actions</h3>
                         <p class="section-desc">Sign out or manage permanent account choices.</p>
