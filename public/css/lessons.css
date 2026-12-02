@@ -427,3 +427,55 @@
 .progress-info-row {
     margin-bottom: 8px;
 }
+
+/* Lesson card details */
+.lesson-duration {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    display: inline-block;
+    margin-bottom: 4px;
+}
+
+/* Chapter indicator */
+.lesson-chapter-indicator {
+    font-size: 12px;
+    font-weight: 700;
+    color: #16a34a;
+    margin-bottom: 4px;
+}
+
+/* Hidden lesson chapters */
+.is-hidden {
+    display: none;
+}
+
+/* Lesson videos */
+.lesson-video {
+    width: 100%;
+    height: 220px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-top: 8px;
+}
+
+.lesson-video-description {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Chapter navigation */
+.lesson-chapter-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.chapter-nav-btn {
+    width: auto;
+    padding: 8px 16px;
+}

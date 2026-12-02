@@ -1358,6 +1358,14 @@ $(document).ready(function() {
         $("#commPfpInput").click();
     });
 
+
+    // Set lesson progress bar widths
+    $(".curriculum-progress-fill").each(function () {
+        const progress = $(this).attr("data-progress");
+        $(this).css("width", progress + "%");
+    });
+
+
     $(document).on("change", "#commPfpInput", function () {
         const file = this.files[0];
         const communityID = $("#changeCommPfpBtn").attr("data-comm-id");

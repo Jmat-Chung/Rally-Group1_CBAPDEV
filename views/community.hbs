@@ -276,17 +276,17 @@
                             {{#if this.postTitle}}
                             <h3 class="post-title">{{this.postTitle}}</h3>
                             {{else}}
-                            <h3 class="post-title" style="display:none;"></h3>
+                            <h3 class="post-title is-hidden"></h3>
                             {{/if}}
 
                             <p class="post-description">{{this.postCaption}}</p>
 
                             <div class="post-media-container">
                                 {{#if this.photo}}
-                                <img src="{{this.photo}}" alt="Post photo" class="post-media-img" style="max-width: 100%; border-radius: 10px; margin-top: 10px;" />
+                                <img src="{{this.photo}}" alt="Post photo" class="post-media-img post-media-fit" />
                                 {{/if}}
                                 {{#if this.video}}
-                                <video src="{{this.video}}" controls class="post-media-video" style="max-width: 100%; border-radius: 10px; margin-top: 10px;"></video>
+                                <video src="{{this.video}}" controls class="post-media-video post-media-fit"></video>
                                 {{/if}}
                             </div>
 
@@ -305,7 +305,7 @@
                                 </button>
                             </div>
 
-                            <div class="post-comments-section" style="display: none;">
+                            <div class="post-comments-section is-hidden">
                                 <div class="comments-list">
                                     {{#each this.comments}}
                                     <div class="comment-item" data-comment-id="{{this.commentID}}">
@@ -335,7 +335,7 @@
                                 </div>
 
                                 <form class="comment-form">
-                                    <div class="replying-banner" style="display: none;">
+                                    <div class="replying-banner is-hidden">
                                         <span>Replying to <strong class="replying-to-user"></strong></span>
                                         <button type="button" class="cancel-reply-btn">Cancel</button>
                                     </div>
@@ -350,7 +350,7 @@
                         <p class="middle-panel-liltext">No posts in this community yet.</p>
                         {{/each}}
                         {{else}}
-                        <div class="middle-panel-noselect-box" style="margin: auto;">
+                        <div class="middle-panel-noselect-box centered-panel">
                             <h3>Private Community Feed</h3>
                             <p class="middle-panel-liltext">You must be a member to view posts and interact in this community.</p>
                         </div>
@@ -361,7 +361,7 @@
                 <aside class="right-panel">
                     <div class="community-profile">
                         {{#if activeCommunity.pfp}}
-                        <img src="{{activeCommunity.pfp}}" alt="{{activeCommunity.communityName}}" id="activeCommPfpImg" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin-bottom: 10px;">
+                        <img src="{{activeCommunity.pfp}}" alt="{{activeCommunity.communityName}}" id="activeCommPfpImg" class="community-profile-picture">
                         {{/if}}
                         <h2>{{activeCommunity.communityName}}</h2>
                         <span class="community-category">Community Hub</span>
@@ -386,7 +386,7 @@
                         <button type="button" id="changeCommPfpBtn" data-comm-id="{{activeCommunity.communityID}}" class="btn-edit btn-full">Change Community Picture</button>
                         <button type="button" id="toggleEditCommBtn" class="btn-edit btn-full">Edit Details & Guidelines</button>
 
-                        <form id="editCommForm" action="/community/edit?uname={{currentUser.uname}}" method="POST" class="edit-community-form" style="display:none; margin-top: 10px;">
+                        <form id="editCommForm" action="/community/edit?uname={{currentUser.uname}}" method="POST" class="edit-community-form is-hidden edit-community-form-spacing">
                             <input type="hidden" name="communityID" value="{{activeCommunity.communityID}}">
                             <div class="form-group">
                                 <label>Community Name</label>
@@ -403,7 +403,7 @@
                             <button type="submit" class="btn-primary btn-full">Save Changes</button>
                         </form>
 
-                        <form action="/community/delete?uname={{currentUser.uname}}" method="POST" style="margin-top: 8px;" class="delete-community-form");">
+                        <form action="/community/delete?uname={{currentUser.uname}}" method="POST" class="delete-community-form community-delete-form">
                             <input type="hidden" name="communityID" value="{{activeCommunity.communityID}}">
                             <button type="submit" class="btn-danger btn-full">Delete Community</button>
                         </form>
@@ -417,42 +417,42 @@
 
                     <!-- Pending Join Requests (Admin Only) -->
                     {{#if activeCommunity.isAdmin}}
-                    <div class="community-guidelines" style="margin-top: 16px;">
+                    <div class="community-guidelines community-section-spacing">
                         <h3>Join Requests ({{activeCommunity.joinRequests.length}})</h3>
                         {{#each activeCommunity.joinRequests}}
-                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #e2e8f0;">
-                            <span>@{{this.uname}}</span>
-                            <div style="display: flex; gap: 4px;">
-                                <form action="/community/accept?uname={{../currentUser.uname}}" method="POST" style="margin:0;">
-                                    <input type="hidden" name="communityID" value="{{../activeCommunity.communityID}}">
-                                    <input type="hidden" name="targetUname" value="{{this.uname}}">
-                                    <button type="submit" class="btn-primary" style="padding: 4px 8px; font-size: 12px;">Accept</button>
-                                </form>
-                                <form action="/community/reject?uname={{../currentUser.uname}}" method="POST" style="margin:0;">
-                                    <input type="hidden" name="communityID" value="{{../activeCommunity.communityID}}">
-                                    <input type="hidden" name="targetUname" value="{{this.uname}}">
-                                    <button type="submit" class="btn-danger" style="padding: 4px 8px; font-size: 12px;">Decline</button>
-                                </form>
-                            </div>
+                        <div class="community-list-row">
+                        <span>@{{this.uname}}</span>
+                        <div class="community-request-actions">
+                            <form action="/community/accept?uname={{../currentUser.uname}}" method="POST" class="community-inline-form">
+                                <input type="hidden" name="communityID" value="{{../activeCommunity.communityID}}">
+                                <input type="hidden" name="targetUname" value="{{this.uname}}">
+                                <button type="submit" class="btn-primary community-small-action-btn">Accept</button>
+                            </form>
+                            <form action="/community/reject?uname={{../currentUser.uname}}" method="POST" class="community-inline-form">
+                                <input type="hidden" name="communityID" value="{{../activeCommunity.communityID}}">
+                                <input type="hidden" name="targetUname" value="{{this.uname}}">
+                                <button type="submit" class="btn-danger community-small-action-btn">Decline</button>
+                            </form>
                         </div>
+                    </div>
                         {{else}}
-                        <p style="font-size: 13px; color: #64748b;">No pending requests.</p>
+                        <p class="community-empty-note">No pending requests.</p>
                         {{/each}}
                     </div>
                     {{/if}}
 
                     <!-- Members List & Kick Button -->
-                    <div class="community-guidelines" style="margin-top: 16px;">
+                    <div class="community-guidelines community-section-spacing">
                         <h3>Members ({{activeCommunity.memberCount}})</h3>
                         {{#each activeCommunity.membersList}}
-                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid #e2e8f0;">
+                        <div class="community-list-row">
                             <span>@{{this.uname}} {{#if this.isAdminUser}}<strong>(Admin)</strong>{{/if}}</span>
                             {{#if ../activeCommunity.isAdmin}}
                             {{#unless this.isAdminUser}}
-                            <form action="/community/kick?uname={{../currentUser.uname}}" method="POST" style="margin:0;" class="kick-member-form">
+                            <form action="/community/kick?uname={{../currentUser.uname}}" method="POST" class="kick-member-form community-inline-form">
                                 <input type="hidden" name="communityID" value="{{../activeCommunity.communityID}}">
                                 <input type="hidden" name="targetUname" value="{{this.uname}}">
-                                <button type="submit" class="btn-danger" style="padding: 4px 8px; font-size: 12px;">Remove</button>
+                                <button type="submit" class="btn-danger community-small-action-btn">Remove</button>
                             </form>
                             {{/unless}}
                             {{/if}}

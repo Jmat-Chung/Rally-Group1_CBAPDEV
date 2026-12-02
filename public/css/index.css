@@ -250,3 +250,43 @@
         background-color: #dc2626;
         color: #ffffff;
     }
+
+
+.post-community-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: #16a34a;
+}
+
+
+.shared-embed-media {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-top: 8px;
+}
+
+
+.post-media-img,
+.post-media-video {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+
+.is-hidden {
+    display: none;
+}
+
+
+.progress-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.progress-value {
+    font-size: 13px;
+    font-weight: 600;
+}

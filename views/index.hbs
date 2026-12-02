@@ -94,7 +94,7 @@
                             </div>
 
                             <div class="progress-bar">
-                                <div class="progress" style="width: {{avgDrillAccuracy}}%;"></div>
+                                <div class="progress" data-progress="{{avgDrillAccuracy}}%"></div>
                             </div>
 
                             <p class="progress-message">
@@ -131,7 +131,7 @@
                             <div class="post-info">
                                 <span class="post-author">@{{uname}}</span>
                                 {{#if community}}
-                                <span class="post-community-badge" style="font-size: 12px; font-weight: 600; color: #16a34a;">• in {{communityName}}</span>
+                            <span class="post-community-badge">• in {{communityName}}</span>
                                 {{/if}}
                                 <span class="post-time">{{formattedTime}}</span>
 
@@ -165,7 +165,7 @@
                             {{#if postTitle}}
                             <h3 class="post-title">{{postTitle}}</h3>
                             {{else}}
-                            <h3 class="post-title" style="display:none;"></h3>
+                            <h3 class="post-title is-hidden"></h3>
                             {{/if}}
 
                             {{#if postCaption}}
@@ -190,20 +190,20 @@
                                 <p class="shared-embed-caption">{{sharedFrom.originalCaption}}</p>
                                 {{/if}}
                                 {{#if sharedFrom.originalPhoto}}
-                                <img src="{{sharedFrom.originalPhoto}}" alt="Shared photo" style="max-width: 100%; border-radius: 8px; margin-top: 8px;" />
+                                <img src="{{sharedFrom.originalPhoto}}" alt="Shared photo" class="shared-embed-media" />
                                 {{/if}}
                                 {{#if sharedFrom.originalVideo}}
-                                <video src="{{sharedFrom.originalVideo}}" controls style="max-width: 100%; border-radius: 8px; margin-top: 8px;"></video>
+                                <video src="{{sharedFrom.originalVideo}}" controls class="shared-embed-media"></video>
                                 {{/if}}
                             </div>
                             {{/if}}
 
                             <div class="post-media-container">
                                 {{#if photo}}
-                                <img src="{{photo}}" alt="Post photo" class="post-media-img" style="max-width: 100%; border-radius: 10px; margin-top: 10px;" />
+                                <img src="{{photo}}" alt="Post photo" class="post-media-img" />
                                 {{/if}}
                                 {{#if video}}
-                                <video src="{{video}}" controls class="post-media-video" style="max-width: 100%; border-radius: 10px; margin-top: 10px;"></video>
+                                <video src="{{video}}" controls class="post-media-video"></video>
                                 {{/if}}
                             </div>
 
@@ -222,7 +222,7 @@
                                 </button>
                             </div>
 
-                            <div class="post-comments-section" style="display: none;">
+                            <div class="post-comments-section is-hidden">
                                 <div class="comments-list">
                                     {{#each comments}}
                                     <div class="comment-item" data-comment-id="{{commentID}}">
@@ -252,7 +252,7 @@
                                 </div>
 
                                 <form class="comment-form">
-                                    <div class="replying-banner" style="display: none;">
+                                    <div class="replying-banner is-hidden">
                                         <span>Replying to <strong class="replying-to-user"></strong></span>
                                         <button type="button" class="cancel-reply-btn">Cancel</button>
                                     </div>
@@ -273,22 +273,22 @@
                             <h3>Your Progress</h3>
 
                             <div class="progress-section">
-                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div class="progress-info-row">
                                     <p>Match Win Rate</p>
-                                    <span style="font-size: 13px; font-weight: 600;">{{winRate}}% ({{matchWin}}W - {{matchLose}}L)</span>
+                                    <span class="progress-value">{{winRate}}% ({{matchWin}}W - {{matchLose}}L)</span>
                                 </div>
                                 <div class="progress-bar">
-                                    <div class="progress" style="width: {{winRate}}%;"></div>
+                                    <div class="progress" data-progress="{{winRate}}%"></div>
                                 </div>
                             </div>
 
                             <div class="progress-section">
-                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div class="progress-info-row">
                                     <p>Lessons Finished</p>
-                                    <span style="font-size: 13px; font-weight: 600;">{{lessonsCompleted}} / {{totalLessons}}</span>
+                                    <span class="progress-value">{{lessonsCompleted}} / {{totalLessons}}</span>
                                 </div>
                                 <div class="progress-bar">
-                                    <div class="progress" style="width: {{lessonsPercent}}%;"></div>
+                                    <div class="progress" data-progress="{{lessonsPercent}}%"></div>
                                 </div>
                             </div>
                         </section>

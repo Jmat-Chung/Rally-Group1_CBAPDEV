@@ -512,3 +512,64 @@
     text-align: center;
     color: var(--color-text-muted);
 }
+
+.is-hidden {
+    display: none;
+}
+
+.post-media-fit {
+    max-width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.centered-panel {
+    margin: auto;
+}
+
+.community-profile-picture {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.edit-community-form-spacing {
+    margin-top: 10px;
+}
+
+.community-delete-form {
+    margin-top: 8px;
+}
+
+.community-section-spacing {
+    margin-top: 16px;
+}
+
+.community-list-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.community-request-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.community-inline-form {
+    margin: 0;
+}
+
+.community-small-action-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.community-empty-note {
+    font-size: 13px;
+    color: #64748b;
+}
