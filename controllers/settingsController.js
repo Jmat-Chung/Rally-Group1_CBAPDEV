@@ -41,7 +41,8 @@ const settingsController = {
 				fName: user.fName,
 				lName: user.lName,
 				pfp: user.pfp || './img/pfps/jmat.jpg',
-				accountType: user.accountType
+				accountType: user.accountType,
+				isCoach: user.accountType === 'coach'
 			});
 		} catch (err) {
 			console.error('Error loading settings page:', err);

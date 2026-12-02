@@ -90,9 +90,15 @@
                                 <strong>Apply as Coach</strong>
                                 <p>Turn your account into a coach account, making it easier for people to reach out to you.</p>
                             </div>
+                            {{#if isCoach}}
+                            <button class="settings-option edit-btn" type="button">
+                                Coach Active
+                            </button>
+                            {{else}}
                             <button class="settings-option edit-btn" id="apply-coach" type="button">
                                 Apply Coach
                             </button>
+                            {{/if}}
                         </div>
                     </section>
 

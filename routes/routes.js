@@ -17,6 +17,8 @@ const statisticsController = require('../controllers/statisticsController.js');
 
 const app = express();
 
+app.get('/', function (req, res) {res.redirect('/rally');});
+
 app.get('/login', loginController.getLogin);
 app.post('/login', loginController.postLogin);
 
