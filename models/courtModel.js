@@ -1,37 +1,53 @@
-var mongoose = require('mongoose');
+const mongoose = require('mongoose');
 
-/*
-	Court template
-	a court for the search page
-	primary key: courtID
-*/
-
-var courtSchema = new mongoose.Schema({
-	courtID: {
-		type: String,
-		required: true,
-		unique: true,
-		default: () => new mongoose.Types.ObjectId().toString()
-	},
-	courtName: {
-		type: String,
-		required: true
-	},
-	courtLocation: {
-		type: String,
-		required: true
-	},
-	courtAddress: {
-		type: String,
-		required: true
-	},
-	hourlyRate: {
-		type: Number
-	},
-	rating: {
-		type: Number
-	}
-	// open and closing time
+const courtSchema = new mongoose.Schema({
+    courtID: {
+        type: String,
+        unique: true,
+        sparse: true,
+        trim: true
+    },
+    name: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    location: {
+        type: String,
+        required: true,
+        trim: true,
+        lowercase: true
+    },
+    specLocation: {
+        type: String,
+        required: true
+    },
+    type: {
+        type: String,
+        required: true,
+        trim: true,
+        lowercase: true
+    },
+    badge: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    description: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    address: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    image: {
+        type: String,
+        required: true,
+        trim: true
+    }
 });
 
 module.exports = mongoose.model('Court', courtSchema);

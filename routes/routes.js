@@ -17,6 +17,8 @@ const postController = require('../controllers/postController.js');
 const editProfileController = require('../controllers/editProfileController.js');
 const statisticsController = require('../controllers/statisticsController.js');
 const logoutController = require('../controllers/logoutController.js');
+const matchesController = require('../controllers/matchesController.js');
+const practicesController = require('../controllers/practicesController.js');
 
 const app = express();
 
@@ -50,10 +52,11 @@ app.post('/update-pfp', profileController.updatePfp);
 app.post('/delete-pfp', profileController.deletePfp);
 
 // stats stuff
-app.post('/statistics/match', statisticsController.createMatch);
-app.post('/statistics/practice', statisticsController.createPractice);
-app.post('/statistics/delete-match', statisticsController.deleteMatch);
-app.post('/statistics/delete-practice', statisticsController.deletePractice);
+app.get('/statistics', statisticsController.getStatistics);
+app.post('/statistics/match', matchesController.createMatch);
+app.post('/statistics/practice', practicesController.createPractice);
+app.post('/statistics/delete-match', matchesController.deleteMatch);
+app.post('/statistics/delete-practice', practicesController.deletePractice);
 
 // friend req stuff 
 app.post('/connect', searchController.postConnect);
