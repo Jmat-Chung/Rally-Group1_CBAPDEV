@@ -1,7 +1,7 @@
 const express = require('express');
 
 //const controller = require('../controllers/controller.js');
-//const rallyController = require('../controllers/rallyController.js');
+const rallyController = require('../controllers/rallyController.js');
 const loginController = require('../controllers/loginController.js');
 const registerController = require('../controllers/registerController.js');
 const successController = require('../controllers/successController.js');
@@ -17,7 +17,10 @@ const statisticsController = require('../controllers/statisticsController.js');
 
 const app = express();
 
-app.get('/', function (req, res) {res.redirect('/rally');});
+app.get('/', function (req, res) { res.redirect('/rally'); });
+app.get('/rally', function (req, res) {
+    res.render('rally'); 
+});
 
 app.get('/login', loginController.getLogin);
 app.post('/login', loginController.postLogin);
