@@ -477,26 +477,6 @@ $(document).ready(function() {
         }
     });
 
-    /*$("#reg-form").on("click", "#reg-btn", function (event) {
-        const email = $("#email").val().trim();
-        const password = $("#password").val().trim();
-        const cpassword = $("#cpassword").val().trim();
-        const fName = $("#fName").val().trim();
-        const lName = $("#lName").val().trim();
-        const birthday = $("#birthday").val().trim();
-        const username = $("#username").val().trim();
-
-        if (email === "" || password === "" || cpassword === "" || fName === "" || lName === "" || birthday === "" || username === "") {
-            event.preventDefault();
-            showNotif("Please fill in all fields.", "error");
-            return;
-        } else if (password !== cpassword) {
-            event.preventDefault();
-            showNotif("Passwords do not match.", "error");
-            return;
-        }
-    });*/
-
     $(".settings-popup").on("click", "#edit-profile", function (event) {
         event.preventDefault();
         window.location.href = "/profile";

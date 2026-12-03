@@ -43,7 +43,7 @@ const registerController = {
 			return response.render('register', details);
 		}
 
-		var email = request.body.email.trim();
+		var email = request.body.email.trim().toLowerCase();
 		var pw = request.body.password;
 		var cpw = request.body.cpassword;
 		var fName = request.body.fName.trim();
