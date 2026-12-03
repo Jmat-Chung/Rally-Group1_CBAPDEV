@@ -1,0 +1,323 @@
+[{
+  "_id": {
+    "$oid": "6b11a4f9cbb7f0aa29b40884"
+  },
+  "communityID": "xc23_id124",
+  "communityName": "XC23-PICKLEBALL",
+  "admin": "shin_ing.shimmering",
+  "description": "Pickleball for all XC23 CCS CBL",
+  "pfp": null,
+  "guidelines": [
+    "Be chill",
+    "Be cool",
+    "Dont be trash"
+  ],
+  "members": [
+    {
+      "uname": "shin_ing.shimmering",
+      "joinedAt": {
+        "$date": "2026-12-03T17:20:57.937Z"
+      },
+      "_id": {
+        "$oid": "6b11a4f9cbb7f0aa29b40885"
+      }
+    },
+    {
+      "uname": "jmat_chung",
+      "joinedAt": {
+        "$date": "2026-12-03T17:29:57.167Z"
+      },
+      "_id": {
+        "$oid": "6b11a715cbb7f0aa29b40a20"
+      }
+    },
+    {
+      "uname": "alfnsrcld",
+      "joinedAt": {
+        "$date": "2026-12-03T17:29:57.753Z"
+      },
+      "_id": {
+        "$oid": "6b11a715cbb7f0aa29b40a3f"
+      }
+    },
+    {
+      "uname": "vvictorvasco",
+      "joinedAt": {
+        "$date": "2026-12-03T17:29:58.114Z"
+      },
+      "_id": {
+        "$oid": "6b11a716cbb7f0aa29b40a5e"
+      }
+    },
+    {
+      "uname": "zechiengpagkain",
+      "joinedAt": {
+        "$date": "2026-12-03T17:29:58.651Z"
+      },
+      "_id": {
+        "$oid": "6b11a716cbb7f0aa29b40a7d"
+      }
+    },
+    {
+      "uname": "ki1r0cl0v3r",
+      "joinedAt": {
+        "$date": "2026-12-03T17:29:59.114Z"
+      },
+      "_id": {
+        "$oid": "6b11a717cbb7f0aa29b40a9c"
+      }
+    },
+    {
+      "uname": "reneeajg_",
+      "joinedAt": {
+        "$date": "2026-12-03T17:29:59.466Z"
+      },
+      "_id": {
+        "$oid": "6b11a717cbb7f0aa29b40abb"
+      }
+    },
+    {
+      "uname": "l.zendrix",
+      "joinedAt": {
+        "$date": "2026-12-03T17:29:59.948Z"
+      },
+      "_id": {
+        "$oid": "6b11a717cbb7f0aa29b40ada"
+      }
+    },
+    {
+      "uname": "jooaaxx",
+      "joinedAt": {
+        "$date": "2026-12-03T17:30:00.359Z"
+      },
+      "_id": {
+        "$oid": "6b11a718cbb7f0aa29b40af9"
+      }
+    },
+    {
+      "uname": "alainecarlomagdaluyo",
+      "joinedAt": {
+        "$date": "2026-12-03T17:30:01.034Z"
+      },
+      "_id": {
+        "$oid": "6b11a719cbb7f0aa29b40b18"
+      }
+    }
+  ],
+  "posts": [
+    {
+      "$oid": "6b11a617cbb7f0aa29b40892"
+    },
+    {
+      "$oid": "6b11a645cbb7f0aa29b40896"
+    },
+    {
+      "$oid": "6b11a692cbb7f0aa29b4089a"
+    },
+    {
+      "$oid": "6b11a6a7cbb7f0aa29b4089e"
+    },
+    {
+      "$oid": "6b11a7cacbb7f0aa29b40b73"
+    },
+    {
+      "$oid": "6b11a817cbb7f0aa29b40ba7"
+    },
+    {
+      "$oid": "6b11a8c2cbb7f0aa29b40c1f"
+    },
+    {
+      "$oid": "6b11a96bcbb7f0aa29b40c95"
+    },
+    {
+      "$oid": "6b11a9e1cbb7f0aa29b40ceb"
+    },
+    {
+      "$oid": "6b11acbdcbb7f0aa29b40d01"
+    },
+    {
+      "$oid": "6b11ad20cbb7f0aa29b40d37"
+    }
+  ],
+  "joinRequests": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b11adedcbb7f0aa29b40db7"
+  },
+  "communityID": "victorvictor",
+  "communityName": "victors private group",
+  "admin": "vvictorvasco",
+  "description": "only cool people allowed",
+  "pfp": null,
+  "guidelines": [
+    "dont be trash",
+    "thats pretty much it"
+  ],
+  "members": [
+    {
+      "uname": "vvictorvasco",
+      "joinedAt": {
+        "$date": "2026-12-03T17:59:09.481Z"
+      },
+      "_id": {
+        "$oid": "6b11adedcbb7f0aa29b40db8"
+      }
+    },
+    {
+      "uname": "shin_ing.shimmering",
+      "joinedAt": {
+        "$date": "2026-12-03T18:37:23.584Z"
+      },
+      "_id": {
+        "$oid": "6b11b6e3cbb7f0aa29b4108e"
+      }
+    },
+    {
+      "uname": "zechiengpagkain",
+      "joinedAt": {
+        "$date": "2026-12-03T18:37:23.945Z"
+      },
+      "_id": {
+        "$oid": "6b11b6e3cbb7f0aa29b410a9"
+      }
+    },
+    {
+      "uname": "ki1r0cl0v3r",
+      "joinedAt": {
+        "$date": "2026-12-03T18:37:24.396Z"
+      },
+      "_id": {
+        "$oid": "6b11b6e4cbb7f0aa29b410c4"
+      }
+    }
+  ],
+  "posts": [
+    {
+      "$oid": "6b11ae3bcbb7f0aa29b40dd2"
+    }
+  ],
+  "joinRequests": [],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b11b0e8cbb7f0aa29b40ed2"
+  },
+  "communityID": "xiaolongmeow",
+  "communityName": "XIAO LONG MEOW",
+  "admin": "jmat_chung",
+  "description": "YUMMU XIAO LONG MEOW",
+  "pfp": null,
+  "guidelines": [
+    "Be chill",
+    "Be cool",
+    "Dont be trash"
+  ],
+  "members": [
+    {
+      "uname": "jmat_chung",
+      "joinedAt": {
+        "$date": "2026-12-03T18:11:52.637Z"
+      },
+      "_id": {
+        "$oid": "6b11b0e8cbb7f0aa29b40ed3"
+      }
+    }
+  ],
+  "posts": [],
+  "joinRequests": [
+    {
+      "uname": "shin_ing.shimmering",
+      "requestedAt": {
+        "$date": "2026-12-03T18:36:38.508Z"
+      },
+      "_id": {
+        "$oid": "6b11b6b6cbb7f0aa29b40f50"
+      }
+    },
+    {
+      "uname": "zechiengpagkain",
+      "requestedAt": {
+        "$date": "2026-12-03T18:36:51.147Z"
+      },
+      "_id": {
+        "$oid": "6b11b6c3cbb7f0aa29b40fae"
+      }
+    },
+    {
+      "uname": "ki1r0cl0v3r",
+      "requestedAt": {
+        "$date": "2026-12-03T18:37:08.235Z"
+      },
+      "_id": {
+        "$oid": "6b11b6d4cbb7f0aa29b4101e"
+      }
+    }
+  ],
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6b11b6fecbb7f0aa29b410ed"
+  },
+  "communityID": "rally",
+  "communityName": "CBAPDEV Group 1",
+  "admin": "vvictorvasco",
+  "description": "Group 1 of CBAPDEV",
+  "pfp": "data:image/jpeg;base64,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",
+  "guidelines": [
+    "WORKING when you're working",
+    "PUSHED when you're done",
+    "Update the docs for progress"
+  ],
+  "members": [
+    {
+      "uname": "vvictorvasco",
+      "joinedAt": {
+        "$date": "2026-12-03T18:37:50.550Z"
+      },
+      "_id": {
+        "$oid": "6b11b6fecbb7f0aa29b410ee"
+      }
+    },
+    {
+      "uname": "shin_ing.shimmering",
+      "joinedAt": {
+        "$date": "2026-12-03T18:49:56.167Z"
+      },
+      "_id": {
+        "$oid": "6b11b9d4b9018da242c84a05"
+      }
+    },
+    {
+      "uname": "jmat_chung",
+      "joinedAt": {
+        "$date": "2026-12-03T18:49:56.533Z"
+      },
+      "_id": {
+        "$oid": "6b11b9d4b9018da242c84a24"
+      }
+    },
+    {
+      "uname": "alfnsrcld",
+      "joinedAt": {
+        "$date": "2026-12-03T18:49:56.905Z"
+      },
+      "_id": {
+        "$oid": "6b11b9d4b9018da242c84a43"
+      }
+    }
+  ],
+  "posts": [
+    {
+      "$oid": "6b11b727cbb7f0aa29b41103"
+    },
+    {
+      "$oid": "6b11b9f2b9018da242c84a8e"
+    }
+  ],
+  "joinRequests": [],
+  "__v": 0
+}]

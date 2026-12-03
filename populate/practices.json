@@ -1,0 +1,72 @@
+[{
+  "_id": {
+    "$oid": "6b1197bbcbb7f0aa29b40824"
+  },
+  "uname": "alainecarlomagdaluyo",
+  "drill": "Serving Practice",
+  "duration": 15,
+  "accuracy": 56,
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b119826cbb7f0aa29b4083c"
+  },
+  "uname": "alfnsrcld",
+  "drill": "Service",
+  "duration": 30,
+  "accuracy": 50,
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b119837cbb7f0aa29b4083d"
+  },
+  "uname": "alfnsrcld",
+  "drill": "Serve Receive",
+  "duration": 15,
+  "accuracy": 44,
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11987dcbb7f0aa29b4083f"
+  },
+  "uname": "l.zendrix",
+  "drill": "Service",
+  "duration": 30,
+  "accuracy": 77,
+  "date": {
+    "$date": "2026-11-30T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11988acbb7f0aa29b40840"
+  },
+  "uname": "l.zendrix",
+  "drill": "Serve Receive",
+  "duration": 30,
+  "accuracy": 67,
+  "date": {
+    "$date": "2026-11-30T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1198a7cbb7f0aa29b40841"
+  },
+  "uname": "l.zendrix",
+  "drill": "Wall Practice",
+  "duration": 30,
+  "accuracy": 93,
+  "date": {
+    "$date": "2026-11-30T00:00:00.000Z"
+  }
+}]

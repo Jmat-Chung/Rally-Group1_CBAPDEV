@@ -1,5 +1,6 @@
 const db = require('../models/db.js');
 const Convo = require('../models/convoModel.js');
+const Court = require('../models/courtModel.js');
 const Message = require('../models/messageModel.js');
 const postController = require('./postController.js');
 
@@ -75,6 +76,8 @@ const searchController = {
 				return community;
 			});
 
+			const courts = await Court.find({}).lean();
+
 			var details = {
 				uname: currentUname,
 				fName: currentUser.fName,
@@ -82,7 +85,8 @@ const searchController = {
 				players: playersWithStatus,
 				coaches: coachesWithStatus,
 				incomingRequests: incomingRequests,
-				communities: communities
+				communities: communities,
+				courts: courts
 			};
 
 			response.render('search', details);

@@ -1,0 +1,181 @@
+[{
+  "_id": {
+    "$oid": "6b11979fcbb7f0aa29b40823"
+  },
+  "uname": "alainecarlomagdaluyo",
+  "opponent": "Victor Vasco",
+  "score": "2-11",
+  "result": "Loss",
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b119815cbb7f0aa29b4083b"
+  },
+  "uname": "alfnsrcld",
+  "opponent": "Shintaroh Nomoto",
+  "score": "0-11",
+  "result": "Loss",
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b119867cbb7f0aa29b4083e"
+  },
+  "uname": "l.zendrix",
+  "opponent": "Jmat Chung",
+  "score": "5-11",
+  "result": "Loss",
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b119976cbb7f0aa29b40854"
+  },
+  "uname": "jooaaxx",
+  "opponent": "Zach Cruz",
+  "score": "7-11",
+  "result": "Loss",
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1199becbb7f0aa29b40863"
+  },
+  "uname": "vvictorvasco",
+  "opponent": "Alaine Magdaluyo",
+  "score": "11-2",
+  "result": "Win",
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b1199d1cbb7f0aa29b40864"
+  },
+  "uname": "vvictorvasco",
+  "opponent": "Shintaroh Nomoto",
+  "score": "7-11",
+  "result": "Loss",
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b119a43cbb7f0aa29b40867"
+  },
+  "uname": "zechiengpagkain",
+  "opponent": "Joax Eugenio",
+  "score": "11-7",
+  "result": "Win",
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b119a4fcbb7f0aa29b40868"
+  },
+  "uname": "zechiengpagkain",
+  "opponent": "Jmat Chung",
+  "score": "3-11",
+  "result": "Loss",
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11a47fcbb7f0aa29b4086b"
+  },
+  "uname": "jmat_chung",
+  "opponent": "Louis Adornado",
+  "score": "11-5",
+  "result": "Win",
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11a48dcbb7f0aa29b4086c"
+  },
+  "uname": "jmat_chung",
+  "opponent": "Zach Cruz",
+  "score": "11-3",
+  "result": "Win",
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11a49dcbb7f0aa29b4086d"
+  },
+  "uname": "jmat_chung",
+  "opponent": "Shintaroh Nomoto",
+  "score": "9-11",
+  "result": "Loss",
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11a524cbb7f0aa29b40888"
+  },
+  "uname": "shin_ing.shimmering",
+  "opponent": "Jhobert Ricalde",
+  "score": "11-0",
+  "result": "Win",
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11a532cbb7f0aa29b40889"
+  },
+  "uname": "shin_ing.shimmering",
+  "opponent": "Victor Vasco",
+  "score": "11-7",
+  "result": "Win",
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11a557cbb7f0aa29b4088a"
+  },
+  "uname": "shin_ing.shimmering",
+  "opponent": "Jmat Chung",
+  "score": "11-9",
+  "result": "Win",
+  "date": {
+    "$date": "2026-12-01T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6b11cb0fa932977da26c459c"
+  },
+  "uname": "alfnsrcld",
+  "opponent": "Zander",
+  "score": "9-11",
+  "result": "Loss",
+  "date": {
+    "$date": "2026-12-02T00:00:00.000Z"
+  },
+  "__v": 0
+}]

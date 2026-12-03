@@ -84,26 +84,9 @@ Read Stats - Users can view their stats and the stats of other users that were p
 Delete Stats - Users can remove stats from their profile.
 
 
-npm init
-
-npm install supervisor -g
-
-npm install dotenv
-
-npm install express --save
-
-npm install hbs
-
-npm install body-parser
-
-npm install mongodb
-
-npm install mongoose
-
-
-or just do npm install
-
-npx supervisor server.js
+npm install
+node populateDB.js
+node server.js
 
 1. Install dependencies
 
@@ -116,6 +99,12 @@ npx supervisor server.js
 
 3. Run MongoDB
 
-4. Start the server
+4. Populate the database
+
+	node populateDB.js
+
+	Accesses json files stored in populate
+
+5. Start the server
 
 	npx supervisor server.js

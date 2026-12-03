@@ -1,0 +1,153 @@
+[
+  {
+    "name": "DLSU Pickleball Courts",
+    "location": "laguna",
+    "specLocation": "Biñan, Laguna",
+    "type": "covered",
+    "badge": "Covered • 3 Courts",
+    "description": "DLSU convertible covered courts",
+    "address": "De La Salle University - Laguna Campus, Brgy. Malamig, Biñan, Laguna",
+    "image": "/img/courts/DLSUPickleballCourt.jpg"
+  },
+  {
+    "name": "Court Zero",
+    "location": "laguna",
+    "specLocation": "Santa Rosa, Laguna",
+    "type": "indoor",
+    "badge": "Indoor • 6 Courts",
+    "description": "Indoor pickleball courts with cafe",
+    "address": "Building 26, Daystar Industrial Park, Santa Rosa, Laguna",
+    "image": "/img/courts/CourtZeroPickleballCourt.jpg"
+  },
+  {
+    "name": "Dink Central PH",
+    "location": "cavite",
+    "specLocation": "Silang, Cavite",
+    "type": "indoor",
+    "badge": "Indoor • 6 Courts",
+    "description": "Big indoor pickleball idk",
+    "address": "Barangay CW 1 Taifini, Silang, 4114 Cavite",
+    "image": "/img/courts/DinkCentralPickleballCourt.jpg"
+  },
+  {
+    "name": "ALPHA & OMEGA PICKLEBALL",
+    "location": "laguna",
+    "specLocation": "Biñan, Laguna",
+    "type": "indoor",
+    "badge": "Indoor • 5 Courts",
+    "description": "Indoor pickleball courts with free to use high-angle cameras",
+    "address": "Warehouse 2401, Warehouse Corporate Park, Santo Tomas Rd, Santo Tomas, Biñan, 4024 Laguna",
+    "image": "/img/courts/AlphaPickleballCourt.jpg"
+  },
+  {
+    "name": "Serve and Rally",
+    "location": "laguna",
+    "specLocation": "San Pedro, Laguna",
+    "type": "outdoor",
+    "badge": "Outdoor • 2 Courts",
+    "description": "Outdoor Pickleball Courts",
+    "address": "141 San Vicente Rd, San Vicente, San Pedro, 4023 Laguna",
+    "image": "/img/courts/ServeAndRally.jpg"
+  },
+  {
+    "name": "The Dink Yard",
+    "location": "laguna",
+    "specLocation": "Cabuyao, Laguna",
+    "type": "indoor",
+    "badge": "Indoor • 4 Courts",
+    "description": "Wide pickleball courts",
+    "address": "74F9+JRV, Cabuyao City, Laguna",
+    "image": "/img/courts/TheDinkYard.jpg"
+  },
+  {
+    "name": "Deep End Pickle Court",
+    "location": "laguna",
+    "specLocation": "Biñan, Laguna",
+    "type": "outdoor",
+    "badge": "Outdoor • 1 Court",
+    "description": "Outdoor Pickleball Courts",
+    "address": "8358+66X, Santo Tomas, Calabuso, Biñan, Laguna",
+    "image": "/img/courts/DeepEndPickleCourt.jpg"
+  },
+
+  {
+    "name": "The Pickle Spot Makati",
+    "location": "makati",
+    "specLocation": "Makati, Metro Manila",
+    "type": "covered",
+    "badge": "Covered • 2 Courts",
+    "description": "2 covered pickleball courts",
+    "address": "2492 Pasong Tirad, Makati City, 1204 Metro Manila",
+    "image": "/img/courts/ThePickleSpotMakati.jpg"
+  },
+  {
+    "name": "The Pickle Grounds - Makati",
+    "location": "makati",
+    "specLocation": "Makati, Metro Manila",
+    "type": "indoor",
+    "badge": "Indoor • 2 Courts",
+    "description": "Two indoor pickleball courts in Makati.",
+    "address": "3005 H. Santos, Makati City, Metro Manila",
+    "image": "/img/courts/ThePickleGrounds.jpg"
+  },
+  {
+    "name": "Baseline Pickleball Club",
+    "location": "taguig",
+    "specLocation": "Taguig, Metro Manila",
+    "type": "indoor",
+    "badge": "Indoor • 4 Courts",
+    "description": "Indoor facility with 4 courts, open play, and coaching.",
+    "address": "G3GJ+QRG, Santa Ana, Taguig, Metro Manila",
+    "image": "/img/courts/BaselinePickleballClub.jpg"
+  },
+  {
+    "name": "PICKLEHOLIC TAGUIG",
+    "location": "taguig",
+    "specLocation": "Taguig, Metro Manila",
+    "type": "indoor",
+    "badge": "Indoor • 3 Courts",
+    "description": "24-hour spot with 3 courts and optional picklecam recordings.",
+    "address": "G3MC+6XM, Ususan, Taguig, Metro Manila",
+    "image": "/img/courts/PickleholicTaguig.jpg"
+  },
+  {
+    "name": "Smash or Pass Pickleball Court",
+    "location": "quezon",
+    "specLocation": "Quezon City, Metro Manila",
+    "type": "indoor",
+    "badge": "Indoor • 8 Courts",
+    "description": "8 courts with organized open-play rotations and large parking capacity, ideal for late-night games.",
+    "address": "64 Mendez Rdm Quezon City, 1106 Metro Manila",
+    "image": "/img/courts/SmashOrPassPickleballCourt.jpg"
+  },
+  {
+    "name": "RE:PLAY by Smash Plus",
+    "location": "quezon",
+    "specLocation": "Quezon City, Metro Manila",
+    "type": "indoor",
+    "badge": "Indoor • 6 Courts",
+    "description": "Quality pickleball couts with plenty of parking spaces.",
+    "address": "1619 Gregorio Araneta Ave, Quezon City, 1115 Metro Manila",
+    "image": "/img/courts/Replay.jpg"
+  },
+  {
+    "name": "Vanda Pickleball",
+    "location": "manila",
+    "specLocation": "Manila, Metro Manila",
+    "type": "indoor",
+    "badge": "Indoor • 5 Courts",
+    "description": "The new standard experience in Manila.",
+    "address": "Center Warehouse District, 650 Jesus Ext, Pandacan, Manila, 1011 Metro Manila",
+    "image": "/img/courts/VandaPickleball.jpg"
+  },
+  {
+    "name": "PADDLEMATES Adriatico Square",
+    "location": "manila",
+    "specLocation": "Manila, Metro Manila",
+    "type": "indoor",
+    "badge": "Indoor • 2 Courts",
+    "description": "Air-conditioned indoor pickleball courts with modern amenities.",
+    "address": "Adriatico square, M Adriatico, cor Gen. Malvar St, Manila, 1004 Metro Manila",
+    "image": "/img/courts/Paddlemates.jpg"
+  }
+]
