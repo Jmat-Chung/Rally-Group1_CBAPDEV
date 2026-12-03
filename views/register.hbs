@@ -49,10 +49,6 @@
                     Register to access your practice logs, personalized lessons, and community feed.
                 </p>
 
-                {{#if error}}
-                <p style="color: #e63946; font-weight: 600; margin-bottom: 12px;">{{error}}</p>
-                {{/if}}
-
                 <!-- start of form-->
 
                 <form class="login-form" id="reg-form" action="/register" method="POST">
@@ -62,6 +58,7 @@
                         <div class="input-wrapper">
                             <input type="email" id="email" name="email" class="text-input" placeholder="Enter your email" required />
                         </div>
+                        <p id="emailError" class="form-error">{{emailError}}</p>
                     </div>
 
                     <!-- password + confirm password -->
@@ -71,6 +68,7 @@
                             <div class="input-wrapper">
                                 <input type="password" id="password" name="password" class="text-input" placeholder="Enter your password" required />
                             </div>
+                            <p id="passwordError" class="form-error">{{passwordError}}</p>
                         </div>
 
                         <div class="form-group">
@@ -78,6 +76,7 @@
                             <div class="input-wrapper">
                                 <input type="password" id="cpassword" name="cpassword" class="text-input" placeholder="Confirm Password" required />
                             </div>
+                            <p id="cpasswordError" class="form-error">{{cpasswordError}}</p>
                         </div>
                     </div>
 
@@ -88,6 +87,7 @@
                             <div class="input-wrapper">
                                 <input type="text" id="fName" name="fName" class="text-input" placeholder="First Name" required />
                             </div>
+                            <p id="fNameError" class="form-error">{{fNameError}}</p>
                         </div>
 
                         <div class="form-group">
@@ -95,6 +95,7 @@
                             <div class="input-wrapper">
                                 <input type="text" id="lName" name="lName" class="text-input" placeholder="Last Name" required />
                             </div>
+                            <p id="lNameError" class="form-error">{{lNameError}}</p>
                         </div>
                     </div>
 
@@ -104,6 +105,7 @@
                         <div class="input-wrapper">
                             <input type="date" id="birthday" name="birthday" class="text-input" required />
                         </div>
+                        <p id="birthdayError" class="form-error">{{birthdayError}}</p>
                     </div>
 
                     <!-- username solo -->
@@ -112,6 +114,7 @@
                         <div class="input-wrapper">
                             <input type="text" id="username" name="username" class="text-input" placeholder="Username" required />
                         </div>
+                        <p id="usernameError" class="form-error">{{usernameError}}</p>
                     </div>
 
                     <button type="submit" class="submit-btn" id="reg-btn">

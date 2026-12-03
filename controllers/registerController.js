@@ -1,6 +1,7 @@
 const bcrypt = require('bcrypt');
 const db = require('../models/db.js');
 const User = require('../models/userModel.js');
+const { validationResult } = require('express-validator');
 
 const saltRounds = 10;
 
@@ -26,6 +27,22 @@ const registerController = {
     */
 
 	postRegister: async function (request, response) {
+
+		// Check if there are validation errors
+		var errors = validationResult(request);
+
+		if (!errors.isEmpty()) {
+			errors = errors.errors;
+
+			var details = {};
+
+			for (var i = 0; i < errors.length; i++) {
+				details[errors[i].path + 'Error'] = errors[i].msg;
+			}
+
+			return response.render('register', details);
+		}
+
 		var email = request.body.email.trim();
 		var pw = request.body.password;
 		var cpw = request.body.cpassword;
@@ -36,21 +53,21 @@ const registerController = {
 		var accountType = request.body.accountType || 'player';
 
 		// Check if password and confirm password match
-		if (pw !== cpw) {
+		/*if (pw !== cpw) {
 			return response.render('register.hbs', { error: 'Passwords do not match.' });
-		}
+		}*/
 
 		try {
 			// Check if email already exists
 			const existingEmail = await db.findOne('users', { email: email });
 			if (existingEmail) {
-				return response.render('register.hbs', { error: 'Email is already registered.' });
+				return response.render('register', { emailError: 'Email is already registered.' });
 			}
 
 			// Check if username already exists
 			const existingUsername = await db.findOne('users', { uname: uname });
 			if (existingUsername) {
-				return response.render('register.hbs', { error: 'Username is already taken.' });
+				return response.render('register', { usernameError: 'Username is already taken.' });
 			}
 
 			const hashedPw = await bcrypt.hash(pw, saltRounds);

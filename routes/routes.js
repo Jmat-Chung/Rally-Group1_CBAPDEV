@@ -1,5 +1,7 @@
 const express = require('express');
 
+const validation = require('../helpers/validate.js');
+
 //const controller = require('../controllers/controller.js');
 //const rallyController = require('../controllers/rallyController.js');
 const loginController = require('../controllers/loginController.js');
@@ -30,7 +32,7 @@ app.get('/password', loginController.getPassword);
 app.post('/password', loginController.postPassword);
 
 app.get('/register', registerController.getRegister);
-app.post('/register', registerController.postRegister);
+app.post('/register', validation.registerValidation(), registerController.postRegister);
 
 app.get('/success', successController.getIndex);
 
@@ -97,6 +99,5 @@ app.post('/posts/:postID/share', postController.sharePost);
 app.post('/posts/:postID/comments', postController.addComment);
 app.put('/comments/:commentID', postController.editComment);
 app.delete('/comments/:commentID', postController.deleteComment);
-
 
 module.exports = app;

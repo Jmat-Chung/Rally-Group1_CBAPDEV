@@ -346,3 +346,11 @@ body {
     .signup-link:hover {
         text-decoration: underline;
     }
+
+.form-error {
+    color: #e63946;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 5px;
+    margin-bottom: 0;
+}
