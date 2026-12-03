@@ -228,6 +228,7 @@ $(document).ready(function () {
     });
 
     $('#birthday').on('input change', function () {
+        console.log('Birthday changed:', $('#birthday').val());
         validateField($('#birthday'), 'Birthday', $('#birthdayError'));
     });
 
