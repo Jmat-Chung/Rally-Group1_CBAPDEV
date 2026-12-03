@@ -57,8 +57,8 @@
                         <label for="email" class="input-label">Email Address</label>
                         <div class="input-wrapper">
                             <input type="email" id="email" name="email" class="text-input" placeholder="Enter your email" required />
+                            <p id="emailError" class="form-error">{{emailError}}</p>
                         </div>
-                        <p id="emailError" class="form-error">{{emailError}}</p>
                     </div>
 
                     <!-- password + confirm password -->
@@ -67,16 +67,16 @@
                             <label for="password" class="input-label">Password</label>
                             <div class="input-wrapper">
                                 <input type="password" id="password" name="password" class="text-input" placeholder="Enter your password" required />
+                                <p id="passwordError" class="form-error">{{passwordError}}</p>
                             </div>
-                            <p id="passwordError" class="form-error">{{passwordError}}</p>
                         </div>
 
                         <div class="form-group">
                             <label for="cpassword" class="input-label">Confirm Password</label>
                             <div class="input-wrapper">
                                 <input type="password" id="cpassword" name="cpassword" class="text-input" placeholder="Confirm Password" required />
+                                <p id="cpasswordError" class="form-error">{{cpasswordError}}</p>
                             </div>
-                            <p id="cpasswordError" class="form-error">{{cpasswordError}}</p>
                         </div>
                     </div>
 
@@ -86,16 +86,16 @@
                             <label for="fName" class="input-label">First Name</label>
                             <div class="input-wrapper">
                                 <input type="text" id="fName" name="fName" class="text-input" placeholder="First Name" required />
+                                <p id="fNameError" class="form-error">{{fNameError}}</p>
                             </div>
-                            <p id="fNameError" class="form-error">{{fNameError}}</p>
                         </div>
 
                         <div class="form-group">
                             <label for="lName" class="input-label">Last Name</label>
                             <div class="input-wrapper">
                                 <input type="text" id="lName" name="lName" class="text-input" placeholder="Last Name" required />
-                            </div>
-                            <p id="lNameError" class="form-error">{{lNameError}}</p>
+                                <p id="lNameError" class="form-error">{{lNameError}}</p>
+                            </div> 
                         </div>
                     </div>
 
@@ -104,8 +104,8 @@
                         <label for="birthday" class="input-label">Birthday</label>
                         <div class="input-wrapper">
                             <input type="date" id="birthday" name="birthday" class="text-input" required />
+                            <p id="birthdayError" class="form-error">{{birthdayError}}</p>
                         </div>
-                        <p id="birthdayError" class="form-error">{{birthdayError}}</p>
                     </div>
 
                     <!-- username solo -->
@@ -113,8 +113,8 @@
                         <label for="username" class="input-label">Username</label>
                         <div class="input-wrapper">
                             <input type="text" id="username" name="username" class="text-input" placeholder="Username" required />
+                            <p id="usernameError" class="form-error">{{usernameError}}</p>
                         </div>
-                        <p id="usernameError" class="form-error">{{usernameError}}</p>
                     </div>
 
                     <button type="submit" class="submit-btn" id="reg-btn">
