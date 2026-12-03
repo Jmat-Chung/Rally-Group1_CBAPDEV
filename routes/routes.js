@@ -1,6 +1,6 @@
 const express = require('express');
 
-const validation = require('../helpers/validate.js');
+const validation = require('../helpers/validation.js');
 
 //const controller = require('../controllers/controller.js');
 //const rallyController = require('../controllers/rallyController.js');
