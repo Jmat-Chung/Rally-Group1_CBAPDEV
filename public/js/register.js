@@ -98,35 +98,35 @@ $(document).ready(function () {
         return validEmail;
     }
 
-    function isValidEmail(field) {
+    function isValidUsername(field) {
 
-        var validEmail = false;
+        var validUsername = false;
 
-        var email = validator.trim($('#email').val());
+        var username = validator.trim($('#username').val());
 
-        if (validator.isEmpty(email)) {
-            if (field.is($('#email')))
-                $('#emailError').text('Email should not be empty.');
+        if (validator.isEmpty(username)) {
+            if (field.is($('#username')))
+                $('#usernameError').text('Username should not be empty.');
 
             return false;
         }
 
-        var isValidFormat = validator.isEmail(email);
+        var isValidLength = validator.isLength(username, { min: 3, max: 20 });
 
-        if (isValidFormat) {
+        if (isValidLength) {
 
-            if (field.is($('#email')))
-                $('#emailError').text('');
+            if (field.is($('#username')))
+                $('#usernameError').text('');
 
-            validEmail = true;
+            validUsername = true;
         }
         else {
 
-            if (field.is($('#email')))
-                $('#emailError').text('Please enter a valid email address.');
+            if (field.is($('#username')))
+                $('#usernameError').text('Username must be between 3 and 20 characters.');
         }
 
-        return validEmail;
+        return validUsername;
     }
 
     function isValidBirthday(field) {
