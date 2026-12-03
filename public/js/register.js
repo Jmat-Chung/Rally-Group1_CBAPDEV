@@ -227,7 +227,7 @@ $(document).ready(function () {
         validateField($('#cpassword'), 'Confirm password', $('#cpasswordError'));
     });
 
-    $('#birthday').keyup(function () {
+    $('#birthday').on('input change', function () {
         validateField($('#birthday'), 'Birthday', $('#birthdayError'));
     });
 
@@ -235,9 +235,6 @@ $(document).ready(function () {
         validateField($('#username'), 'Username', $('#usernameError'));
     });
 
-    $('#birthday').change(function () {
-        validateField($('#birthday'), 'Birthday', $('#birthdayError'));
-    });
 
     $('#reg-form').submit(function (event) {
         if (!isFilled() ||
