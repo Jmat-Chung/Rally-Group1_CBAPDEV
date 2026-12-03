@@ -142,9 +142,10 @@ $(document).ready(function () {
             return false;
         }
 
-        if (validator.isDate(birthday, { format: 'YYYY-MM-DD' })) {
+        var birthDate = new Date(birthday + 'T00:00:00');
 
-            var birthDate = new Date(birthday + 'T00:00:00');
+        if (!isNaN(birthDate.getTime())) {
+
             var today = new Date();
 
             var age = today.getFullYear() - birthDate.getFullYear();
