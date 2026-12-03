@@ -49,7 +49,7 @@ const registerController = {
 		var fName = request.body.fName.trim();
 		var lName = request.body.lName.trim();
 		var bday = request.body.birthday;
-		var uname = request.body.username.trim();
+		var uname = request.body.username.trim().toLowerCase();
 		var accountType = request.body.accountType || 'player';
 
 		// Check if password and confirm password match

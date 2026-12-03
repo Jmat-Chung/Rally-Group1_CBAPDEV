@@ -23,7 +23,25 @@ const validation = {
 
             check('birthday', 'Please enter a valid birthday.')
                 .notEmpty()
-                .isISO8601(),
+                .isISO8601()
+                .custom((value) => {
+                    const birthDate = new Date(value);
+                    const today = new Date();
+
+                    let age = today.getFullYear() - birthDate.getFullYear();
+
+                    const monthDifference = today.getMonth() - birthDate.getMonth();
+
+                    if (
+                        monthDifference < 0 ||
+                        (monthDifference === 0 && today.getDate() < birthDate.getDate())
+                    ) {
+                        age--;
+                    }
+
+                    return age >= 13;
+                })
+                .withMessage('You must be at least 13 years old to register.'),
 
             check('username', 'Username should contain 3 to 20 characters.')
                 .isLength({ min: 3, max: 20 })
