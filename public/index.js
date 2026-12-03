@@ -477,7 +477,7 @@ $(document).ready(function() {
         }
     });
 
-    $("#reg-form").on("click", "#reg-btn", function (event) {
+    /*$("#reg-form").on("click", "#reg-btn", function (event) {
         const email = $("#email").val().trim();
         const password = $("#password").val().trim();
         const cpassword = $("#cpassword").val().trim();
@@ -495,7 +495,7 @@ $(document).ready(function() {
             showNotif("Passwords do not match.", "error");
             return;
         }
-    });
+    });*/
 
     $(".settings-popup").on("click", "#edit-profile", function (event) {
         event.preventDefault();
