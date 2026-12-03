@@ -71,7 +71,7 @@ async function populateDB() {
         await mongoose.connect(MONGO_URI);
         console.log('Connected to MongoDB:', MONGO_URI);
 
-        // 1. Clear existing collections in dependency-safe order
+        // remove old data (if any)
         await Promise.all([
             Message.deleteMany({}),
             Convo.deleteMany({}),
@@ -86,7 +86,9 @@ async function populateDB() {
         await ensureCourtIDIndexClean();
         console.log('Cleared existing collections.');
 
-        // 2. Seed Users (users.json)
+        // load new data
+
+        // users
         const usersData = readJSON('users.json');
         const insertedUsers = await User.insertMany(usersData);
         console.log(`Inserted ${insertedUsers.length} users.`);
@@ -101,7 +103,7 @@ async function populateDB() {
         const resolveUser = (ref) => userLookup.get(ref) || fallbackUserId;
         const fallbackUname = insertedUsers[0]?.uname || insertedUsers[0]?.username || 'player1';
 
-        // 3. Seed Courts (courts.json)
+        // courts
         const courtsData = readJSON('courts.json');
         const preparedCourts = courtsData.map((court, idx) => ({
             ...court,
@@ -110,7 +112,7 @@ async function populateDB() {
         const insertedCourts = await Court.insertMany(preparedCourts);
         console.log(`Inserted ${insertedCourts.length} courts.`);
 
-        // 4. Seed Communities (communities.json)
+        // communities
         const communitiesData = readJSON('communities.json');
         const preparedCommunities = communitiesData.map((community) => ({
             ...community,
@@ -124,7 +126,7 @@ async function populateDB() {
         const insertedCommunities = await Community.insertMany(preparedCommunities);
         console.log(`Inserted ${insertedCommunities.length} communities.`);
 
-        // 5. Seed Posts (posts.json)
+        // posts
         const postsData = readJSON('posts.json');
         const preparedPosts = postsData.map((post) => ({
             ...post,
@@ -135,7 +137,7 @@ async function populateDB() {
         const insertedPosts = await Post.insertMany(preparedPosts);
         console.log(`Inserted ${insertedPosts.length} posts.`);
 
-        // 6. Seed Comments (comments.json)
+        // comments
         const commentsData = readJSON('comments.json');
         const preparedComments = commentsData
             .map((comment, idx) => ({
@@ -151,7 +153,7 @@ async function populateDB() {
         const insertedComments = await Comment.insertMany(preparedComments);
         console.log(`Inserted ${insertedComments.length} comments.`);
 
-        // 7. Seed Conversations (convos.json)
+        // convos
         const convosData = readJSON('convos.json');
         const preparedConvos = convosData.map((convo) => ({
             ...convo,
@@ -162,7 +164,7 @@ async function populateDB() {
         const insertedConvos = await Convo.insertMany(preparedConvos);
         console.log(`Inserted ${insertedConvos.length} conversations.`);
 
-        // 8. Seed Messages (messages.json)
+        // messages
         const messagesData = readJSON('messages.json');
         const preparedMessages = messagesData
             .map((msg, idx) => ({
@@ -178,7 +180,7 @@ async function populateDB() {
         const insertedMessages = await Message.insertMany(preparedMessages);
         console.log(`Inserted ${insertedMessages.length} messages.`);
 
-        // 9. Seed Matches (matches.json)
+        // matches
         const matchesData = readJSON('matches.json');
         const preparedMatches = matchesData.map((match) => ({
             ...(match._id ? { _id: match._id } : {}),
@@ -191,7 +193,7 @@ async function populateDB() {
         const insertedMatches = await Match.insertMany(preparedMatches);
         console.log(`Inserted ${insertedMatches.length} matches.`);
 
-        // 10. Seed Practices (practices.json)
+        // practices
         const practicesData = readJSON('practices.json');
         const preparedPractices = practicesData.map((practice) => ({
             ...(practice._id ? { _id: practice._id } : {}),
