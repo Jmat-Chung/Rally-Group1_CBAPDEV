@@ -135,9 +135,16 @@ $(document).ready(function () {
 
         var birthday = validator.trim($('#birthday').val());
 
+        if (validator.isEmpty(birthday)) {
+            if (field.is($('#birthday')))
+                $('#birthdayError').text('Birthday should not be empty.');
+
+            return false;
+        }
+
         if (validator.isDate(birthday, { format: 'YYYY-MM-DD' })) {
 
-            var birthDate = new Date(birthday);
+            var birthDate = new Date(birthday + 'T00:00:00');
             var today = new Date();
 
             var age = today.getFullYear() - birthDate.getFullYear();
