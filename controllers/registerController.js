@@ -29,10 +29,10 @@ const registerController = {
 	postRegister: async function (request, response) {
 
 		// Check if there are validation errors
-		var errors = validationResult(request);
+		var result = validationResult(request);
 
-		if (!errors.isEmpty()) {
-			errors = errors.errors;
+		if (!result.isEmpty()) {
+			var errors = result.array();
 
 			var details = {};
 
