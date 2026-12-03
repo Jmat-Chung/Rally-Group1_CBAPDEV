@@ -230,7 +230,9 @@ body {
 .input-wrapper {
     position: relative;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
 }
 
 .input-icon {
@@ -350,7 +352,7 @@ body {
 .form-error {
     color: #e63946;
     font-size: 12px;
-    font-weight: 600;
-    margin-top: 5px;
-    margin-bottom: 0;
+    margin: 5px 0 0;
+    width: 100%;
+    text-align: left;
 }
