@@ -79,7 +79,7 @@ const searchController = {
 				uname: currentUname,
 				fName: currentUser.fName,
 				lName: currentUser.lName,
-				pfp: currentUser.pfp;
+				pfp: currentUser.pfp,
 				players: playersWithStatus,
 				coaches: coachesWithStatus,
 				incomingRequests: incomingRequests,
