@@ -73,6 +73,11 @@
 
                     <div class="cover-photo">
                         <img src="{{coverPhoto}}" alt="Profile Cover Photo">
+                        <input type="file" id="coverInput" accept="image/*" hidden>
+                        <div class="cover-actions">
+                            <button type="button" id="changeCoverBtn" class="edit-profile">Change Banner</button>
+                            <button type="button" id="deleteCoverBtn" class="share-profile">Remove Banner</button>
+                        </div>
                     </div>
 
                     <div class="profile-info">

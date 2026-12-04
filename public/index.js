@@ -1320,6 +1320,27 @@ $(document).ready(function() {
         });
     });
 
+    $(document).on("click", ".join-comm-btn", function () {
+        const button = $(this);
+        const communityID = button.attr("data-comm-id");
+
+        if (!communityID || button.prop("disabled")) return;
+        button.prop("disabled", true);
+
+        $.post("/community/join", { communityID: communityID }, function (data, status) {
+            if (status == "success") {
+                button.text("Requested")
+                    .removeClass("btn-primary join-comm-btn")
+                    .addClass("btn-secondary")
+                    .prop("disabled", true);
+                showNotif("Join request sent!", "success");
+            } else {
+                button.prop("disabled", false);
+                showNotif("Failed to send join request.", "error");
+            }
+        });
+    });
+
     $(document).on("click", ".profile-btn", function() {
         const button = $(this);
         const viewProfileUname = button.attr("data-uname");

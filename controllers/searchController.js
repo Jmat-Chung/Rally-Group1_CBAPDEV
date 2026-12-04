@@ -71,6 +71,10 @@ const searchController = {
 					? community.members.some(member => member.uname === currentUname)
 					: false;
 
+				community.hasRequested = community.joinRequests
+					? community.joinRequests.some(req => req.uname === currentUname)
+					: false;
+
 				community.isAdmin = community.admin === currentUname;
 
 				return community;

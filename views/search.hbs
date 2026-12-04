@@ -200,7 +200,11 @@
                                             {{#if isMember}}
                                             <button class="btn-secondary" disabled>Joined</button>
                                             {{else}}
-                                            <button class="btn-primary">Join Group</button>
+                                            {{#if hasRequested}}
+                                            <button class="btn-secondary" disabled>Requested</button>
+                                            {{else}}
+                                            <button type="button" class="btn-primary join-comm-btn" data-comm-id="{{communityID}}">Join Group</button>
+                                            {{/if}}
                                             {{/if}}
                                             {{/if}}
                                         </div>
