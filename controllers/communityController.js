@@ -68,7 +68,7 @@ const communityController = {
 
             // get info of community when selected
             if (targetCommunityID) {
-                let foundComm = await Community.findOne({ communityID: targetCommunityID }).populate('posts');
+                let foundComm = await Community.findOne({ communityID: targetCommunityID }).populate('posts').lean();
                 if (foundComm) {
                     let memberEntry = (foundComm.members || []).find(m => m.uname === currentUname);
                     let isMember = !!memberEntry || (foundComm.admin === currentUname);
@@ -139,6 +139,8 @@ const communityController = {
                 lName: currentUser.lName,
                 pfp: currentUser.pfp || '/img/pfps/jmat.jpg'
             };
+
+            console.log("Members:", activeCommunity?.membersList); //debug
 
             // load the page with all these stuff
             return response.render('community', {

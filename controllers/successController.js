@@ -45,14 +45,26 @@ const successController = {
                     commMap[c.communityID] = c;
                 }
 
+                const allowedAuthors = [
+                    uname,
+                    ...(user.friends || [])
+                ];
+
                 const rawPosts = await Post.find({
                     isDraft: { $ne: true },
                     isDeleted: { $ne: true },
                     $or: [
-                        { community: { $exists: false } },
-                        { community: null },
-                        { community: "" },
-                        { community: { $in: joinedCommIds } }
+                        {
+                            uname: { $in: allowedAuthors },
+                            $or: [
+                                { community: { $exists: false } },
+                                { community: null },
+                                { community: "" }
+                            ]
+                        },
+                        {
+                            community: { $in: joinedCommIds }
+                        }
                     ]
                 }).sort({ postTime: -1 }).lean();
 

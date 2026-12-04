@@ -3,6 +3,7 @@ const Convo = require('../models/convoModel.js');
 const Court = require('../models/courtModel.js');
 const Message = require('../models/messageModel.js');
 const postController = require('./postController.js');
+const User = require('../models/userModel.js');
 
 const searchController = {
 
@@ -72,6 +73,9 @@ const searchController = {
 					: false;
 
 				community.isAdmin = community.admin === currentUname;
+
+				community.hasRequested = (community.joinRequests || [])
+				.some(r => r.uname === currentUname);
 
 				return community;
 			});
@@ -157,7 +161,12 @@ const searchController = {
 		var requesterUname = request.body.requesterUname;
 
 		try {
-			await db.updateOne('users', { uname: currentUname  }, { $pull: { requestReceived: requesterUname }, $addToSet: { friends: requesterUname } } );
+			const acceptedUser = await User.findOneAndUpdate({ uname: currentUname, requestReceived: requesterUname }, { $pull: { requestReceived: requesterUname }, $addToSet: { friends: requesterUname } }, { new: true });
+
+			if (!acceptedUser) {
+				return response.status(200).json({ success: true });
+			}
+
 			await db.updateOne('users', { uname: requesterUname  }, { $pull: { requestSent: currentUname }, $addToSet: { friends: currentUname } } );
 
 			let convo = await Convo.findOne({ users: { $all: [currentUname, requesterUname] } });

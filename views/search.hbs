@@ -200,7 +200,16 @@
                                             {{#if isMember}}
                                             <button class="btn-secondary" disabled>Joined</button>
                                             {{else}}
-                                            <button class="btn-primary">Join Group</button>
+                                            {{#if hasRequested}}
+                                            <button class="btn-secondary" disabled>
+                                                Request Pending
+                                            </button>
+                                            {{else}}
+                                            <form action="/community/join?uname={{../uname}}" method="POST">
+                                                <input type="hidden" name="communityID" value="{{communityID}}">
+                                                <button type="submit" class="btn-primary">Join Group</button>
+                                            </form>
+                                            {{/if}}
                                             {{/if}}
                                             {{/if}}
                                         </div>
