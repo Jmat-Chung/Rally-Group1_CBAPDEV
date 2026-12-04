@@ -1578,6 +1578,7 @@ $(document).ready(function() {
                 },
                 success: function() {
                     showNotif("Member removed successfully.", "success");
+                    location.reload();
                 },
                 error: function() {
                     showNotif("Failed to remove member.", "error");

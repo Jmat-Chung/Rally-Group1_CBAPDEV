@@ -413,21 +413,86 @@
   },
   "__v": 0
 },
-{
-  "_id": {
-    "$oid": "6b11ecfa4280b40b9bdc8594"
+  {
+    "_id": {
+      "$oid": "6b11ecfa4280b40b9bdc8594"
+    },
+    "uname": "legoat_coach",
+    "email": "coach@rally.com",
+    "pw": "asdf",
+    "fName": "Coach Goat",
+    "lName": "LeGoat",
+    "bday": "1991-06-24",
+    "accountType": "coach",
+    "bio": "The best coach on earth",
+    "favoriteShot": "Between the legs",
+    "location": "Manila, Metro Manila",
+    "playingLevel": "Advanced",
+    "playingStyle": "Professional",
+    "rating": "8.0"
   },
-  "uname": "legoat_coach",
-  "email": "coach@rally.com",
-  "pw": "asdf",
-  "fName": "Coach Goat",
-  "lName": "LeGoat",
-  "bday": "1991-06-24",
-  "accountType": "coach",
-  "bio": "The best coach on earth",
-  "favoriteShot": "Between the legs",
-  "location": "Manila, Metro Manila",
-  "playingLevel": "Advanced",
-  "playingStyle": "Professional",
-  "rating": "8.0"
-}]
+    {
+      "_id": { "$oid": "6b11ecfa4280b40b9bdc8595" },
+      "uname": "coach_smash",
+      "email": "smash@rally.com",
+      "pw": "asdf",
+      "fName": "Alex",
+      "lName": "Smash",
+      "bday": "1988-03-15",
+      "accountType": "coach",
+      "bio": "Helping players improve their power, timing, and consistency.",
+      "favoriteShot": "Power drive",
+      "location": "Quezon City, Metro Manila",
+      "playingLevel": "Advanced",
+      "playingStyle": "Aggressive",
+      "rating": "7.5"
+    },
+    {
+      "_id": { "$oid": "6b11ecfa4280b40b9bdc8596" },
+      "uname": "coach_dink",
+      "email": "dink@rally.com",
+      "pw": "asdf",
+      "fName": "Jamie",
+      "lName": "Dink",
+      "bday": "1993-09-21",
+      "accountType": "coach",
+      "bio": "Teaching players the importance of patience and smart shot placement.",
+      "favoriteShot": "Dink shot",
+      "location": "Makati, Metro Manila",
+      "playingLevel": "Advanced",
+      "playingStyle": "Strategic",
+      "rating": "7.2"
+    },
+    {
+      "_id": { "$oid": "6b11ecfa4280b40b9bdc8597" },
+      "uname": "coach_ace",
+      "email": "ace@rally.com",
+      "pw": "asdf",
+      "fName": "Taylor",
+      "lName": "Ace",
+      "bday": "1990-12-08",
+      "accountType": "coach",
+      "bio": "Focused on helping beginners build confidence and master the fundamentals.",
+      "favoriteShot": "Serve",
+      "location": "Pasig, Metro Manila",
+      "playingLevel": "Intermediate",
+      "playingStyle": "All-around",
+      "rating": "6.8"
+    },
+    {
+      "_id": { "$oid": "6b11ecfa4280b40b9bdc8598" },
+      "uname": "coach_volley",
+      "email": "volley@rally.com",
+      "pw": "asdf",
+      "fName": "Morgan",
+      "lName": "Volley",
+      "bday": "1987-05-19",
+      "accountType": "coach",
+      "bio": "Specializing in net play, volleys, and defensive positioning.",
+      "favoriteShot": "Volley",
+      "location": "Taguig, Metro Manila",
+      "playingLevel": "Advanced",
+      "playingStyle": "Defensive",
+      "rating": "7.8"
+    }
+  ]
