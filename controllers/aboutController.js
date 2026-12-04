@@ -7,7 +7,7 @@ const aboutController = {
     */
 
     getAbout: function (request, response) {
-        response.redirect('about');
+        response.render('about');
     }
 };
 
