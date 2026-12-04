@@ -5,19 +5,19 @@ const editProfileController = {
 	/*
         getEditProfile
             - loads editProfile
-			- allows the user to edit their profile information
+            - allows the user to edit their profile information
     */
 
 	getEditProfile: async function (request, response) {
 		var currentUname = request.session && request.session.uname;
 
-		if(!currentUname) {
+		if (!currentUname) {
 			return response.redirect('/login');
 		}
 
-		try{
+		try {
 			const user = await db.findOne('users', { uname: currentUname });
-			if(!user){
+			if (!user) {
 				return response.redirect('/login');
 			}
 			response.render('editProfile', {
@@ -36,49 +36,103 @@ const editProfileController = {
 			});
 		} catch (err) {
 			console.error('Error loading edit profile page:', err);
-            response.redirect('/profile');
+			response.redirect('/profile');
 		}
 	},
 
 	/*
         postEditProfile
             - applies the changes done by the user in their profile
-			- updates the user object in the database using uname
+            - cascades username changes across related collections in the database
     */
 
 	postEditProfile: async function (request, response) {
 		var currentUname = request.session && request.session.uname;
-		const { fName, lName, newUname, rating, pfp, bio, location, playingLevel, playingStyle, favoriteShot } = request.body;
+		const { fName, lName, newUname, rating, bio, location, playingLevel, playingStyle, favoriteShot } = request.body;
 
-		if(!currentUname) {
+		if (!currentUname) {
 			return response.redirect('/login');
 		}
 
-		try{
+		try {
 			const updatedUname = (newUname && newUname.trim()) || currentUname;
+			const isUnameChanged = updatedUname !== currentUname;
+
+			// new uname check if taken
+			if (isUnameChanged) {
+				const existingUser = await db.findOne('users', { uname: updatedUname });
+				if (existingUser) {
+					const user = await db.findOne('users', { uname: currentUname });
+					return response.render('editProfile', {
+						uname: user.uname,
+						fName: fName || user.fName,
+						lName: lName || user.lName,
+						rating: rating || '',
+						pfp: user.pfp || 'img/pfps/jmat.jpg',
+						bio: bio || '',
+						location: location || '',
+						isBeginner: playingLevel === 'Beginner',
+						isIntermediate: playingLevel === 'Intermediate',
+						isAdvanced: playingLevel === 'Advanced',
+						playingStyle: playingStyle || '',
+						favoriteShot: favoriteShot || '',
+						error: 'That username is already taken.'
+					});
+				}
+			}
+
+			// update profile stuff
 			await db.updateOne('users', { uname: currentUname }, {
-                $set: {
-                    fName: fName,
-                    lName: lName,
-                    uname: updatedUname,
-                    rating: rating,
-                    //pfp: pfp,
-                    bio: bio,
-                    location: location,
-                    playingLevel: playingLevel,
-                    playingStyle: playingStyle,
-                    favoriteShot: favoriteShot
-                }
-            });
+				$set: {
+					fName: fName,
+					lName: lName,
+					uname: updatedUname,
+					rating: rating,
+					bio: bio,
+					location: location,
+					playingLevel: playingLevel,
+					playingStyle: playingStyle,
+					favoriteShot: favoriteShot
+				}
+			});
 
+			// make sure when uname is changed, it reflects everything on db
+			if (isUnameChanged) {
+				await Promise.all([
+					db.updateMany('posts', { uname: currentUname }, { $set: { uname: updatedUname } }),
+					db.updateMany('posts', { sharedBy: currentUname }, { $set: { sharedBy: updatedUname } }),
+					db.updateMany('matches', { uname: currentUname }, { $set: { uname: updatedUname } }),
+					db.updateMany('practices', { uname: currentUname }, { $set: { uname: updatedUname } }),
+
+					db.updateMany('posts', { likes: currentUname }, { $set: { 'likes.$[elem]': updatedUname } }),
+					db.updateMany('posts', { 'comments.uname': currentUname }, { $set: { 'comments.$[elem].uname': updatedUname } }),
+
+					db.updateMany('messages', { senderID: currentUname }, { $set: { senderID: updatedUname } }),
+					db.updateMany('convos', { users: currentUname }, { $set: { 'users.$': updatedUname } }),
+
+					db.updateMany('communities', { admin: currentUname }, { $set: { admin: updatedUname } }),
+					db.updateMany('communities', { 'members.uname': currentUname }, { $set: { 'members.$.uname': updatedUname } }),
+					db.updateMany('communities', { pendingMembers: currentUname }, { $set: { 'pendingMembers.$': updatedUname } }),
+
+					db.updateMany('users', { friends: currentUname }, { $set: { 'friends.$': updatedUname } }),
+					db.updateMany('users', { requestSent: currentUname }, { $set: { 'requestSent.$': updatedUname } }),
+					db.updateMany('users', { requestReceived: currentUname }, { $set: { 'requestReceived.$': updatedUname } })
+				]);
+			}
+
+			// session also based on uname so change that
 			request.session.uname = updatedUname;
+			request.session.save(function (err) {
+				if (err) {
+					console.error('Session save error after username change:', err);
+				}
+				return response.redirect('/profile');
+			});
 
-            response.redirect('/profile');
 		} catch (err) {
 			console.error('Error updating profile:', err);
-            response.redirect('/profile');
+			response.redirect('/profile');
 		}
-	
 	}
 
 };
