@@ -73,9 +73,9 @@
                                    placeholder="Enter your email" />
 
                         </div>
-                        {{#if emailError}}
-                        <p class="form-error">{{emailError}}</p>
-                        {{/if}}
+                        <p id="emailError" class="form-error">
+                            {{emailError}}
+                        </p>
                     </div>
 
                     <div class="form-group">
@@ -91,9 +91,9 @@
                                    placeholder="Enter your password" />
 
                         </div>
-                        {{#if passwordError}}
-                        <p class="form-error">{{passwordError}}</p>
-                        {{/if}}
+                        <p id="passwordError" class="form-error">
+                            {{passwordError}}
+                        </p>
                     </div>
 
                     <button type="submit" class="submit-btn" id="login-btn">
