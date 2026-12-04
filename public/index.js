@@ -894,12 +894,13 @@ $(document).ready(function() {
         }
     }
 
-    async function submitPost() {
+    async function submitPost(saveAsDraft = false) {
         const postTitle = $("#postTitle").val().trim();
         const postCaption = $("#postContent").val().trim();
         const communityID = $(".post-create").attr("data-community-id") || null;
+        const editingDraftID = $(".post-create").attr("data-editing-post-id") || "";
 
-        if (!postTitle && !postCaption && !selectedPhoto && !selectedVideo) {
+        if (!postTitle && !postCaption && !selectedPhoto && !selectedVideo && !editingDraftID) {
             showNotif("Please write something or attach a photo/video.", "error");
             return;
         }
@@ -908,6 +909,28 @@ $(document).ready(function() {
             const photoData = await fileToDataURL(selectedPhoto);
             const videoData = await fileToDataURL(selectedVideo);
 
+            if (editingDraftID) {
+                $.post(
+                    "/index/" + encodeURIComponent(editingDraftID),
+                    {
+                        postTitle: postTitle,
+                        postCaption: postCaption,
+                        photoData: photoData || "",
+                        videoData: videoData || "",
+                        publishDraft: !saveAsDraft
+                    },
+                    function (data, status) {
+                        if (status == "success" && data.success) {
+                            showNotif(saveAsDraft ? "Draft updated!" : "Draft published!", "success");
+                            location.reload();
+                        } else {
+                            showNotif(data.message || "Failed to update draft.", "error");
+                        }
+                    }
+                );
+                return;
+            }
+
             $.post(
                 "/index",
                 {
@@ -915,11 +938,12 @@ $(document).ready(function() {
                     postTitle: postTitle,
                     postCaption: postCaption,
                     photoData: photoData || "",
-                    videoData: videoData || ""
+                    videoData: videoData || "",
+                    isDraft: saveAsDraft ? "true" : ""
                 },
                 function (data, status) {
                     if (status == "success" && data.success) {
-                        showNotif("Post created successfully!", "success");
+                        showNotif(saveAsDraft ? "Draft saved!" : "Post created successfully!", "success");
                         location.reload();
                     } else {
                         showNotif(data.message || "Failed to create post.", "error");
@@ -932,11 +956,79 @@ $(document).ready(function() {
         }
     }
 
-    $("#postRallyBtn").on("click", function() {
-        submitPost();
+    $("#postRallyBtn").on("click", function () {
+        submitPost(false);
     });
 
-    // DELETE POST
+    $("#saveDraftBtn").on("click", function () {
+        submitPost(true);
+    });
+
+    // Load draft into composer for editing
+    $(document).on("click", ".edit-draft-btn", function () {
+        const $post = $(this).closest(".post");
+        const postID = $post.attr("data-post-id");
+        const title = $post.find(".post-title").first().text().trim();
+        const caption = $post.find(".post-description").first().text().trim();
+
+        $(".post-create").attr("data-editing-post-id", postID);
+        $("#postTitle").val(title);
+        $("#postContent").val(caption);
+        $("#postRallyBtn").text("Publish Draft");
+
+        // Switch back to Posts tab where the composer lives
+        $(".profile-tabs a[data-tab='posts']").trigger("click");
+        $("#postContent").trigger("focus");
+        showNotif("Draft loaded into composer.", "info");
+    });
+
+    // Publish Draft Directly 
+    $(document).on("click", ".publish-draft-btn", function () {
+        const postID = $(this).closest(".post").attr("data-post-id");
+
+        $.post("/index/" + encodeURIComponent(postID), { publishDraft: "true" }, function (data, status) {
+            if (status == "success" && data.success) {
+                showNotif("Draft published!", "success");
+                location.reload();
+            } else {
+                showNotif(data.message || "Failed to publish draft.", "error");
+            }
+        });
+    });
+
+    // Restore Soft-deleted post
+    $(document).on("click", ".restore-post-btn", function () {
+        const postID = $(this).closest(".post").attr("data-post-id");
+
+        $.post("/index/" + encodeURIComponent(postID) + "/restore", {}, function (data, status) {
+            if (status == "success" && data.success) {
+                showNotif("Post restored!", "success");
+                location.reload();
+            } else {
+                showNotif(data.message || "Failed to restore post.", "error");
+            }
+        });
+    });
+
+    // Permanently Delete Post
+    $(document).on("click", ".perm-delete-post-btn", function () {
+        const postID = $(this).closest(".post").attr("data-post-id");
+
+        showDeleteConfirm(function (confirmed) {
+            if (!confirmed) return;
+
+            $.post("/index/delete/" + encodeURIComponent(postID) + "?permanent=true", {}, function (data, status) {
+                if (status == "success" && data.success) {
+                    showNotif("Post permanently deleted.", "success");
+                    location.reload();
+                } else {
+                    showNotif(data.message || "Failed to permanently delete post.", "error");
+                }
+            });
+        });
+    });
+
+    // Delete Post
     $(document).on("click", ".delete-post-btn", function() {
         const post = $(this).closest(".post");
         const postID = post.attr("data-post-id");
@@ -955,7 +1047,7 @@ $(document).ready(function() {
         });
     });
 
-    // EDIT POST (Update title, caption, add/replace media, or remove media/title)
+    // Edit Post (Update title, caption, add/replace media, or remove media/title)
     $(document).on("click", ".edit-post-btn", function () {
         const post = $(this).closest(".post");
         const postID = post.attr("data-post-id");

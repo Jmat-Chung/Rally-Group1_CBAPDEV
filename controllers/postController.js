@@ -148,6 +148,8 @@ const postController = {
             const photoPath = saveBase64Media(photoData, 'post_img');
             const videoPath = saveBase64Media(videoData, 'post_vid');
 
+            const isDraftFlag = Boolean(isDraft);
+
             const newPost = await Post.create({
                 uname: uname,
                 community: communityID || null,
@@ -157,12 +159,12 @@ const postController = {
                 video: videoPath,
                 likes: [],
                 sharesCount: 0,
-                isDraft: communityID ? false : Boolean(isDraft),
+                isDraft: isDraftFlag,
                 isDeleted: false,
                 postTime: new Date()
             });
 
-            if (communityID) {
+            if (communityID && !isDraftFlag) {
                 await Community.updateOne(
                     { communityID: communityID },
                     { $push: { posts: newPost._id } }
@@ -243,6 +245,12 @@ const postController = {
             if (publishDraft) {
                 post.isDraft = false;
                 post.postTime = new Date();
+                if (post.community) {
+                    await Community.updateOne(
+                        { communityID: post.community },
+                        { $addToSet: { posts: post._id } }
+                    );
+                }
             }
 
             await post.save();
@@ -311,6 +319,13 @@ const postController = {
 
             if (!post) {
                 return res.status(404).json({ success: false, message: 'Post not found.' });
+            }
+
+            if (post.community && !post.isDraft) {
+                await Community.updateOne(
+                    { communityID: post.community },
+                    { $addToSet: { posts: post._id } }
+                );
             }
 
             res.json({ success: true, post: post });

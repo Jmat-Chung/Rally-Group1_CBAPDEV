@@ -89,6 +89,53 @@
             color: #ffffff;
         }
 
+    .post-controls .edit-draft-btn,
+    .post-controls .publish-draft-btn,
+    .post-controls .restore-post-btn {
+        background-color: var(--color-primary);
+        color: #ffffff;
+        border: none;
+        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+        .post-controls .edit-draft-btn:hover,
+        .post-controls .publish-draft-btn:hover,
+        .post-controls .restore-post-btn:hover {
+            background-color: var(--color-primary-hover);
+        }
+
+    .post-controls .edit-draft-btn {
+        background-color: var(--color-primary-light);
+        color: var(--color-primary);
+    }
+
+        .post-controls .edit-draft-btn:hover {
+            background-color: #d1eadc;
+        }
+
+    .post-controls .perm-delete-post-btn {
+        background-color: #ef4444;
+        color: #ffffff;
+        border: none;
+        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+        .post-controls .perm-delete-post-btn:hover {
+            background-color: #dc2626;
+        }
+
+.is-hidden {
+    display: none;
+}
+
 
 .post-title {
     font-size: 15px;

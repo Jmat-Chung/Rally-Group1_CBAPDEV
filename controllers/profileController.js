@@ -30,19 +30,38 @@ const profileController = {
 
             try {
                 const allUserDocs = await Post.find({
-                    uname: username,
-                    $or: [
-                        { community: { $exists: false } },
-                        { community: null },
-                        { community: "" }
-                    ]
+                    uname: username
                 }).sort({ postTime: -1 }).lean();
 
-                const activeUserPosts = allUserDocs.filter(p => !p.isDraft && !p.isDeleted);
+                const activeUserPosts = allUserDocs.filter(
+                    p => !p.isDraft && !p.isDeleted && (!p.community || p.community === "")
+                );
                 userPosts = await postController.enrichPostsWithInteractions(activeUserPosts, username);
 
-                userDrafts = allUserDocs.filter(p => p.isDraft && !p.isDeleted);
-                deletedPosts = allUserDocs.filter(p => p.isDeleted);
+                const formatStamp = (d) => d ? new Date(d).toLocaleString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                    hour: 'numeric',
+                    minute: '2-digit'
+                }) : '';
+
+                userDrafts = allUserDocs
+                    .filter(p => p.isDraft && !p.isDeleted)
+                    .map(d => ({
+                        ...d,
+                        communityName: d.community || null,
+                        formattedTime: formatStamp(d.postTime)
+                    }));
+
+                deletedPosts = allUserDocs
+                    .filter(p => p.isDeleted)
+                    .map(d => ({
+                        ...d,
+                        communityName: d.community || null,
+                        formattedTime: formatStamp(d.postTime),
+                        formattedDeletedAt: formatStamp(d.deletedAt || d.postTime)
+                    }));
             } catch (postErr) {
                 console.error('Error loading user posts:', postErr);
             }
