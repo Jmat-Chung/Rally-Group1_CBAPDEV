@@ -97,6 +97,10 @@ app.post('/index/:postID', postController.editPost);
 app.post('/index/:postID/restore', postController.restorePost);
 app.post('/index/delete/:postID', postController.deletePost);
 
+// retrieve drafts and deleted posts
+app.get('/posts/drafts', postController.getDrafts);
+app.get('/posts/deleted', postController.getDeletedPosts);
+
 // likes, shares, and comments
 app.post('/posts/:postID/like', postController.toggleLike);
 app.post('/posts/:postID/share', postController.sharePost);

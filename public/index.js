@@ -1078,8 +1078,183 @@ $(document).ready(function() {
         }
     }
 
+    async function submitDraft(triggerBtn) {
+        const uname = getActiveUname(triggerBtn);
+        const postTitle = $("#postTitle").val().trim();
+        const postCaption = $("#postContent").val().trim();
+        const communityID = $(".post-create").attr("data-community-id") || null;
+
+        if (!uname) {
+            showNotif("Unable to identify logged-in user.", "error");
+            return;
+        }
+
+        if (communityID) {
+            showNotif("Drafts can only be saved as personal posts.", "error");
+            return;
+        }
+
+        if (!postTitle && !postCaption && !selectedPhoto && !selectedVideo) {
+            showNotif("Please write something or attach a photo/video.", "error");
+            return;
+        }
+
+        try {
+            const photoData = await fileToDataURL(selectedPhoto);
+            const videoData = await fileToDataURL(selectedVideo);
+
+            $.post(
+                "/index",
+                {
+                    uname: uname,
+                    postTitle: postTitle,
+                    postCaption: postCaption,
+                    photoData: photoData || "",
+                    videoData: videoData || "",
+                    isDraft: true
+                },
+                function (data, status) {
+                    if (status === "success" && data.success) {
+                        showNotif("Draft saved successfully!", "success");
+                        location.reload();
+                    } else {
+                        showNotif(data.message || "Failed to save draft.", "error");
+                    }
+                }
+            );
+        } catch (err) {
+            console.error(err);
+            showNotif("Error reading selected media file.", "error");
+        }
+    }
+
     $("#postRallyBtn").on("click", function() {
         submitPost(this);
+    });
+
+    $("#saveDraftBtn").on("click", function () {
+        submitDraft(this);
+    });
+
+    // LOAD DRAFTS ON THE PROFILE PAGE
+    function loadDrafts() {
+        const container = $("#draftsContainer");
+        const uname = container.attr("data-uname");
+
+        if (!uname) {
+            container.html("<p>Unable to identify user.</p>");
+            return;
+        }
+
+        container.html("<p>Loading drafts...</p>");
+
+        $.get("/posts/drafts", { uname: uname }, function (data) {
+            container.empty();
+
+            if (!Array.isArray(data) || data.length === 0) {
+                container.html("<p class='no-posts'>You have no saved drafts.</p>");
+                return;
+            }
+
+            data.forEach(function (draft) {
+                const post = $("<article>")
+                    .addClass("post post-card")
+                    .attr("data-post-id", draft.postID)
+                    .attr("data-photo", draft.photo || "")
+                    .attr("data-video", draft.video || "");
+
+                const author = $("<div>").addClass("post-author");
+                const header = $("<div>").addClass("post-header");
+
+                header.append(
+                    $("<img>")
+                        .attr("src", currentUser && currentUser.pfp ? currentUser.pfp : "/img/pfps/defaultpfp.jpg")
+                        .attr("alt", "Profile")
+                        .addClass("post-author-img")
+                );
+
+                const authorInfo = $("<div>");
+                authorInfo.append(
+                    $("<h4>").text(
+                        (currentUser ? currentUser.fName + " " + currentUser.lName : uname)
+                    ),
+                    $("<p>").text("Saved as draft")
+                );
+
+                header.append(authorInfo);
+                author.append(header);
+
+                const controls = $("<div>").addClass("post-controls");
+
+                controls.append(
+                    $("<button>")
+                        .attr("type", "button")
+                        .addClass("edit-post-btn")
+                        .text("Edit"),
+                    $("<button>")
+                        .attr("type", "button")
+                        .addClass("publish-draft-btn")
+                        .text("Publish"),
+                    $("<button>")
+                        .attr("type", "button")
+                        .addClass("delete-post-btn")
+                        .text("Delete")
+                );
+
+                author.append(controls);
+                post.append(author);
+
+                if (draft.postTitle) {
+                    post.append(
+                        $("<h4>").addClass("post-title").text(draft.postTitle)
+                    );
+                } else {
+                    post.append(
+                        $("<h4>").addClass("post-title").hide()
+                    );
+                }
+
+                if (draft.postCaption) {
+                    post.append(
+                        $("<p>").addClass("post-content post-description").text(draft.postCaption)
+                    );
+                } else {
+                    post.append(
+                        $("<p>").addClass("post-description").hide()
+                    );
+                }
+
+                const media = $("<div>").addClass("post-media-container");
+
+                if (draft.photo) {
+                    media.append(
+                        $("<img>")
+                            .attr("src", draft.photo)
+                            .attr("alt", "Post photo")
+                            .addClass("post-media-img")
+                    );
+                }
+
+                if (draft.video) {
+                    media.append(
+                        $("<video>")
+                            .attr("src", draft.video)
+                            .prop("controls", true)
+                            .addClass("post-media-video")
+                    );
+                }
+
+                post.append(media);
+                container.append(post);
+            });
+        }).fail(function () {
+            container.html("<p>Failed to load drafts. Please try again.</p>");
+        });
+    }
+
+    // Load drafts when the Drafts tab is opened
+    $(document).on("click", '[data-tab="drafts"]', function () {
+        loadDrafts();
     });
 
     // DELETE POST
@@ -1226,6 +1401,42 @@ $(document).ready(function() {
             descEl.show();
             mediaContainer.show();
             editBox.remove();
+        });
+    });
+
+    // PUBLISH A SAVED DRAFT
+    $(document).on("click", ".publish-draft-btn", function () {
+        const post = $(this).closest(".post");
+        const postID = post.attr("data-post-id");
+        const uname = getActiveUname();
+
+        if (!postID || !uname) {
+            showNotif("Unable to publish this draft.", "error");
+            return;
+        }
+
+        showConfirm(
+            "Are you sure you want to publish this draft?",
+            "Publish Draft"
+        ).then(function (confirmed) {
+            if (!confirmed) {
+                return;
+            }
+
+            $.post(
+                "/index/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname),
+                { publishDraft: true },
+                function (data) {
+                    if (data.success) {
+                        showNotif("Draft published successfully!", "success");
+                        loadDrafts();
+                    } else {
+                        showNotif(data.message || "Failed to publish draft.", "error");
+                    }
+                }
+            ).fail(function () {
+                showNotif("Failed to publish draft. Please try again.", "error");
+            });
         });
     });
 

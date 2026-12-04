@@ -523,3 +523,52 @@
     padding: 20px;
 }
 
+/* drafts */
+.post-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .post-controls button {
+        padding: 7px 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .post-controls .edit-post-btn {
+        background-color: var(--color-primary-light);
+        color: var(--color-primary);
+    }
+
+        .post-controls .edit-post-btn:hover {
+            background-color: #d1eadc;
+        }
+
+    .post-controls .publish-draft-btn {
+        background-color: var(--color-primary);
+        color: #ffffff;
+    }
+
+        .post-controls .publish-draft-btn:hover {
+            background-color: var(--color-primary-hover);
+        }
+
+    .post-controls .delete-post-btn {
+        background-color: #fee2e2;
+        color: #dc2626;
+    }
+
+        .post-controls .delete-post-btn:hover {
+            background-color: #fecaca;
+        }
+
+
+#draftsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}

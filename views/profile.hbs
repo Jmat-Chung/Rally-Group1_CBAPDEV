@@ -107,6 +107,8 @@
                 <a href="#posts" class="active" data-tab="posts">Posts</a>
                 <a href="#statistics" data-tab="statistics">Statistics</a>
                 <a href="#match-history" data-tab="match-history">Match History</a>
+                <a href="#drafts" data-tab="drafts">Drafts</a>
+                
             </nav>
 
             <section class="profile-tab-content active" id="posts-tab">
@@ -286,16 +288,16 @@
 
                                 <div class="post-interactions-bar">
                                     <button type="button" class="post-action-btn like-post-btn {{#if isLiked}}liked{{/if}}">
-                                         <span class="like-label">{{#if isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{likeCount}}</span>)
+                                        <span class="like-label">{{#if isLiked}}Liked{{else}}Like{{/if}}</span> (<span class="like-count">{{likeCount}}</span>)
                                     </button>
                                     <button type="button" class="post-action-btn toggle-comments-btn">
-                                         Comment (<span class="comment-count">{{commentCount}}</span>)
+                                        Comment (<span class="comment-count">{{commentCount}}</span>)
                                     </button>
                                     <button type="button" class="post-action-btn share-post-btn"
                                             data-author="{{#if isShared}}{{sharedFrom.originalAuthor}}{{else}}{{uname}}{{/if}}"
                                             data-title="{{#if isShared}}{{sharedFrom.originalTitle}}{{else}}{{postTitle}}{{/if}}"
                                             data-caption="{{#if isShared}}{{sharedFrom.originalCaption}}{{else}}{{postCaption}}{{/if}}">
-                                         Share (<span class="share-count">{{sharesCount}}</span>)
+                                        Share (<span class="share-count">{{sharesCount}}</span>)
                                     </button>
                                 </div>
 
@@ -349,6 +351,23 @@
                     </div>
                 </div>
             </section>
+
+            <section class="profile-tab-content" id="drafts-tab">
+                <div class="content-layout">
+                    <div class="profile-right">
+                        <section class="posts-section">
+                            <div class="posts-heading">
+                                <h3>My Drafts</h3>
+                            </div>
+
+                            <div id="draftsContainer" data-uname="{{uname}}">
+                                <p>Loading drafts...</p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
             <section class="profile-tab-content" id="statistics-tab">
 
                 <div class="content-layout">

@@ -10,6 +10,44 @@ Ricalde, Jhobert Alfonso V.
 Vasco, Victor Gerald N.
 
 
+
+Rally is a web-based pickleball learning, progress-tracking, and community platform designed to help beginners build fundamentals at their own pace while giving experienced players a place to log matches and drills, discover nearby courts, and connect with other players and coaches.
+
+
+
+SETUP & INSTALLATION
+
+1. Install dependencies
+	
+	npm install
+
+
+2, Configure environment variables
+	Create a .env file in the project root with your server and database settings: 
+
+	PORT = 3000
+	HOSTNAME = 127.0.0.1
+
+3. Start MongoDB
+	Ensure your local MongoDB service (mongod) or MongoDB Compass instance is running before seeding or starting the server.
+
+4. Populate the 
+	Seed collections from the JSON files in populate/ (normalizing Extended JSON fields such as $oid and $date):
+	node populateDB.js
+
+5. Start the server
+
+	node server.js
+
+6. Open the application
+	Navigate your browser to http://127.0.0.1:3000
+
+
+
+PROJECT OVERVIEW
+
+
+
 Challenge
 Beginners often have difficulties with practicing new sports. They would have to pay for classes, play with experienced people or watch tutorials online. While these options are available, it is difficult to learn just from watching videos as most people need an interactive medium or need to experience the sport first-hand to learn. It is also a challenge to practice against experienced players as not everyone learns the sport at the same pace. To counter these problems, an application for pickleball will be developed which will allow players to learn different lessons, track their progress, and socialize with other pickleball players whether new or experienced.
 
@@ -82,29 +120,3 @@ STATISTICS
 Create Stats - Users can publish their stats from the lessons or drills they have accomplished.
 Read Stats - Users can view their stats and the stats of other users that were published.
 Delete Stats - Users can remove stats from their profile.
-
-
-npm install
-node populateDB.js
-node server.js
-
-1. Install dependencies
-
-	npm install
-
-2. Create env
-
-	PORT=3000
-	HOSTNAME=localhost
-
-3. Run MongoDB
-
-4. Populate the database
-
-	node populateDB.js
-
-	Accesses json files stored in populate
-
-5. Start the server
-
-	npx supervisor server.js

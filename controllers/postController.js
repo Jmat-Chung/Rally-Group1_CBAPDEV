@@ -190,6 +190,59 @@ const postController = {
         }
     },
 
+    getDrafts: async function (req, res) {
+        try {
+            const uname = req.query.uname;
+
+            if (!uname) {
+                return res.status(401).json({
+                    success: false,
+                    message: 'Unauthorized.'
+                });
+            }
+
+            const drafts = await Post.find({
+                uname: uname,
+                isDraft: true,
+                isDeleted: false
+            }).sort({ postTime: -1 }).lean();
+
+            res.json(drafts);
+        } catch (err) {
+            console.error('Error retrieving drafts:', err);
+            res.status(500).json({
+                success: false,
+                message: 'Failed to retrieve drafts.'
+            });
+        }
+    },
+
+    getDeletedPosts: async function (req, res) {
+        try {
+            const uname = req.query.uname;
+
+            if (!uname) {
+                return res.status(401).json({
+                    success: false,
+                    message: 'Unauthorized.'
+                });
+            }
+
+            const deletedPosts = await Post.find({
+                uname: uname,
+                isDeleted: true
+            }).sort({ deletedAt: -1 }).lean();
+
+            res.json(deletedPosts);
+        } catch (err) {
+            console.error('Error retrieving deleted posts:', err);
+            res.status(500).json({
+                success: false,
+                message: 'Failed to retrieve deleted posts.'
+            });
+        }
+    },
+
     editPost: async function (req, res) {
         try {
             const uname = req.query.uname;
