@@ -421,7 +421,7 @@ $(document).ready(function() {
         );
     });
 
-    $("#login-form").on("click", "#login-btn", function (event) {
+    /*$("#login-form").on("click", "#login-btn", function (event) {
         const email = $("#email").val().trim();
         const password = $("#password").val().trim();
 
@@ -430,7 +430,7 @@ $(document).ready(function() {
             showNotif("Please fill in all fields.", "error");
             return;
         }
-    });
+    });*/
 
     $("#password-form").on("click", "#reset-pw-btn", function (event) {
         const email = $("#email").val().trim();
