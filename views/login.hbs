@@ -8,6 +8,8 @@
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" type="text/javascript"></script>
     <script src="/index.js"></script>
+    <script src="/js/validator.min.js"></script>
+    <script src="/js/login.js"></script>
 </head>
 <body>
     <div class="page-container">
@@ -62,7 +64,7 @@
                 <p class="form-success">{{success}}</p>
                 {{/if}}
 
-                <form id="login-form" class="login-register-form" action="/login" method="POST">
+                <form id="login-form" class="login-register-form" action="/login" method="POST" novalidate>
                     <div class="form-group">
                         <label for="email" class="input-label">Email Address</label>
                         <div class="input-wrapper">
@@ -96,7 +98,7 @@
                         </p>
                     </div>
 
-                    <button type="submit" class="submit-btn" id="login-btn">
+                    <button type="submit" class="submit-btn" id="login-btn" disabled>
                         <span>Log In to Rally</span>
                     </button>
                 </form>
