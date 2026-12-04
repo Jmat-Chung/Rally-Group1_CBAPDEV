@@ -254,3 +254,12 @@ input:checked + .slider {
         opacity: 0.45;
         cursor: not-allowed;
     }
+
+a.settings-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+}

@@ -19,6 +19,7 @@ const statisticsController = require('../controllers/statisticsController.js');
 const logoutController = require('../controllers/logoutController.js');
 const matchesController = require('../controllers/matchesController.js');
 const practicesController = require('../controllers/practicesController.js');
+const aboutController = require('../controllers/aboutController.js');
 
 const app = express();
 
@@ -37,6 +38,7 @@ app.get('/register', registerController.getRegister);
 app.post('/register', validation.registerValidation(), registerController.postRegister);
 
 app.get('/success', successController.getIndex);
+app.get('/about', aboutController.getAbout);
 
 app.get('/search', searchController.getSearch);
 app.get('/lessons', lessonsController.getLessons);
