@@ -1181,10 +1181,11 @@ $(document).ready(function() {
         $("#commPfpInput").click();
     });
 
-    // Set lesson progress bar widths
-    $(".curriculum-progress-fill").each(function () {
-        const progress = $(this).attr("data-progress");
-        $(this).css("width", progress + "%");
+    // Set progress bar widths for both Home (.progress) and Lessons (.curriculum-progress-fill)
+    $(".curriculum-progress-fill, .progress[data-progress]").each(function () {
+        const rawProgress = ($(this).attr("data-progress") || "0").toString().replace("%", "").trim();
+        const numericProgress = Math.min(100, Math.max(0, parseFloat(rawProgress) || 0));
+        $(this).css("width", numericProgress + "%");
     });
 
     $(document).on("change", "#commPfpInput", function () {
