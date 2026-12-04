@@ -1,6 +1,7 @@
 const bcrypt = require('bcrypt');
 const db = require('../models/db.js');
 const User = require('../models/userModel.js');
+const { validationResult } = require('express-validator');
 
 const saltRounds = 10;
 
@@ -25,6 +26,22 @@ const loginController = {
     */
 
 	postLogin: async function (request, response) {
+
+		// Check if there are validation errors
+		var result = validationResult(request);
+
+		if (!result.isEmpty()) {
+			var errors = result.array();
+
+			var details = {};
+
+			for (var i = 0; i < errors.length; i++) {
+				details[errors[i].path + 'Error'] = errors[i].msg;
+			}
+
+			return response.render('login', details);
+		}
+
 		var email = (request.body.email || '').trim();
 		var pw = request.body.password;
 
@@ -44,7 +61,7 @@ const loginController = {
 				return request.session.save(function (err){
 					if(err){
 						console.error('Session save error:', err);
-						return response.render('login.hbs', {error: 'Something went wrong. Please tru again.'});
+						return response.render('login.hbs', {error: 'Something went wrong. Please try again.'});
 					}
 					return response.redirect('/index');
 				});

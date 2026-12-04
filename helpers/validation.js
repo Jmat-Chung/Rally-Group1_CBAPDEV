@@ -100,6 +100,23 @@ const validation = {
 
         return validation;
     },
+
+    loginValidation: function () {
+
+        var validation = [
+
+            check('email', 'Please enter a valid email address.')
+                .trim()
+                .notEmpty()
+                .isEmail(),
+
+            check('password', 'Password should not be empty.')
+                .notEmpty()
+
+        ];
+
+        return validation;
+    }
 };
 
 module.exports = validation;

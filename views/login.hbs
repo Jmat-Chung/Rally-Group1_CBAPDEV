@@ -72,6 +72,9 @@
                                    class="text-input"
                                    placeholder="Enter your email"
                                    required />
+                            {{#if emailError}}
+                            <p class="form-error">{{emailError}}</p>
+                            {{/if}}
                         </div>
                     </div>
 
@@ -87,6 +90,9 @@
                                    class="text-input"
                                    placeholder="Enter your password"
                                    required />
+                            {{#if passwordError}}
+                            <p class="form-error">{{passwordError}}</p>
+                            {{/if}}
                         </div>
                     </div>
 

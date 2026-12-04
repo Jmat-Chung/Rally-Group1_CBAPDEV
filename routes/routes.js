@@ -2,6 +2,7 @@ const express = require('express');
 
 const validation = require('../helpers/validation.js');
 
+
 //const controller = require('../controllers/controller.js');
 //const rallyController = require('../controllers/rallyController.js');
 const loginController = require('../controllers/loginController.js');
@@ -27,7 +28,7 @@ app.get('/', function (req, res) {res.redirect('/rally');});
 app.get('/rally', function (req, res) {res.render('rally');});
 
 app.get('/login', loginController.getLogin);
-app.post('/login', loginController.postLogin);
+app.post('/login', validation.loginValidation(), loginController.postLogin);
 
 app.post('/logout', logoutController.postLogout);
 
