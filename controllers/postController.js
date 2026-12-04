@@ -216,7 +216,7 @@ const postController = {
             if (postTitle !== undefined) post.postTitle = postTitle.trim();
             if (postCaption !== undefined) post.postCaption = postCaption.trim();
 
-            if (removePhoto && !photoData) {
+            if ((removePhoto === true || removePhoto === 'true') && !photoData) {
                 removeLocalMedia(post.photo);
                 post.photo = null;
             } else if (photoData) {
@@ -224,7 +224,7 @@ const postController = {
                 post.photo = saveBase64Media(photoData, 'post_img');
             }
 
-            if (removeVideo && !videoData) {
+            if ((removeVideo === true || removeVideo === 'true') && !videoData) {
                 removeLocalMedia(post.video);
                 post.video = null;
             } else if (videoData) {

@@ -45,7 +45,7 @@ app.post('/lessons/progress', lessonsController.updateLessonProgress);
 
 app.get('/settings', settingsController.getSettings);
 app.post('/settings/apply-coach', settingsController.applyCoach);
-app.delete('/settings/delete-account', settingsController.deleteAccount);
+app.post('/settings/delete-account', settingsController.deleteAccount);
 
 app.get('/profile', profileController.getProfile);
 app.post('/update-pfp', profileController.updatePfp);
@@ -70,8 +70,8 @@ app.get('/profile/view', searchController.getViewProfile);
 
 app.get('/messages', messagesController.getMessages);
 app.post('/messages/send', messagesController.postSendMessage);
-app.put('/messages/:messageID', messagesController.editMessage);
-app.delete('/messages/:messageID', messagesController.deleteMessage);
+app.post('/messages/:messageID', messagesController.editMessage);
+app.post('/messages/delete/:messageID', messagesController.deleteMessage);
 
 app.get('/community', communityController.getCommunity);
 app.post('/community/create', communityController.postCreateCommunity);
@@ -84,7 +84,7 @@ app.post('/community/accept', communityController.postAcceptMember);
 app.post('/community/reject', communityController.postRejectMember);
 app.post('/community/kick', communityController.postKickMember);
 app.post('/community/delete', communityController.postDeleteCommunity);
-app.delete('/community/post/:postID', communityController.deleteCommunityPost);
+app.post('/community/post/delete/:postID', communityController.deleteCommunityPost);
 
 //posting stuffies
 app.post('/index', postController.createPost);
@@ -92,15 +92,15 @@ app.get('/index', successController.getIndex);
 app.get('/posts', postController.getPosts);
 
 //edit, restore, and delete posts
-app.put('/index/:postID', postController.editPost);
-app.put('/index/:postID/restore', postController.restorePost);
-app.delete('/index/:postID', postController.deletePost);
+app.post('/index/:postID', postController.editPost);
+app.post('/index/:postID/restore', postController.restorePost);
+app.post('/index/delete/:postID', postController.deletePost);
 
 // likes, shares, and comments
 app.post('/posts/:postID/like', postController.toggleLike);
 app.post('/posts/:postID/share', postController.sharePost);
 app.post('/posts/:postID/comments', postController.addComment);
-app.put('/comments/:commentID', postController.editComment);
-app.delete('/comments/:commentID', postController.deleteComment);
+app.post('/comments/:commentID', postController.editComment);
+app.post('/comments/delete/:commentID', postController.deleteComment);
 
 module.exports = app;
