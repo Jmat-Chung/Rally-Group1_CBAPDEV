@@ -1,5 +1,6 @@
 const db = require('../models/db.js');
 const Post = require('../models/postModel.js');
+const { validationResult } = require('express-validator');
 
 const editProfileController = {
 
@@ -56,6 +57,33 @@ const editProfileController = {
 		}
 
 		try {
+
+			const result = validationResult(request);
+
+			if (!result.isEmpty()) {
+				const user = await db.findOne('users', { uname: currentUname });
+
+				if (!user) {
+					return response.redirect('/login');
+				}
+
+				return response.status(400).render('editProfile', {
+					uname: newUname,
+					fName: fName,
+					lName: lName,
+					rating: rating,
+					pfp: user.pfp || 'img/pfps/defaultpfp.jpg',
+					bio: bio,
+					location: location,
+					isBeginner: playingLevel === 'Beginner',
+					isIntermediate: playingLevel === 'Intermediate',
+					isAdvanced: playingLevel === 'Advanced',
+					playingStyle: playingStyle,
+					favoriteShot: favoriteShot,
+					errors: result.array()
+				});
+			}
+
 			const updatedUname = (newUname && newUname.trim()) || currentUname;
 			const isUnameChanged = updatedUname !== currentUname;
 
@@ -69,7 +97,7 @@ const editProfileController = {
 						fName: fName || user.fName,
 						lName: lName || user.lName,
 						rating: rating || '',
-						pfp: user.pfp || 'img/pfps/jmat.jpg',
+						pfp: user.pfp || 'img/pfps/defaultpfp.jpg',
 						bio: bio || '',
 						location: location || '',
 						isBeginner: playingLevel === 'Beginner',

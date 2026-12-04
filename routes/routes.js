@@ -64,7 +64,7 @@ app.post('/accept-request', searchController.postAcceptRequest);
 
 
 app.get('/edit-profile', editProfileController.getEditProfile);
-app.post('/edit-profile', editProfileController.postEditProfile);
+app.post('/edit-profile', validation.editProfileValidation(), editProfileController.postEditProfile);
 
 app.get('/profile/view', searchController.getViewProfile);
 

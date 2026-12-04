@@ -118,3 +118,26 @@
     #deleteCoverBtn:hover {
         background-color: #fef2f2;
     }
+
+.form-errors {
+    background-color: #ffe6e6;
+    border: 1px solid #e74c3c;
+    color: #c0392b;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+    .form-errors p {
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .form-errors ul {
+        padding-left: 20px;
+        margin: 0;
+    }
+
+    .form-errors li {
+        margin-bottom: 4px;
+    }

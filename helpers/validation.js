@@ -49,7 +49,57 @@ const validation = {
         ];
 
         return validation;
-    }
+    },
+
+    editProfileValidation: function () {
+
+        var validation = [
+
+            check('fName', 'First name should not be empty.')
+                .trim()
+                .notEmpty()
+                .matches(/^[a-zA-Z ]+$/)
+                .withMessage('First name should only contain letters.'),
+
+            check('lName', 'Last name should not be empty.')
+                .trim()
+                .notEmpty()
+                .matches(/^[a-zA-Z ]+$/)
+                .withMessage('Last name should only contain letters.'),
+
+            check('newUname', 'Username should contain 3 to 20 characters.')
+                .trim()
+                .isLength({ min: 3, max: 20 })
+                .matches(/^[a-zA-Z0-9_]+$/)
+                .withMessage('Username can only contain letters, numbers, and underscores.'),
+
+            check('rating', 'DUPR Rating must be between 2.0 and 8.0.')
+                .optional({ values: 'falsy' })
+                .isFloat({ min: 2.0, max: 8.0 }),
+
+            check('location', 'Location must not exceed 100 characters.')
+                .optional({ values: 'falsy' })
+                .isLength({ max: 100 }),
+
+            check('playingLevel', 'Please select a valid playing level.')
+                .isIn(['Beginner', 'Intermediate', 'Advanced']),
+
+            check('playingStyle', 'Playing Style must not exceed 50 characters.')
+                .optional({ values: 'falsy' })
+                .isLength({ max: 50 }),
+
+            check('favoriteShot', 'Favorite Shot must not exceed 50 characters.')
+                .optional({ values: 'falsy' })
+                .isLength({ max: 50 }),
+
+            check('bio', 'Bio must not exceed 250 characters.')
+                .optional({ values: 'falsy' })
+                .isLength({ max: 250 })
+
+        ];
+
+        return validation;
+    },
 };
 
 module.exports = validation;
