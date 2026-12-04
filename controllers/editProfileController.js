@@ -1,4 +1,5 @@
 const db = require('../models/db.js');
+const Post = require('../models/postModel.js');
 
 const editProfileController = {
 
@@ -58,7 +59,7 @@ const editProfileController = {
 			const updatedUname = (newUname && newUname.trim()) || currentUname;
 			const isUnameChanged = updatedUname !== currentUname;
 
-			// new uname check if taken
+			// check if new uname is taken 
 			if (isUnameChanged) {
 				const existingUser = await db.findOne('users', { uname: updatedUname });
 				if (existingUser) {
@@ -81,7 +82,7 @@ const editProfileController = {
 				}
 			}
 
-			// update profile stuff
+			// update stuff
 			await db.updateOne('users', { uname: currentUname }, {
 				$set: {
 					fName: fName,
@@ -96,16 +97,22 @@ const editProfileController = {
 				}
 			});
 
-			// make sure when uname is changed, it reflects everything on db
+			// uname is changed so update all instances
 			if (isUnameChanged) {
 				await Promise.all([
 					db.updateMany('posts', { uname: currentUname }, { $set: { uname: updatedUname } }),
-					db.updateMany('posts', { sharedBy: currentUname }, { $set: { sharedBy: updatedUname } }),
+					db.updateMany('posts', { 'sharedFrom.originalAuthor': currentUname }, { $set: { 'sharedFrom.originalAuthor': updatedUname } }),
+					Post.updateMany(
+						{ likes: currentUname },
+						{ $set: { 'likes.$[elem]': updatedUname } },
+						{ arrayFilters: [{ elem: currentUname }] }
+					),
+
+					db.updateMany('comments', { uname: currentUname }, { $set: { uname: updatedUname } }),
+					db.updateMany('comments', { replyTo: currentUname }, { $set: { replyTo: updatedUname } }),
+
 					db.updateMany('matches', { uname: currentUname }, { $set: { uname: updatedUname } }),
 					db.updateMany('practices', { uname: currentUname }, { $set: { uname: updatedUname } }),
-
-					db.updateMany('posts', { likes: currentUname }, { $set: { 'likes.$[elem]': updatedUname } }),
-					db.updateMany('posts', { 'comments.uname': currentUname }, { $set: { 'comments.$[elem].uname': updatedUname } }),
 
 					db.updateMany('messages', { senderID: currentUname }, { $set: { senderID: updatedUname } }),
 					db.updateMany('convos', { users: currentUname }, { $set: { 'users.$': updatedUname } }),
@@ -120,7 +127,7 @@ const editProfileController = {
 				]);
 			}
 
-			// session also based on uname so change that
+			// the session uses uname so also update session
 			request.session.uname = updatedUname;
 			request.session.save(function (err) {
 				if (err) {
