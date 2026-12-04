@@ -64,7 +64,8 @@ const searchController = {
 
 			const dynamicCommunities = await db.findMany('communities', {});
 
-			const communities = dynamicCommunities.map(community => {
+			const communities = dynamicCommunities.map(c => {
+				const community = c.toObject ? c.toObject() : c;
 				community.memberCount = community.members ? community.members.length : 0;
 
 				community.isMember = community.members

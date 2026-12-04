@@ -1328,7 +1328,7 @@ $(document).ready(function() {
         button.prop("disabled", true);
 
         $.post("/community/join", { communityID: communityID }, function (data, status) {
-            if (status == "success") {
+            if (status == "success" && (!data || data.success !== false)) {
                 button.text("Requested")
                     .removeClass("btn-primary join-comm-btn")
                     .addClass("btn-secondary")
@@ -1336,7 +1336,7 @@ $(document).ready(function() {
                 showNotif("Join request sent!", "success");
             } else {
                 button.prop("disabled", false);
-                showNotif("Failed to send join request.", "error");
+                showNotif((data && data.message) || "Failed to send join request.", "error");
             }
         });
     });
