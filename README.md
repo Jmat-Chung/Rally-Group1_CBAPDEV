@@ -10,6 +10,68 @@ Ricalde, Jhobert Alfonso V.
 Vasco, Victor Gerald N.
 
 
+
+Rally is a web-based pickleball learning, progress-tracking, and community platform designed to help beginners build fundamentals at their own pace while giving experienced players a place to log matches and drills, discover nearby courts, and connect with other players and coaches.
+
+
+
+SETUP & LOCAL RUN INSTRUCTIONS
+
+1. Install dependencies
+	
+	npm install
+
+2. Configure environment variables
+	Create a .env file in the project root with your server, session, and MongoDB Atlas credentials:
+
+	PORT = 3000
+	SECRET = <your session secret>
+	DB_USER = <your mongodb atlas username>
+	DB_PW = = <your mongodb atlas password>
+	DB_CLUSTER = = <your mongodb cluster>
+	DB_NAME = = <your database name>
+
+3. Start the server
+	Deploy your web server through Render.
+
+4. Open the application
+	Visit http://localhost:3000 in your browser.
+
+
+MongoDB Atlas + Render DEPLOYMENT INSTRUCTIONS
+
+1. Setup MongoDB Atlas
+	- Create a cluster and database user in MongoDB Atlas.
+	- Under Network Access, allow connections from your Render service (or 0.0.0.0/0 if needed for dynamic outbound IPs).
+
+2. Create a Web Service on Render
+	- Connect your public GitHub repository to Render.
+	- Set the Build Command to:
+
+		npm install
+
+	- Set the Start Command to: 
+	
+		node server.js
+
+3. Add Environment Variables on Render
+	Under Environment tab, configure
+	- PORT
+	- SECRET
+	- DB_USER
+	- DB_PW
+	- DB_CLUSTER
+	- DB_NAME
+
+4. Deploy
+	Deploy the service and observe the Render logs.
+
+
+
+PROJECT OVERVIEW
+
+
+
 Challenge
 Beginners often have difficulties with practicing new sports. They would have to pay for classes, play with experienced people or watch tutorials online. While these options are available, it is difficult to learn just from watching videos as most people need an interactive medium or need to experience the sport first-hand to learn. It is also a challenge to practice against experienced players as not everyone learns the sport at the same pace. To counter these problems, an application for pickleball will be developed which will allow players to learn different lessons, track their progress, and socialize with other pickleball players whether new or experienced.
 
@@ -82,40 +144,3 @@ STATISTICS
 Create Stats - Users can publish their stats from the lessons or drills they have accomplished.
 Read Stats - Users can view their stats and the stats of other users that were published.
 Delete Stats - Users can remove stats from their profile.
-
-
-npm init
-
-npm install supervisor -g
-
-npm install dotenv
-
-npm install express --save
-
-npm install hbs
-
-npm install body-parser
-
-npm install mongodb
-
-npm install mongoose
-
-
-or just do npm install
-
-npx supervisor server.js
-
-1. Install dependencies
-
-	npm install
-
-2. Create env
-
-	PORT=3000
-	HOSTNAME=localhost
-
-3. Run MongoDB
-
-4. Start the server
-
-	npx supervisor server.js
