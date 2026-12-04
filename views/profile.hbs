@@ -107,8 +107,8 @@
                 <a href="#posts" class="active" data-tab="posts">Posts</a>
                 <a href="#statistics" data-tab="statistics">Statistics</a>
                 <a href="#match-history" data-tab="match-history">Match History</a>
-                <a href="#drafts" data-tab="drafts">Drafts</a>
-                
+                <a href="#drafts" data-tab="drafts">Drafts ({{drafts.length}})</a>
+                <a href="#deleted-posts" data-tab="deleted-posts">Deleted Posts ({{deletedPosts.length}})</a>
             </nav>
 
             <section class="profile-tab-content active" id="posts-tab">
@@ -183,6 +183,7 @@
                             <div class="post-actions">
                                 <button type="button" id="addPhotoBtn">Add Photo</button>
                                 <button type="button" id="addVideoBtn">Add Video</button>
+                                <button type="button" id="saveDraftBtn" data-uname="{{uname}}">Save Draft</button>
                                 <button type="button" id="postRallyBtn" data-uname="{{uname}}">Post Rally</button>
                             </div>
 
@@ -352,21 +353,7 @@
                 </div>
             </section>
 
-            <section class="profile-tab-content" id="drafts-tab">
-                <div class="content-layout">
-                    <div class="profile-right">
-                        <section class="posts-section">
-                            <div class="posts-heading">
-                                <h3>My Drafts</h3>
-                            </div>
 
-                            <div id="draftsContainer" data-uname="{{uname}}">
-                                <p>Loading drafts...</p>
-                            </div>
-                        </section>
-                    </div>
-                </div>
-            </section>
 
             <section class="profile-tab-content" id="statistics-tab">
 
@@ -528,9 +515,130 @@
 
                 </div>
 
-            </section>
-        </main>
-    </div>
+                </section>
+
+                <section class="profile-tab-content" id="drafts-tab">
+                    <div class="content-layout">
+                        <div class="profile-right">
+                            <section class="posts-section">
+                                <div class="posts-heading">
+                                    <h3>Saved Drafts</h3>
+                                </div>
+
+                                {{#if drafts.length}}
+                                {{#each drafts}}
+                                <article class="post post-card" data-post-id="{{postID}}" data-photo="{{photo}}" data-video="{{video}}">
+                                    <div class="post-author">
+                                        <div class="post-header">
+                                            <img src="{{../pfp}}" alt="Profile" class="post-author-img">
+                                            <div>
+                                                <h4>{{../fName}} {{../lName}}</h4>
+                                                <p>Saved {{formattedTime}}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="post-controls">
+                                            <button type="button" class="edit-post-btn">Edit</button>
+                                            <button type="button" class="publish-draft-btn">Publish</button>
+                                            <button type="button" class="delete-post-btn">Delete</button>
+                                        </div>
+                                    </div>
+
+                                    {{#if communityName}}
+                                    <div class="community-post-label">Community Draft: {{communityName}}</div>
+                                    {{/if}}
+
+                                    {{#if postTitle}}
+                                    <h4 class="post-title">{{postTitle}}</h4>
+                                    {{else}}
+                                    <h4 class="post-title is-hidden"></h4>
+                                    {{/if}}
+
+                                    {{#if postCaption}}
+                                    <p class="post-content post-description">{{postCaption}}</p>
+                                    {{/if}}
+
+                                    <div class="post-media-container">
+                                        {{#if photo}}
+                                        <img src="{{photo}}" alt="Draft photo" class="post-media-img" />
+                                        {{/if}}
+                                        {{#if video}}
+                                        <video src="{{video}}" controls class="post-media-video"></video>
+                                        {{/if}}
+                                    </div>
+                                </article>
+                                {{/each}}
+                                {{else}}
+                                <p class="no-posts">No saved drafts yet.</p>
+                                {{/if}}
+                            </section>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="profile-tab-content" id="deleted-posts-tab">
+                    <div class="content-layout">
+                        <div class="profile-right">
+                            <section class="posts-section">
+                                <div class="posts-heading">
+                                    <h3>Deleted Posts</h3>
+                                </div>
+
+                                {{#if deletedPosts.length}}
+                                {{#each deletedPosts}}
+                                <article class="post post-card" data-post-id="{{postID}}" data-photo="{{photo}}" data-video="{{video}}">
+                                    <div class="post-author">
+                                        <div class="post-header">
+                                            <img src="{{../pfp}}" alt="Profile" class="post-author-img">
+                                            <div>
+                                                <h4>{{../fName}} {{../lName}}</h4>
+                                                <p>Deleted {{formattedDeletedAt}}</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="post-controls">
+                                            <button type="button" class="restore-post-btn">Restore</button>
+                                            <button type="button" class="perm-delete-post-btn">Delete Permanently</button>
+                                        </div>
+                                    </div>
+
+                                    {{#if communityName}}
+                                    <div class="community-post-label">Community Post: {{communityName}}</div>
+                                    {{/if}}
+
+                                    {{#if isShared}}
+                                    <div class="shared-post-banner">
+                                        <strong>@{{uname}}</strong> shared <strong>@{{sharedFrom.originalAuthor}}</strong>'s post
+                                    </div>
+                                    {{/if}}
+
+                                    {{#if postTitle}}
+                                    <h4 class="post-title">{{postTitle}}</h4>
+                                    {{/if}}
+
+                                    {{#if postCaption}}
+                                    <p class="post-content post-description">{{postCaption}}</p>
+                                    {{/if}}
+
+                                    <div class="post-media-container">
+                                        {{#if photo}}
+                                        <img src="{{photo}}" alt="Deleted post photo" class="post-media-img" />
+                                        {{/if}}
+                                        {{#if video}}
+                                        <video src="{{video}}" controls class="post-media-video"></video>
+                                        {{/if}}
+                                    </div>
+                                </article>
+                                {{/each}}
+                                {{else}}
+                                <p class="no-posts">No deleted posts.</p>
+                                {{/if}}
+                            </section>
+                        </div>
+                    </div>
+                </section>
+                </main>
+</div>
 
     <!-- Share Profile Popup -->
     <div id="shareModal" class="share-modal">

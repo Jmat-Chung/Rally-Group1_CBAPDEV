@@ -99,7 +99,7 @@ const communityController = {
                     
                     if (isMember) {
                         const activeCommPosts = (foundComm.posts || [])
-                            .filter(post => !post.isDeleted)
+                            .filter(post => !post.isDeleted && !post.isDraft)
                             .sort((a, b) => new Date(b.postTime) - new Date(a.postTime));
 
                         const enrichedCommPosts = await postController.enrichPostsWithInteractions(activeCommPosts, currentUname);
@@ -513,8 +513,15 @@ const communityController = {
                 { communityID: post.community },
                 { $pull: { posts: post._id } }
             );
-            await Post.deleteOne({ _id: post._id });
-            await Comment.deleteMany({ postID: post.postID });
+
+            if (post.uname === uname) {
+                post.isDeleted = true;
+                post.deletedAt = new Date();
+                await post.save();
+            } else {
+                await Post.deleteOne({ _id: post._id });
+                await Comment.deleteMany({ postID: post.postID });
+            }
 
             return res.json({ success: true });
         } catch (err) {

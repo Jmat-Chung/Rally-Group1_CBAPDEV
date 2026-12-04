@@ -87,7 +87,7 @@ $(document).ready(function() {
         });
     }
 
-    function showDeleteConfirm(callback) {
+    function showDeleteConfirm(callback, confirmText = "Delete") {
         $(".rally-confirm-modal").remove();
 
         const modal = $(`
@@ -97,7 +97,7 @@ $(document).ready(function() {
 
                 <div class="rally-confirm-actions">
                     <button type="button" class="rally-confirm-cancel">Cancel</button>
-                    <button type="button" class="rally-confirm-yes">Delete Permanently</button>
+                    <button type="button" class="rally-confirm-yes">${confirmText}</button>
                 </div>
             </div>
         </div>
@@ -1089,11 +1089,6 @@ $(document).ready(function() {
             return;
         }
 
-        if (communityID) {
-            showNotif("Drafts can only be saved as personal posts.", "error");
-            return;
-        }
-
         if (!postTitle && !postCaption && !selectedPhoto && !selectedVideo) {
             showNotif("Please write something or attach a photo/video.", "error");
             return;
@@ -1107,6 +1102,7 @@ $(document).ready(function() {
                 "/index",
                 {
                     uname: uname,
+                    communityID: communityID || "",
                     postTitle: postTitle,
                     postCaption: postCaption,
                     photoData: photoData || "",
@@ -1252,10 +1248,7 @@ $(document).ready(function() {
         });
     }
 
-    // Load drafts when the Drafts tab is opened
-    $(document).on("click", '[data-tab="drafts"]', function () {
-        loadDrafts();
-    });
+
 
     // DELETE POST
     $(document).on("click", ".delete-post-btn", function() {
@@ -1429,7 +1422,7 @@ $(document).ready(function() {
                 function (data) {
                     if (data.success) {
                         showNotif("Draft published successfully!", "success");
-                        loadDrafts();
+                        location.reload();
                     } else {
                         showNotif(data.message || "Failed to publish draft.", "error");
                     }
@@ -1438,6 +1431,67 @@ $(document).ready(function() {
                 showNotif("Failed to publish draft. Please try again.", "error");
             });
         });
+    });
+
+    // RESTORE SOFT-DELETED POST
+    $(document).on("click", ".restore-post-btn", function () {
+        const post = $(this).closest(".post");
+        const postID = post.attr("data-post-id");
+        const uname = getActiveUname();
+
+        if (!postID || !uname) {
+            showNotif("Unable to restore this post.", "error");
+            return;
+        }
+
+        showConfirm(
+            "Restore this post back to your feed or drafts?",
+            "Restore Post"
+        ).then(function (confirmed) {
+            if (!confirmed) return;
+
+            $.post(
+                "/index/" + encodeURIComponent(postID) + "/restore?uname=" + encodeURIComponent(uname),
+                {},
+                function (data, status) {
+                    if (status == "success" && data.success) {
+                        showNotif("Post restored successfully!", "success");
+                        location.reload();
+                    } else {
+                        showNotif(data.message || "Failed to restore post.", "error");
+                    }
+                }
+            );
+        });
+    });
+
+    // PERMANENTLY DELETE POST
+    $(document).on("click", ".perm-delete-post-btn", function () {
+        const post = $(this).closest(".post");
+        const postID = post.attr("data-post-id");
+        const uname = getActiveUname();
+
+        if (!postID || !uname) {
+            showNotif("Unable to delete this post.", "error");
+            return;
+        }
+
+        showDeleteConfirm(function (confirmed) {
+            if (!confirmed) return;
+
+            $.post(
+                "/index/delete/" + encodeURIComponent(postID) + "?uname=" + encodeURIComponent(uname) + "&permanent=true",
+                {},
+                function (data, status) {
+                    if (status == "success" && data.success) {
+                        showNotif("Post permanently deleted.", "success");
+                        location.reload();
+                    } else {
+                        showNotif(data.message || "Failed to delete post.", "error");
+                    }
+                }
+            );
+        }, "Delete Permanently");
     });
 
     // PROFILE TABS
