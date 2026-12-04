@@ -197,6 +197,10 @@ const settingsController = {
 		}
 
 
+	},
+
+	getAbout: function (request, response) {
+		response.redirect('/about');
 	}
 
 };
