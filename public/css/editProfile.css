@@ -141,3 +141,10 @@
     .form-errors li {
         margin-bottom: 4px;
     }
+
+.error-message {
+    color: #dc2626;
+    font-size: 12px;
+    display: block;
+    margin-top: 4px;
+}
