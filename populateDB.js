@@ -118,10 +118,39 @@ async function populateDB() {
             ...community,
             creator: community.creator ? resolveUser(community.creator) : fallbackUserId,
             members: Array.isArray(community.members)
-                ? community.members.map((m) => (mongoose.isValidObjectId(m) ? m : resolveUser(m)))
-                : fallbackUserId
-                    ? [fallbackUserId]
-                    : []
+                ? community.members.map((m) => {
+                    if (m && typeof m === 'object' && m.uname) {
+                        return {
+                            uname: m.uname,
+                            joinedAt: m.joinedAt ? new Date(m.joinedAt) : new Date(),
+                            ...(m._id ? { _id: m._id } : {})
+                        };
+                    }
+                    const unameStr = typeof m === 'string' ? m : fallbackUname;
+                    return {
+                        uname: unameStr,
+                        joinedAt: new Date()
+                    };
+                })
+                : fallbackUname
+                    ? [{ uname: fallbackUname, joinedAt: new Date() }]
+                    : [],
+            joinRequests: Array.isArray(community.joinRequests)
+                ? community.joinRequests.map((req) => {
+                    if (req && typeof req === 'object' && req.uname) {
+                        return {
+                            uname: req.uname,
+                            requestedAt: req.requestedAt ? new Date(req.requestedAt) : new Date(),
+                            ...(req._id ? { _id: req._id } : {})
+                        };
+                    }
+                    const unameStr = typeof req === 'string' ? req : fallbackUname;
+                    return {
+                        uname: unameStr,
+                        requestedAt: new Date()
+                    };
+                })
+                : []
         }));
         const insertedCommunities = await Community.insertMany(preparedCommunities);
         console.log(`Inserted ${insertedCommunities.length} communities.`);
