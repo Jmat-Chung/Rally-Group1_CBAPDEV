@@ -76,7 +76,7 @@ $(document).ready(function() {
         });
     }
 
-    function showDeleteConfirm(callback) {
+    function showDeleteConfirm(callback, confirmText = "Delete") {
         $(".rally-confirm-modal").remove();
 
         const modal = $(`
@@ -86,7 +86,7 @@ $(document).ready(function() {
 
                 <div class="rally-confirm-actions">
                     <button type="button" class="rally-confirm-cancel">Cancel</button>
-                    <button type="button" class="rally-confirm-yes">Delete Permanently</button>
+                    <button type="button" class="rally-confirm-yes">${confirmText}</button>
                 </div>
             </div>
         </div>
@@ -1025,7 +1025,7 @@ $(document).ready(function() {
                     showNotif(data.message || "Failed to permanently delete post.", "error");
                 }
             });
-        });
+        }, "Delete Permanently");
     });
 
     // Delete Post
